@@ -9,3 +9,5 @@ ae-pattern-validator
 
 # IANA CSV cache (regeneratable)
 scripts/.iana-cache/
+
+scripts/__pycache__/
