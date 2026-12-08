@@ -919,6 +919,21 @@ def check_test_count(base: Path) -> bool:
                 print(f"  FAIL  surefire reports show {actual_total} tests in {len(actual)} classes, "
                       f"report claims {claimed_total} in {len(per_class)} — regenerate the Test Summary table")
                 ok = False
+
+        # Stale test evidence: the surefire reports must be newer than every validator source and
+        # registry file, otherwise the suite has not been run against the current state.
+        module = base / "ae-pattern-validator"
+        sources = [p for pattern in ("src/**/*.java", "src/main/resources/registry/*.yaml", "pom.xml")
+                   for p in module.glob(pattern)]
+        reports = list(surefire.glob("*.txt"))
+        if sources and reports:
+            newest = max(sources, key=lambda p: p.stat().st_mtime)
+            if newest.stat().st_mtime > min(r.stat().st_mtime for r in reports):
+                print(f"  FAIL  surefire reports are older than {newest.relative_to(base)} — "
+                      f"run scripts/check.sh --tests")
+                ok = False
+            else:
+                print(f"  OK    surefire reports are newer than all {len(sources)} validator sources")
     return ok
 
 
@@ -1602,6 +1617,153 @@ def check_curve_oid_duplication(families: list[dict]) -> bool:
     return not failures
 
 
+# ---------------------------------------------------------------------------
+# Documentation lint (checks 21-24)
+# ---------------------------------------------------------------------------
+
+# Records of findings and dated history quote stale terms and former ids on purpose.
+DOC_LINT_EXCLUDED = ("sync-audit-", "content-update-plan.md", "registry-oid-coverage-audit.md",
+                     "spdx-pqc-property-review.md")
+
+# Terms that no longer exist in the data model or the code. Each maps to its replacement.
+STALE_TERMS = [
+    (re.compile(r"`segments\b|\bsegments:|\bSegments field"), "`parameters`"),
+    (re.compile(r"\bAlgorithmRegistry(?!Test)\b"), "`CryptographicRegistry`"),
+    (re.compile(r"\bietfIkev2\b"), "`ietf-ikev2`"),
+    (re.compile(r"\bequivalentPattern\b"), "`preferredPattern`"),
+]
+
+CHECK_COUNT_CLAIM = re.compile(
+    r"\b(\d+) (?:cross-file consistency|cross-file|consistency) checks\b|\bAll (\d+) Checks\b|\((\d+) checks\)")
+
+
+def _documentation_files(base: Path) -> list[Path]:
+    """Hand-maintained documentation: top-level, management, inventory and validator markdown."""
+    module = base / "ae-pattern-validator"
+    files = sorted(base.glob("*.md")) + sorted((base / "management").glob("*.md"))
+    files += [base / "inventory" / "README.md", module / "README.md",
+              module / "src" / "main" / "resources" / "registry" / "README.md"]
+    return [f for f in files if f.exists() and not any(x in f.name for x in DOC_LINT_EXCLUDED)]
+
+
+def check_stale_terms(base: Path, check_count: int) -> bool:
+    """Check 21: documentation must not use retired terms, and every stated number of consistency
+    checks must equal the number of checks this script runs."""
+    problems = []
+    files = _documentation_files(base) + [base / "scripts" / "check.sh"]
+    for f in files:
+        for no, line in enumerate(f.read_text().splitlines(), 1):
+            for regex, replacement in STALE_TERMS:
+                m = regex.search(line)
+                if m:
+                    problems.append(f"{f.relative_to(base)}:{no}  '{m.group(0)}' is retired — use {replacement}")
+            for m in CHECK_COUNT_CLAIM.finditer(line):
+                claimed = int(next(g for g in m.groups() if g))
+                if claimed != check_count:
+                    problems.append(f"{f.relative_to(base)}:{no}  claims {claimed} checks, "
+                                    f"the validator runs {check_count}")
+    if problems:
+        for p in problems:
+            print(f"  FAIL  {p}")
+        return False
+    print(f"  OK    no retired terms and no wrong check counts in {len(files)} files")
+    return True
+
+
+def check_documented_ids(families: list[dict], base: Path) -> bool:
+    """Check 22: every `cdx:` / `spdx:` identifier named in the documentation is a registry entry."""
+    # Former ids that the documentation mentions as history (the mapping was corrected or removed).
+    ids = {f.get("id") for f in families} | {"spdx:gost"}
+    regex = re.compile(r"`((?:cdx|spdx):[A-Za-z0-9_+./-]+)`")
+    problems = []
+    seen = set()
+    files = _documentation_files(base)
+    for f in files:
+        for no, line in enumerate(f.read_text().splitlines(), 1):
+            for m in regex.finditer(line):
+                seen.add(m.group(1))
+                if m.group(1) not in ids:
+                    problems.append(f"{f.relative_to(base)}:{no}  `{m.group(1)}` is not a registry entry")
+    if problems:
+        for p in problems:
+            print(f"  FAIL  {p}")
+        return False
+    print(f"  OK    {len(seen)} distinct cdx:/spdx: identifiers in {len(files)} files all resolve")
+    return True
+
+
+def check_heading_counts(base: Path) -> bool:
+    """Check 23: a heading that states a count — "(93 patterns)" — must match the rows of the table
+    in its section, and a parent heading ending in "(294)" must equal the sum of its subsections."""
+    heading = re.compile(r"^(#{1,6})\s+(.*)$")
+    counted = re.compile(r"\((\d+) patterns\)\s*$")
+    total = re.compile(r"\((\d+)\)\s*$")
+    problems = []
+    checked = 0
+    for f in _documentation_files(base):
+        lines = f.read_text().splitlines()
+        sections = []  # [level, line number, title, claimed, rows, is_total]
+        in_code = False
+        for no, line in enumerate(lines, 1):
+            if line.startswith("```"):
+                in_code = not in_code
+            if in_code:
+                continue
+            m = heading.match(line)
+            if m:
+                title = m.group(2)
+                c, t = counted.search(title), total.search(title)
+                sections.append([len(m.group(1)), no, title, int((c or t).group(1)) if (c or t) else None,
+                                 0, bool(t and not c)])
+            elif sections and line.startswith("|") and not re.match(r"^\|[\s:|-]+\|\s*$", line):
+                sections[-1][4] += 1
+        for i, (level, no, title, claimed, rows, is_total) in enumerate(sections):
+            if claimed is None:
+                continue
+            if is_total:
+                children = []
+                for child in sections[i + 1:]:
+                    if child[0] <= level:
+                        break
+                    if child[0] == level + 1 and child[3] is not None:
+                        children.append(child[3])
+                if not children:
+                    continue
+                actual = sum(children)
+            else:
+                actual = rows - 1  # minus the table header row
+            checked += 1
+            if actual != claimed:
+                problems.append(f"{f.relative_to(base)}:{no}  heading states {claimed}, "
+                                f"{'subsections sum to' if is_total else 'table has'} {actual}")
+    if problems:
+        for p in problems:
+            print(f"  FAIL  {p}")
+        return False
+    print(f"  OK    {checked} counted headings match their tables and subsections")
+    return True
+
+
+def check_readme_index(base: Path) -> bool:
+    """Check 24: the top-level README links every document, script and inventory file."""
+    readme = base / "README.md"
+    text = readme.read_text()
+    module = base / "ae-pattern-validator"
+    expected = [p for p in sorted(base.glob("*.md")) if p.name != "README.md"]
+    expected += sorted((base / "management").glob("*.md"))
+    expected += [p for p in sorted((base / "scripts").iterdir()) if p.suffix in (".py", ".sh")]
+    expected += [p for p in sorted((base / "inventory").iterdir()) if p.suffix in (".md", ".xlsx")]
+    expected += [module / "src" / "main" / "resources" / "registry" / "README.md"]
+    missing = [p.relative_to(base).as_posix() for p in expected
+               if p.exists() and f"]({p.relative_to(base).as_posix()})" not in text]
+    if missing:
+        for p in missing:
+            print(f"  FAIL  README.md does not link {p}")
+        return False
+    print(f"  OK    README.md links all {len(expected)} documents, scripts and inventory files")
+    return True
+
+
 def main():
     if len(sys.argv) > 1:
         base = Path(sys.argv[1]).resolve()
@@ -1638,7 +1800,7 @@ def main():
         ("8. Test count vs report",                   lambda: check_test_count(base)),
         ("9. NIST/BSI authority divergence",          lambda: check_authority_divergence(base)),
         ("10. Heading style (noun-only rule)",        lambda: check_heading_style(base)),
-        ("11. Composite schema (description / remarks / references / ietfIkev2 / bsi.requires)",
+        ("11. Composite schema (description / remarks / references / ietf-ikev2 / bsi.requires)",
                                                        lambda: check_composite_schema(families)),
         ("12. Summary Counts total (cryptographic-algorithms.md)",
                                                        lambda: check_summary_counts(base)),
@@ -1658,6 +1820,13 @@ def main():
                                                        lambda: check_ascii_taxonomy_coverage(families, base)),
         ("20. ellipticCurve parameters vs curve registry",
                                                        lambda: check_curve_oid_duplication(families)),
+        ("21. Retired terms and check counts in the documentation",
+                                                       lambda: check_stale_terms(base, len(checks))),
+        ("22. Documented cdx:/spdx: identifiers exist",
+                                                       lambda: check_documented_ids(families, base)),
+        ("23. Counted headings vs tables and subsections",
+                                                       lambda: check_heading_counts(base)),
+        ("24. README index completeness",              lambda: check_readme_index(base)),
     ]
 
     for title, fn in checks:

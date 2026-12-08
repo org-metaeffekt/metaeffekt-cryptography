@@ -20,13 +20,13 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 
 | Test class | Tests | Scope |
 |------------|------:|-------|
-| `InstanceValidationSymmetricTest` | 88 | All 78 symmetric families (incl. 2TDEA, RC4-HMAC-EXP, CAST3) |
-| `InstanceValidationHashMacTest` | 74 | All hash + MAC families (incl. HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
+| `InstanceValidationSymmetricTest` | 88 | 78 of the 89 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3); not asserted here: the eight generic mode entries (CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB), Magma, SM1, SSF33 |
+| `InstanceValidationHashMacTest` | 74 | 66 of the 67 hash + MAC entries; not asserted: HAS-160 (incl. HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
 | `InstanceValidationAsymmetricTest` | 61 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
-| `InstanceValidationPqcTest` | 60 | All 49 PQC families (incl. ALTEQ; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
+| `InstanceValidationPqcTest` | 60 | 44 of the 49 PQC entries; not asserted: AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA (incl. ALTEQ; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
 | `InstanceValidationKdfTest` | 27 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
 | `InstanceValidationRngTest` | 31 | All 25 RNG families (incl. OS entropy APIs) |
-| `TemplateValidationTest` | 33 | Templates, constraints, normalisation, choice groups, fixed identifiers, equivalentPattern |
+| `TemplateValidationTest` | 33 | Templates, constraints, normalisation, choice groups, fixed identifiers, `preferredPattern`, aliases, implicit parameters |
 | `CycloneDxCurveCoverageTest` | 552 | Every CycloneDX `ellipticCurves` name (229 representable of 246) resolves to a `curve/*` entry (three algorithm-named exceptions documented: SM2, Ed25519, Ed448) and validates; every upstream curve OID (92) is indexed; SECG/X9.62 redirects |
 | `CycloneDxRegistryCoverageTest` | 224 | Full CycloneDX cryptography-defs.json coverage (as of upstream commit 2026-08-15) + all 36 cdx families + alternative pattern variants |
 | `SpdxCoverageTest` | 170 | Full SPDX cryptographic-algorithm-list coverage (127 identifiers) |
@@ -118,7 +118,7 @@ matched — zero unmatched. Split into two test sets.
 
 ---
 
-## Appendix A: all Instance Patterns tested (294)
+## Appendix A: all Instance Patterns tested (295)
 
 Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 
@@ -463,7 +463,7 @@ Pattern templates validated in `TEMPLATE` mode, organized by taxonomy. Templates
 contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeholders
 (`{x}`). Enumeration values are checked against the controlled vocabulary.
 
-### Symmetric Ciphers (48 patterns)
+### Symmetric Ciphers (51 patterns)
 
 | Pattern | Family |
 |---------|--------|
@@ -479,14 +479,15 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `AES[-(128\|192\|256)]-GCM-SIV[-{tagLength}][-{ivLength}]` | `AES` |
 | `AES[-(128\|192\|256)]-OCB[-{tagLength}]` | `AES` |
 | `AES[-(128\|192\|256)]-SIV` | `AES` |
-| `AES[-(128\|192\|256)][-(ECB\|CBC\|CFB128\|OFB\|CTR\|XTS\|CTS)]` | `AES` |
+| `AES[-(128\|192\|256)][-(ECB\|CBC\|CFB(1\|8\|64\|128)\|OFB\|CTR\|XTS\|CTS)][-{padding}][-{ivlen}]` | `AES` |
 | `AES[-(128\|192\|256)][-(GCM\|CCM)][-{tagLength}][-{ivLength}]` | `AES` |
 | `AES[-(128\|192\|256)][-(GMAC\|CMAC)]` | `AES` |
 | `AES[-(128\|192\|256)][-(KW\|KWP)]` | `AES` |
-| `ARIA-(128\|192\|256)[-{mode}][-{padding}]` | `ARIA` |
+| `AES[-(128\|192\|256)][-(XCBC_MAC[_96])]` | `AES` |
+| `ARIA-(128\|192\|256)[-{authmode}][-{padding}]` | `ARIA` |
 | `Ascon-AEAD128` | `Ascon-AEAD128` |
 | `Blowfish[-{keyLength}][-{mode}][-{padding}]` | `Blowfish` |
-| `CAMELLIA-(128\|192\|256)[-{mode}][-{padding}]` | `Camellia` |
+| `CAMELLIA-(128\|192\|256)[-{authmode}][-{padding}]` | `Camellia` |
 | `CAST5[-{keyLength}][-{mode}]` | `CAST5` |
 | `CAST6[-{keyLength}][-{mode}]` | `CAST6` |
 | `CMEA` | `CMEA` |
@@ -496,8 +497,10 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `HC-128` | `HC` |
 | `HC-256` | `HC` |
 | `IDEA[-{mode}]` | `IDEA` |
+| `Kuznyechik[-{mode}][-{padding}]` | `Grasshopper` |
 | `MILENAGE[-KDF]` | `MILENAGE` |
 | `MILENAGE[-MAC]` | `MILENAGE` |
+| `Magma[-{mode}][-{padding}]` | `Magma` |
 | `RABBIT` | `Rabbit` |
 | `RC2[-{keyLength}][-{mode}]` | `RC2` |
 | `RC4[-{keyLength}]` | `RC4` |
@@ -516,7 +519,7 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `Twofish-(128\|192\|256)[-{mode}][-{padding}]` | `Twofish` |
 | `XChaCha20-Poly1305` | `XChaCha20` |
 
-### Hash Functions and Checksums (18 patterns)
+### Hash Functions and Checksums (19 patterns)
 
 | Pattern | Family |
 |---------|--------|
@@ -528,6 +531,7 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `BLAKE2s-(160\|256)` | `BLAKE2s` |
 | `BLAKE2s-(160\|256)-HMAC` | `BLAKE2s` |
 | `BLAKE3[-{outputLength}]` | `BLAKE3` |
+| `GOSTR3411-2012-(256\|512)` | `GOSTR3411-2012` |
 | `GOSTR3411` | `GOSTR3411` |
 | `MD2` | `MD2` |
 | `MD4` | `MD4` |
@@ -539,23 +543,26 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `SipHash[-{compressionRounds}-{finalizationRounds}]` | `SipHash` |
 | `Whirlpool` | `Whirlpool` |
 
-### Message Authentication Codes (4 patterns)
+### Message Authentication Codes (5 patterns)
 
 | Pattern | Family |
 |---------|--------|
 | `AES-CMAC-PRF-128` | `AES-CMAC` |
+| `HMAC-GOSTR3411-2012-(256\|512)` | `HMAC-GOSTR3411-2012` |
 | `HMAC[-{hashAlgorithm}][-{tagLength}]` | `HMAC` |
 | `Poly1305` | `Poly1305` |
 | `UMAC[-(32\|64\|96\|128)]` | `UMAC` |
 
-### Asymmetric Cryptography (15 patterns)
+### Asymmetric Cryptography (17 patterns)
 
 | Pattern | Family |
 |---------|--------|
+| `BLS(13-381\|13-377\|BN254)` | `BLS` |
 | `BLS[-{ellipticCurve}]` | `BLS` |
 | `DSA[-{length}][-{hashAlgorithm}]` | `DSA` |
 | `ECDSA[-{ellipticCurve}][-{hashAlgorithm}]` | `ECDSA` |
 | `ElGamal[-{keyLength}]` | `ElGamal` |
+| `GOSTR3410-2012-(256\|512)` | `GOSTR3410-2012` |
 | `GOSTR3410` | `GOSTR3410` |
 | `OPAQUE-3DH[-{group}][-{hashAlgorithm}][-{ksf}][-{kdf}][-{mac}]` | `OPAQUE-3DH` |
 | `SM2[-256]` | `SM2` |
@@ -565,7 +572,7 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `SM9-(SIG\|SIGNATURE)` | `SM9` |
 | `SPAKE2+[-{group}][-{hashAlgorithm}][-{kdf}][-{mac}]` | `SPAKE2+` |
 | `SPAKE2[-{group}][-{hashAlgorithm}][-{kdf}][-{mac}]` | `SPAKE2` |
-| `XMSS-(SHA2\|SHAKE)` | `XMSS` |
+| `XMSS-(SHA2\|SHAKE)[_{h}][_{nbits}]` | `XMSS` |
 | `XMSSMT-(SHA2\|SHAKE)` | `XMSSMT` |
 
 ### Post-quantum Cryptography (5 patterns)
@@ -607,7 +614,7 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `Hash_DRBG[-{hashAlgorithm}]` | `Hash_DRBG` |
 | `Yarrow[-{blockCipher}][-{hashAlgorithm}]` | `Yarrow` |
 
-### CycloneDX-specific Families (42 patterns)
+### CycloneDX-specific Families (33 patterns)
 
 | Pattern | Family |
 |---------|--------|
@@ -626,15 +633,10 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `IKE1_PRF_DERIVE` | `cdx:IKE1_PRF_DERIVE` |
 | `IKE2_PRF_PLUS_DERIVE[-{hashAlgorithm}]` | `cdx:IKE2_PRF_PLUS_DERIVE` |
 | `IKE_PRF_DERIVE[-{hashAlgorithm}]` | `cdx:IKE_PRF_DERIVE` |
-| `J-PAKE[-{namedGroup}][-{kdf}][-{mac}]` | `cdx:J-PAKE` |
-| `KMACXOF128` | `cdx:KMACXOF128` |
-| `KMACXOF256` | `cdx:KMACXOF256` |
+| `J-PAKE[-{ellipticCurve}][-{kdf}][-{mac}]` | `cdx:J-PAKE` |
 | `PBMAC1` | `cdx:PBMAC1` |
 | `PBMAC1[-{macAlgorithm}][-{hashAlgorithm}][-{iterations}][-{dkLen}]` | `cdx:PBMAC1` |
-| `ParallelHash128` | `cdx:ParallelHash128` |
-| `ParallelHash256` | `cdx:ParallelHash256` |
-| `ParallelHashXOF128` | `cdx:ParallelHashXOF128` |
-| `ParallelHashXOF256` | `cdx:ParallelHashXOF256` |
+| `RSA-X9.31[-{hashAlgorithm}][-{keyLength}]` | `cdx:RSA-X931` |
 | `SP800_108_CounterKDF` | `cdx:SP800_108_CounterKDF` |
 | `SP800_108_DoublePipelineKDF` | `cdx:SP800_108_DoublePipelineKDF` |
 | `SP800_108_FeedbackKDF` | `cdx:SP800_108_FeedbackKDF` |
@@ -646,10 +648,6 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `SRP-3[-{hashAlgorithm}][-{namedGroup}]` | `cdx:SRP-3` |
 | `SRP-6[-{hashAlgorithm}][-{namedGroup}]` | `cdx:SRP-6` |
 | `TLS1-PRF[-RFC7627]` | `cdx:TLS1-PRF` |
-| `TupleHash128` | `cdx:TupleHash128` |
-| `TupleHash256` | `cdx:TupleHash256` |
-| `TupleHashXOF128` | `cdx:TupleHashXOF128` |
-| `TupleHashXOF256` | `cdx:TupleHashXOF256` |
-| `WOTSP-(SHA2\|SHAKE)` | `cdx:WOTSP` |
+| `WOTSP-(SHA2\|SHAKE)[_{nbits}]` | `cdx:WOTSP` |
 | `X3DH` | `cdx:X3DH` |
 | `X3DH[-{hashAlgorithm}]` | `cdx:X3DH` |

@@ -365,11 +365,11 @@ with a `note` field explaining the preferred canonical name. The validator emits
 
 | CycloneDX pattern | cdx family | Notes |
 |--------------------|------------|-------|
-| `KMACXOF(128\|256)` | `cdx:KMACXOF128`, `cdx:KMACXOF256` | NIST SP 800-185 |
-| `TupleHash(128\|256)` | `cdx:TupleHash128`, `cdx:TupleHash256` | NIST SP 800-185 |
-| `TupleHashXOF(128\|256)` | `cdx:TupleHashXOF128`, `cdx:TupleHashXOF256` | NIST SP 800-185 |
-| `ParallelHash(128\|256)` | `cdx:ParallelHash128`, `cdx:ParallelHash256` | NIST SP 800-185 |
-| `ParallelHashXOF(128\|256)` | `cdx:ParallelHashXOF128`, `cdx:ParallelHashXOF256` | NIST SP 800-185 |
+| `KMACXOF(128\|256)` | `KMACXOF128`, `KMACXOF256` (canonical entries in `cr-macs.yaml`; no `cdx:` entry) | NIST SP 800-185 |
+| `TupleHash(128\|256)` | `TupleHash128`, `TupleHash256` (canonical entries in `cr-hash-functions.yaml`; no `cdx:` entry) | NIST SP 800-185 |
+| `TupleHashXOF(128\|256)` | `TupleHashXOF128`, `TupleHashXOF256` (canonical entries in `cr-hash-functions.yaml`; no `cdx:` entry) | NIST SP 800-185 |
+| `ParallelHash(128\|256)` | `ParallelHash128`, `ParallelHash256` (canonical entries in `cr-hash-functions.yaml`; no `cdx:` entry) | NIST SP 800-185 |
+| `ParallelHashXOF(128\|256)` | `ParallelHashXOF128`, `ParallelHashXOF256` (canonical entries in `cr-hash-functions.yaml`; no `cdx:` entry) | NIST SP 800-185 |
 | `PBMAC1[-{mac}][-{hash}][-{iter}][-{dkLen}]` | `cdx:PBMAC1` | PKCS #5 v2.1 |
 | `X3DH[-{hash}]` | `cdx:X3DH` | Signal protocol |
 | `J-PAKE[-{group}][-{kdf}][-{mac}]` | `cdx:J-PAKE` | RFC 8236 |

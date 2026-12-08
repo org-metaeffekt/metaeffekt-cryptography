@@ -7,16 +7,20 @@
 # external repository, so these cannot run in cloud CI — see
 # management/content-update-plan.md §8.4).
 #
-# Fast checks (always run):
-#   1. scripts/validate_consistency.py        — 20 cross-file consistency checks
-#   2. generate_status_tables_from_yaml.py     — autogen-freshness (--check)
+# Slow check (opt-in with --tests / --all; runs first, because the consistency
+# validator compares the documentation with the fresh surefire reports):
+#   1. mvn test (ae-pattern-validator)         — validator test suite
 #
-# Slow check (opt-in with --tests / --all):
-#   3. mvn test (ae-pattern-validator)         — validator test suite
+# Fast checks (always run):
+#   2. scripts/validate_consistency.py        — cross-file consistency checks
+#   3. generate_status_tables_from_yaml.py     — autogen-freshness (--check)
+#
+# The consistency validator fails when the surefire reports are older than the
+# validator sources or the registry: run with --tests after changing YAML or Java.
 #
 # Usage:
 #   scripts/check.sh            # fast checks only
-#   scripts/check.sh --tests    # fast checks + mvn test
+#   scripts/check.sh --tests    # mvn test + fast checks
 #   scripts/check.sh --all      # alias for --tests
 #
 # Exit status is non-zero if any selected check fails.
@@ -31,7 +35,7 @@ for arg in "$@"; do
   case "$arg" in
     --tests|--all) RUN_TESTS=1 ;;
     -h|--help)
-      sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *)
       echo "Unknown argument: $arg (use --tests, --all, or --help)" >&2
@@ -63,12 +67,6 @@ run_step() {
   echo
 }
 
-run_step "Consistency validator (20 checks)" \
-  "$PYTHON" scripts/validate_consistency.py
-
-run_step "Autogen tables up to date" \
-  "$PYTHON" scripts/generate_status_tables_from_yaml.py --check
-
 if [ "$RUN_TESTS" -eq 1 ]; then
   if [ -f ae-pattern-validator/pom.xml ]; then
     run_step "ae-pattern-validator test suite" \
@@ -79,6 +77,12 @@ if [ "$RUN_TESTS" -eq 1 ]; then
     echo
   fi
 fi
+
+run_step "Consistency validator" \
+  "$PYTHON" scripts/validate_consistency.py
+
+run_step "Autogen tables up to date" \
+  "$PYTHON" scripts/generate_status_tables_from_yaml.py --check
 
 if [ "$FAILED" -eq 0 ]; then
   echo "ALL CHECKS PASSED"

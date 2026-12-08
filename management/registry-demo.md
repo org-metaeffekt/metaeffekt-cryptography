@@ -29,8 +29,8 @@ java -jar $JAR "ML-KEM-768"
 java -jar $JAR "ChaCha20-Poly1305"
 ```
 
-Tabular output: status (OK / WARN / ERROR), pattern, resolved family, OID,
-deviations. Exit code 0 if all valid.
+Tabular output: status (OK / WARN / FAIL), pattern, resolved family, OID,
+deviations. Exit code 0 if all valid (warnings do not change the exit code).
 
 ### 1.2 Template Mode (wildcards and enumerations allowed)
 
@@ -54,20 +54,23 @@ java -jar $JAR --authority bsi  "AES-128-GCM"     # OK — BSI TR-02102-1 Table 
 
 ```bash
 # Triple-DES across authorities
-java -jar $JAR --authority nist "3DES-CBC"        # WARN (deprecated)
-java -jar $JAR --authority bsi  "3DES-CBC"        # ERROR (disallowed by TR-02102-1)
+java -jar $JAR --authority nist "3DES-CBC"        # WARN:DISALLOWED_VALUE — SP 800-131A
+java -jar $JAR --authority bsi  "3DES-CBC"        # OK — not addressed in TR-02102-1, so no BSI posture is recorded
 ```
 
-Authority IDs: `nist | bsi | cnsa | iana | ietf | cabf | tcg`. Default is `nist`.
+Authority IDs: `nist | bsi | cnsa | iana | ietf | ietf-ikev2 | cabf | tcg`. Default is `nist`.
 
 ### 1.4 Detecting Broken / Withdrawn Algorithms
 
 ```bash
-java -jar $JAR "MD5"                              # ERROR — broken (collision attacks)
-java -jar $JAR "SHA-1"                            # ERROR — broken (SHAttered)
-java -jar $JAR "RC4"                              # ERROR — broken
-java -jar $JAR "DES-CBC"                          # ERROR — withdrawn (FIPS 46-3 withdrawn 2005)
+java -jar $JAR "MD5"                              # WARN:DISALLOWED_VALUE — broken (collision attacks)
+java -jar $JAR "SHA-1"                            # WARN:DISALLOWED_VALUE — disallowed (SHAttered)
+java -jar $JAR "RC4"                              # WARN:DISALLOWED_VALUE — disallowed
+java -jar $JAR "DES-CBC"                          # WARN:DISALLOWED_VALUE — broken (FIPS 46-3 withdrawn 2005)
 ```
+
+A posture finding is a warning: the pattern is well-formed, so the status is WARN and the exit code stays 0. Only
+malformed or unknown patterns produce FAIL and exit code 1.
 
 ---
 
@@ -78,8 +81,8 @@ java -jar $JAR "DES-CBC"                          # ERROR — withdrawn (FIPS 46
 # Reverse: OID -> pattern + family.
 java -jar $JAR --oid 2.16.840.1.101.3.4.1.46      # AES-256-GCM
 java -jar $JAR --oid 1.2.840.113549.1.1.11        # RSASSA-PKCS1-SHA-256
-java -jar $JAR --oid 2.16.840.1.101.3.4.3.17      # ML-DSA-87
-java -jar $JAR --oid 1.3.6.1.5.5.7.6.1            # X.509 signature OID example
+java -jar $JAR --oid 2.16.840.1.101.3.4.3.19      # ML-DSA-87
+java -jar $JAR --oid 1.2.840.10045.4.3.2          # ECDSA-SHA-256 (X.509 signature OID)
 ```
 
 Multiple OIDs in one call:
@@ -105,7 +108,7 @@ Output: subject, issuer, serial, signature algorithm + public key algorithm
 ### 3.2 CMS / PKCS#7
 
 ```bash
-java -jar $JAR --cms ae-pattern-validator/src/test/resources/cms/test-signed-rsa.p7
+java -jar $JAR --cms ae-pattern-validator/src/test/resources/cms/test-signed-rsa.der
 ```
 
 Output: content-type, signer info, digest algorithm, signature algorithm —
@@ -241,9 +244,8 @@ for fn in sorted(glob.glob('ae-pattern-validator/src/main/resources/registry/cr-
             print(f\"{e['id']:30s}  category={e.get('category')}\")"
 ```
 
-Expected output: FN-DSA (FIPS 206 pending), MLDSA44/65/87 (LAMPS Composite
-ML-DSA draft), Ascon-AEAD128 / Ascon-Hash256 / Ascon-XOF128 / Ascon-CXOF128
-(SP 800-232 draft), XChaCha20 (IETF I-D), BLS, OPAQUE-3DH, cdx:X3DH.
+Typical entries: MLDSA44/65/87 (LAMPS Composite ML-DSA draft), the Ascon family, XChaCha20 (IETF I-D), BLS and
+BLS12-381, OPAQUE-3DH. The number of entries per lifecycle state is in the distribution table (5.1).
 
 ### 5.4 Find Withdrawn Standards
 
@@ -256,9 +258,8 @@ for fn in sorted(glob.glob('ae-pattern-validator/src/main/resources/registry/cr-
             print(f\"{e['id']:30s}  category={e.get('category')}\")"
 ```
 
-Expected: DES, Skipjack, Dual_EC_DRBG, ANSIX931 PRNG, GOSTR3411 (1994 variant),
-SSL30-PRF, TLS10-PRF, RC4-HMAC, GOSTR3410 (1994 variant), cdx:TLS1-PRF,
-cdx:RSA-X931.
+Typical entries: DES, Skipjack, Dual_EC_DRBG, ANSIX931, SSL30-PRF, TLS10-PRF, RC4-HMAC, the withdrawn SECG and WTLS
+curves, and the pre-standard PQC names (CRYSTALS-Kyber, CRYSTALS-Dilithium, Falcon, SPHINCS+).
 
 ---
 
@@ -323,7 +324,7 @@ for e in yaml.safe_load(open('ae-pattern-validator/src/main/resources/registry/c
 
 ## 7. Consistency Validation
 
-### 7.1 Run All 19 Checks
+### 7.1 Run All Checks
 
 ```bash
 python3 scripts/validate_consistency.py
@@ -332,7 +333,7 @@ python3 scripts/validate_consistency.py
 Output: per-check OK/INFO/WARN/FAIL verdict, totals at end. Exit 0 on
 success, 1 on any FAIL.
 
-### 7.2 Single Check Snapshot (last three checks; taxonomy work)
+### 7.2 Single Check Snapshot (Summary Counts and Taxonomy Checks)
 
 ```bash
 python3 scripts/validate_consistency.py 2>&1 | grep -A1 "12\.\|13\.\|14\."
@@ -347,8 +348,9 @@ python3 scripts/generate_status_tables_from_yaml.py
 Touches: `cryptographic-protocol-status.md` (10 sections),
 `cryptographic-tls-cipher-suites.md` (14 sections),
 `ae-pattern-validator/src/main/resources/registry/README.md` (2 sections:
-category + lifecycle distributions). Reports "no changes" if YAML and
-markdown are already in sync.
+category + lifecycle distributions), `cryptographic-algorithms.md` (1 section:
+PQC lifecycle counts). Reports "no changes" if YAML and markdown are already
+in sync.
 
 ### 7.4 Dry-Run Check (CI-friendly)
 
@@ -356,8 +358,18 @@ markdown are already in sync.
 python3 scripts/generate_status_tables_from_yaml.py --check
 ```
 
-Exit non-zero if any AUTOGEN section is stale. Use as a pre-commit /
-pre-merge gate.
+Exit non-zero if any AUTOGEN section is stale.
+
+### 7.5 Run Everything before a Commit
+
+```bash
+scripts/check.sh            # consistency checks + autogen freshness
+scripts/check.sh --tests    # validator test suite first, then the above
+```
+
+`scripts/check.sh` is the single gate. Run it after every content change, and with `--tests` whenever YAML or Java
+files changed and always before a commit; the consistency validator fails when the test reports are older than the
+validator sources.
 
 ---
 
@@ -369,7 +381,7 @@ pre-merge gate.
 cd ae-pattern-validator && mvn test
 ```
 
-788 tests across 16 test classes. Detailed report at
+Test counts per class and the tested patterns are in
 [`management/validator-test-report.md`](validator-test-report.md).
 
 ### 8.2 Run a Specific Test Class
@@ -403,5 +415,5 @@ python3 scripts/validate_consistency.py
 python3 scripts/generate_status_tables_from_yaml.py --check
 ```
 
-Expected: 4 OK + 1 ERROR (MD5 broken); all 19 consistency checks pass;
+Expected: 4 OK + 1 WARN (MD5 broken), exit code 0; all consistency checks pass;
 autogen sections in sync.

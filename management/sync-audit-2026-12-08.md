@@ -1,7 +1,7 @@
 # Synchronisation Audit 2026-12-08
 
 Result of a repository-wide staleness audit (three parallel read-only passes, spot-checked) and a proposal for keeping
-derived content in sync before every commit. Status: **proposal — nothing in this file has been applied yet.**
+derived content in sync before every commit. Status: **steps 1 and 2 of section 3.6 applied on 2026-12-08** (see section 4); steps 3 to 5 are open. Sections 1 and 2 describe the state found by the audit, before the corrections.
 
 Sources of truth used: the `cr-*.yaml` registry (570 algorithm + 370 composite entries, 751 OIDs), the Java sources and
 tests, the surefire reports of 2026-12-08 (1410 tests, 17 classes), `pom.xml`, and the scripts. Not verifiable offline:
@@ -151,11 +151,12 @@ removed.
 
 ### 3.3 New Checks (`validate_consistency.py`)
 
-- [ ] Stale-term lint over documentation: `segments`, entry-level `note`, `AlgorithmRegistry`, `ietfIkev2`,
-  `equivalentPattern`, "N checks" vs the actual number.
-- [ ] Every `cdx:` / `spdx:` id mentioned in a document exists in the YAML.
-- [ ] Heading counts ("(93 patterns)") equal their table rows; sub-totals add up to stated totals.
-- [ ] Root README lists every top-level document, script and management file.
+- [x] Check 21 — stale-term lint over documentation: `segments`, `AlgorithmRegistry`, `ietfIkev2`,
+  `equivalentPattern`, "N checks" vs the actual number. Entry-level `note` is not linted (the word is legitimate inside
+  authority blocks).
+- [x] Check 22 — every `cdx:` / `spdx:` id mentioned in a document exists in the YAML.
+- [x] Check 23 — heading counts ("(93 patterns)") equal their table rows; sub-totals add up to stated totals.
+- [x] Check 24 — root README links every top-level document, script, management and inventory file.
 - [ ] Every registry entry is asserted by at least one instance test (closes the gaps in 2.4).
 - [ ] Documented CLI examples are executed and compared (golden-output test in the Maven suite), covering the validator
   README and the demo.
@@ -167,15 +168,49 @@ removed.
 
 ### 3.5 Enforcement before every Commit
 
-- [ ] `scripts/check.sh` as the single gate (already repaired on 2026-12-08: it selects the workspace venv).
-- [ ] Git `pre-commit` hooks in the outer repository and in the submodule that run `scripts/check.sh`, and
-  `scripts/check.sh --tests` when YAML or Java files are staged. Hooks are local and are installed by the user.
-- [ ] `check.sh` fails when the surefire reports are older than the newest YAML or Java source (stale test evidence).
+No git hooks (decision 2026-12-08): the checks are run by us as a regular routine, not enforced by the build.
+
+- [x] `scripts/check.sh` as the single gate (it selects the workspace venv; with `--tests` the suite runs first).
+- [x] Routine: `scripts/check.sh` after every content change; `scripts/check.sh --tests` whenever YAML or Java files
+  changed and always before changes are handed over for commit. The result is stated in the hand-over.
+- [x] `check.sh` fails (check 8) when the surefire reports are older than the newest YAML or Java source (stale test evidence),
+  so a skipped test run is visible.
 
 ### 3.6 Suggested Order
 
-1. 3.5 hook plus 3.3 lint checks (cheap, stops further drift).
+1. 3.5 routine and stale-evidence guard plus 3.3 lint checks (cheap, stops further drift).
 2. 3.4 corrections for the READMEs and the demo (most visible).
 3. 3.1 generators, starting with the test report appendices and the TLS tables (largest hand-maintained mirrors).
 4. 3.2 clean-up of remaining restated numbers.
 5. Test coverage gaps and REVIEW items.
+
+## 4. Progress
+
+### 4.1 Applied 2026-12-08 (Steps 1 and 2)
+
+- `scripts/validate_consistency.py`: checks 21–24 added; check 8 extended by the stale-evidence guard.
+- `scripts/check.sh`: test suite runs before the consistency validator; no restated check count; `--help` fixed.
+- `ae-pattern-validator/README.md`: options, all examples (re-run against the current CLI), Java API, deviation
+  codes, `parameters` terminology; registry and test sections no longer restate counts.
+- Registry `README.md`: alias and parameter counts, subType tables, both schemas, authority fields and ids, TCG overlay
+  locations, parameter types, field order.
+- `management/registry-demo.md`: expected results, OIDs, CMS fixture, check and test counts, `check.sh` routine.
+- Root `README.md`: document summaries, unguarded counts removed, Management section and script index added.
+- `management/validator-test-report.md`: Appendix B aligned with the template tests (16 stale rows removed, 14 added,
+  149 rows); Appendix A total corrected to 295; per-class descriptions state the real coverage.
+- `cryptographic-registry-inconsistencies.md`: the five SP 800-185 rows no longer name non-existent `cdx:` ids.
+
+### 4.2 Found while applying (REVIEW)
+
+- The same certificate signature (`RSASSA-PKCS1-SHA-256`) is labelled `[DISALLOWED]` by `--cert` and `[DEPRECATED]`
+  as `embeddedCert.signatureAlgorithm` by `--cms`.
+- `Main`'s help text and unknown-authority message omit `ietf-ikev2`, which the CLI accepts.
+- `AES-999-GCM` reports "not in the controlled vocabulary for mode" plus `EXTRA_SEGMENT: GCM`: an unknown key length
+  is attributed to the next parameter because `keyLength` is optional.
+
+### 4.3 Still open from Section 2
+
+Appendix A (43 tested instance patterns missing), the registry statistics and per-class descriptions are still
+hand-maintained (step 3). Not yet corrected: design record, taxonomy documents, plan, catalogue documents
+(`cryptographic-algorithms.md` counts, authority-inconsistency statistics and examples, registry-inconsistency
+counts, TLS tables, governance figures), script docstrings, and all REVIEW items.
