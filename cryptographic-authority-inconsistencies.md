@@ -97,15 +97,21 @@ rather than being split into multiple columns.
 
 ## Summary
 
-Total comparable rows across both files: **217**
+The figures below are generated from the two status documents by
+`scripts/generate_status_tables_from_yaml.py` (same computation as check 9 of
+`scripts/validate_consistency.py`).
+
+<!-- AUTOGEN:BEGIN authority-divergence-summary -->
+Total comparable rows across both files: **202**
 
 | Category | Count | Share |
 |:---|---:|---:|
-| All authorities agree | 61 | 28 % |
-| Diverging guidance | 156 | 72 % |
-| ↳ MAJOR (tier diff ≥ 3) | 56 | 26 % |
-| ↳ MEDIUM (tier diff = 2) | 23 | 11 % |
-| ↳ minor (tier diff = 1) | 77 | 35 % |
+| All authorities agree | 47 | 23 % |
+| Diverging guidance | 155 | 77 % |
+| ↳ MAJOR (tier diff ≥ 3) | 45 | 22 % |
+| ↳ MEDIUM (tier diff = 2) | 9 | 4 % |
+| ↳ minor (tier diff = 1) | 101 | 50 % |
+<!-- AUTOGEN:END authority-divergence-summary -->
 
 The high MAJOR count is **driven primarily by CNSA 2.0's restrictive scope** —
 CNSA mandates only AES-256, SHA-384, ML-KEM-1024, ML-DSA-87, and the SP 800-208
@@ -117,7 +123,7 @@ approve it.
 
 ## MAJOR Divergence Patterns
 
-The 56 MAJOR divergences cluster into a few distinct policy disagreements:
+The MAJOR divergences cluster into a few distinct policy disagreements:
 
 ### Pattern A: CNSA excludes NIST/BSI approved Algorithms
 

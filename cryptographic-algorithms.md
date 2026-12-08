@@ -941,11 +941,12 @@ Each composite algorithm combines ML-DSA with a traditional signature algorithm,
 
 ## Summary Counts
 
+<!-- AUTOGEN:BEGIN summary-counts -->
 | Category | Count |
 |:---|:---|
 | Symmetric block ciphers (approved + legacy, incl. 2TDEA, Magma) | 43 |
 | Symmetric stream ciphers (incl. 3GPP: A5, EEA/EIA, MILENAGE, TUAK) | 32 |
-| Block cipher modes (inc. AEAD, FPE, tweakable, Ascon-AEAD128) | 36 |
+| Block cipher modes (inc. AEAD, FPE, tweakable, Ascon-AEAD128) | 32 |
 | Hash functions and XOFs (incl. SP 800-185 TupleHash/ParallelHash, GOSTR3411) | 46 |
 | Non-cryptographic checksums | 4 |
 | Message authentication codes (incl. KMACXOF128/256, GOST MACs) | 20 |
@@ -958,16 +959,18 @@ Each composite algorithm combines ML-DSA with a traditional signature algorithm,
 | Key derivation functions (incl. CatKDF, KeyCombine) | 13 |
 | Password hashing (incl. Windows) | 10 |
 | Password-based encryption frameworks | 3 |
-| PKCS / protocol frameworks | 7 |
-| Post-quantum KEMs (lifecycle breakdown below) | 31 |
-| Post-quantum signatures (lifecycle breakdown below) | 62 |
+| PKCS / protocol frameworks | 4 |
+| Post-quantum KEMs (lifecycle breakdown below) | 29 |
+| Post-quantum signatures (lifecycle breakdown below) | 66 |
 | NIST SP 800-90A DRBGs | 12 |
 | Accumulator-based CSPRNGs | 2 |
 | OS entropy APIs and hardware RNGs | 10 |
-| Non-cryptographic PRNGs (incl. Xoroshiro) | 7 |
+| Non-cryptographic PRNGs (incl. Xoroshiro) | 6 |
+| Additional random number generators (ISAAC, ANSI X9.31) | 2 |
 | Padding / encoding schemes | 5 |
-| Composite / hybrid constructs (incl. 18 Composite ML-DSA) | 22 |
-| **Total** | **~541** |
+| Composite / hybrid constructs (incl. Composite ML-DSA) | 22 |
+| **Total** | **541** |
+<!-- AUTOGEN:END summary-counts -->
 
 ### Post-quantum Algorithm Counts by Lifecycle
 

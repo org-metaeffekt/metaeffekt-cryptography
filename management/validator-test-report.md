@@ -43,7 +43,10 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 
 ## Registry Statistics
 
-Algorithm files (recomputed from the `cr-*.yaml` files on 2026-12-08):
+Generated from the `cr-*.yaml` files by `scripts/generate_status_tables_from_yaml.py`.
+
+<!-- AUTOGEN:BEGIN registry-statistics -->
+Algorithm files:
 
 | Registry file | Entries | Parameters defined | Fixed identifiers | Wildcard |
 |---------------|:-------:|:------------------:|:-----------------:|:--------:|
@@ -59,9 +62,8 @@ Algorithm files (recomputed from the `cr-*.yaml` files on 2026-12-08):
 | `cr-spdx.yaml` | 38 | 8 | 30 | 0 |
 | **Total** | **570** | **184** | **318** | **68** |
 
-The seven composite files (`cr-tls.yaml` 197, `cr-spdm.yaml` 49, `cr-ssh.yaml` 43, `cr-ipsec.yaml` 36,
-`cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13 — 370 entries) hold fixed composite identifiers
-without a `parameters` field.
+Composite files (370 entries, fixed composite identifiers without a `parameters` field): `cr-tls.yaml` 197,
+`cr-spdm.yaml` 49, `cr-ssh.yaml` 43, `cr-ipsec.yaml` 36, `cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13.
 
 ### Entry Validation Modes
 
@@ -75,22 +77,23 @@ Algorithm entries only (570):
 
 ### Status Distribution
 
-Entry-level NIST posture (`authorities.nist.status`) across the 570 algorithm entries. Postures on individual
-parameter values (e.g. key lengths, hash functions) are not counted here.
+Entry-level NIST posture (`authorities.nist.status`) across the 570 algorithm entries. Postures on
+individual parameter values (e.g. key lengths, hash functions) are not counted here.
 
 | Status | Count | Examples |
 |--------|:-----:|---------|
-| `approved` | 240 | ECIES, SM2, LMS, XMSS, FFDH, HPKE, MQV |
-| `non-approved` | 128 | BN-P256, SM2-P256, ristretto255, decaf448, BLS12-381, GOST parameter sets |
-| `disallowed` | 62 | RSAES-PKCS1, brainpoolP160r1, secp192k1, sect163r1, secp112r1 |
-| `recommended` | 25 | RSAES-OAEP, RSASSA-PSS, ECDSA, EdDSA, ECDH, SHA, SHA3, HKDF |
-| `deprecated` | 19 | RSASSA-PKCS1, DSA, MD6, CBC-MAC, CRYSTALS-Kyber, CRYSTALS-Dilithium |
-| `conditional` | 12 | brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256k1, Poly1305 |
-| `broken` | 12 | MD5, MD4, MD2, SIKE, Rainbow, GeMSS, A5/2, DES, FEAL, PANAMA, CMEA |
-| no entry-level status | 72 | Redirect and umbrella entries (P, K, B), entries carrying only a note (HAS-160, CAST3) |
+| `recommended` | 25 | RSAES-OAEP, RSASSA-PSS, ECDSA, EdDSA, Ed25519, Ed448 |
+| `approved` | 240 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
+| `conditional` | 12 | brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256k1, brainpoolP224r1, brainpoolP320r1 |
+| `non-approved` | 128 | BN-P256, BN-P638, SM2-P256, ristretto255, decaf448, BLS12-381 |
+| `deprecated` | 19 | RSASSA-PKCS1, DSA, cdx:TLS1-PRF, MD6, CBC-MAC, CRYSTALS-Kyber |
+| `disallowed` | 62 | RSAES-PKCS1, cdx:RSA-X931, brainpoolP160r1, brainpoolP192r1, brainpoolP160t1, brainpoolP192t1 |
+| `broken` | 12 | MD5, MD4, MD2, SIKE, Rainbow, GeMSS |
+| no entry-level status | 72 | cdx:PBMAC1, cdx:X3DH, cdx:J-PAKE, cdx:WOTSP, cdx:IKE_PRF_DERIVE, cdx:IKE1_PRF_DERIVE |
 
 In addition, 94 naming-alternative entries (`cdx:`, `spdx:`, no-dash and SECG/X9.62 spellings) carry
 `patternStatus: deprecated` (pattern canonicity — separate from security posture).
+<!-- AUTOGEN:END registry-statistics -->
 
 ---
 
@@ -118,14 +121,20 @@ matched — zero unmatched. Split into two test sets.
 
 ---
 
-## Appendix A: all Instance Patterns tested (295)
+## Appendix A: all Instance Patterns tested
 
-Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
+Concrete algorithm strings validated in `INSTANCE` mode with an asserted registry entry, grouped by the
+registry file of that entry. Generated from the test sources; includes expected-invalid cases whose entry is
+still resolved. The patterns of `SpdxCoverageTest` and `CycloneDxCurveCoverageTest` are described in their own
+sections and not repeated here.
 
-### Symmetric Ciphers (93 patterns)
+<!-- AUTOGEN:BEGIN tested-instance-patterns -->
+337 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
 
-| Pattern | Family |
-|---------|--------|
+### Symmetric Ciphers (95 patterns)
+
+| Pattern | Entry |
+|---------|-------|
 | `128-EEA1` | `128-EEA1` |
 | `128-EEA3` | `128-EEA3` |
 | `128-EIA1` | `128-EIA1` |
@@ -137,6 +146,7 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `3Way` | `3Way` |
 | `AES-128-CBC` | `AES` |
 | `AES-128-GCM` | `AES` |
+| `AES-128-GMAC` | `AES` |
 | `AES-256-ECB` | `AES` |
 | `AES-256-GCM` | `AES` |
 | `AES-256-GCM-SIV` | `AES` |
@@ -147,12 +157,14 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `AES-KWP-128` | `AES-KWP` |
 | `AES-Wrap-256` | `AES-KW` |
 | `ARIA-128` | `ARIA` |
+| `ARIA-128-GCM` | `ARIA` |
 | `Adiantum` | `Adiantum` |
 | `Ascon-AEAD128` | `Ascon-AEAD128` |
 | `Blowfish` | `Blowfish` |
 | `Blowfish-128` | `Blowfish` |
 | `Blowfish-448-CBC` | `Blowfish` |
 | `CAMELLIA-128` | `Camellia` |
+| `CAMELLIA-256-CBC` | `Camellia` |
 | `CAST3-CBC` | `CAST3` |
 | `CAST5` | `CAST5` |
 | `CAST6-128` | `CAST6` |
@@ -177,7 +189,6 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `Khazad` | `Khazad` |
 | `LOKI91` | `LOKI91` |
 | `Lucifer` | `Lucifer` |
-| `Magma` | `Magma` |
 | `MILENAGE` | `MILENAGE` |
 | `MISTY1` | `MISTY1` |
 | `MULTI2` | `MULTI2` |
@@ -220,10 +231,10 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `ZipCrypt` | `ZipCrypt` |
 | `f8` | `f8` |
 
-### Hash Functions and Checksums (44 patterns)
+### Hash Functions and Checksums (52 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `Adler-32` | `Adler` |
 | `Ascon-CXOF128` | `Ascon-CXOF128` |
 | `Ascon-Hash256` | `Ascon-Hash256` |
@@ -244,20 +255,24 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `MD5-extra` | `MD5` |
 | `MD6-256` | `MD6` |
 | `MDC-2` | `MDC-2` |
+| `ParallelHash128` | `ParallelHash128` |
+| `ParallelHash256` | `ParallelHash256` |
+| `ParallelHashXOF128` | `ParallelHashXOF128` |
+| `ParallelHashXOF256` | `ParallelHashXOF256` |
 | `RIPEMD-160` | `RIPEMD` |
 | `SHA-1` | `SHA` |
 | `SHA-224` | `SHA` |
 | `SHA1` | `SHA1` |
 | `SHA224` | `SHA224` |
 | `SHA256` | `SHA256` |
-| `SHA384` | `SHA384` |
-| `SHA512` | `SHA512` |
 | `SHA3-224` | `SHA3` |
 | `SHA3-256` | `SHA3` |
 | `SHA3224` | `SHA3224` |
 | `SHA3256` | `SHA3256` |
 | `SHA3384` | `SHA3384` |
 | `SHA3512` | `SHA3512` |
+| `SHA384` | `SHA384` |
+| `SHA512` | `SHA512` |
 | `SHAKE128-256` | `SHAKE128` |
 | `SHAKE256-256` | `SHAKE256` |
 | `SM3` | `SM3` |
@@ -265,20 +280,28 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `SipHash-128` | `SipHash` |
 | `Skein-512` | `Skein` |
 | `Tiger-192` | `Tiger` |
+| `TupleHash128` | `TupleHash128` |
+| `TupleHash256` | `TupleHash256` |
+| `TupleHashXOF128` | `TupleHashXOF128` |
+| `TupleHashXOF256` | `TupleHashXOF256` |
 | `Whirlpool` | `Whirlpool` |
 | `cSHAKE128-256` | `cSHAKE128` |
 | `cSHAKE256-256` | `cSHAKE256` |
 
-### Message Authentication Codes (16 patterns)
+### Message Authentication Codes (22 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `AES-CMAC-128` | `AES-CMAC` |
 | `AES-CMAC-PRF-128` | `AES-CMAC` |
 | `CBC-MAC` | `CBC-MAC` |
 | `GMAC-128` | `GMAC` |
-| `HMAC-SHA-224` | `HMAC` |
+| `GOST-28147-MAC` | `GOST-28147-MAC` |
+| `HMAC-GOSTR3411` | `HMAC-GOSTR3411` |
+| `HMAC-GOSTR3411-2012-256` | `HMAC-GOSTR3411-2012` |
+| `HMAC-GOSTR3411-2012-512` | `HMAC-GOSTR3411-2012` |
 | `HMAC-MD5` | `HMAC` |
+| `HMAC-SHA-224` | `HMAC` |
 | `HMAC-SHA-256` | `HMAC` |
 | `HMACSHA1` | `HMACSHA1` |
 | `HMACSHA256` | `HMACSHA256` |
@@ -286,20 +309,23 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `HMACSHA512` | `HMACSHA512` |
 | `KMAC128-256` | `KMAC128` |
 | `KMAC256-256` | `KMAC256` |
+| `KMACXOF128` | `KMACXOF128` |
+| `KMACXOF256` | `KMACXOF256` |
 | `Poly1305` | `Poly1305` |
 | `Poly1305-AES` | `Poly1305` |
 | `UMAC-128` | `UMAC` |
 
-### Asymmetric Cryptography (42 patterns)
+### Asymmetric Cryptography (48 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `BLS-BLS12-381` | `BLS` |
 | `BlumGoldwasser` | `BlumGoldwasser` |
 | `DLIES-2048-SHA-256` | `DLIES` |
 | `DSA-2048-test` | `DSA` |
 | `ECDH-Curve25519` | `ECDH` |
 | `ECDH-P-256` | `ECDH` |
+| `ECDSA-NoSuchCurve-SHA-256` | `ECDSA` |
 | `ECDSA-P-256-SHA-256` | `ECDSA` |
 | `ECIES-test-test` | `ECIES` |
 | `Ed25519` | `Ed25519` |
@@ -310,13 +336,15 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `FFDH-ffdhe3072` | `FFDH` |
 | `GOSTR3410` | `GOSTR3410` |
 | `GOSTR3410-2012` | `GOSTR3410-2012` |
+| `GOSTR3410-2012-256` | `GOSTR3410-2012` |
+| `GOSTR3410-2012-512` | `GOSTR3410-2012` |
 | `HPKE-test-test-test` | `HPKE` |
 | `LMOTS-test` | `LMOTS` |
 | `LMS-test` | `LMS` |
 | `LUC-2048` | `LUC` |
+| `MLS` | `MLS` |
 | `MQV-test` | `MQV` |
 | `McEliece` | `McEliece` |
-| `MLS` | `MLS` |
 | `NTRUEncrypt-test` | `NTRUEncrypt` |
 | `OPAQUE-3DH` | `OPAQUE-3DH` |
 | `RSA-OAEP-3072` | `RSAES-OAEP` |
@@ -324,7 +352,9 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `RSAES-OAEP-3072` | `RSAES-OAEP` |
 | `RSAES-PKCS1-2048` | `RSAES-PKCS1` |
 | `RSASSA-PKCS1-2048` | `RSASSA-PKCS1` |
+| `RSASSA-PKCS1-3072-SHA-256` | `RSASSA-PKCS1` |
 | `RSASSA-PSS-3072` | `RSASSA-PSS` |
+| `RSASSA-PSS-3072-SHA-256` | `RSASSA-PSS` |
 | `Rabin-2048` | `Rabin` |
 | `SM2` | `SM2` |
 | `SM9-SIG` | `SM9` |
@@ -334,18 +364,23 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `SRTP` | `SRTP` |
 | `X25519` | `ECDH` |
 | `XMSS-test` | `XMSS` |
+| `XMSSMT-SHA2-20/2-256` | `XMSSMT` |
 | `XMSSMT-test` | `XMSSMT` |
 | `XTR` | `XTR` |
 
-### Post-quantum Cryptography (44 patterns)
+### Post-quantum Cryptography (53 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
+| `ALTEQ` | `ALTEQ` |
 | `BIKE-L1` | `BIKE` |
 | `CROSS` | `CROSS` |
 | `ClassicMcEliece-348864` | `ClassicMcEliece` |
+| `Dilithium-3` | `CRYSTALS-Dilithium` |
+| `Dilithium-5-aes` | `CRYSTALS-Dilithium` |
 | `FAEST-128s` | `FAEST` |
 | `FN-DSA-512` | `FN-DSA` |
+| `Falcon-512` | `Falcon` |
 | `FireSaber` | `FireSaber` |
 | `FrodoKEM-640` | `FrodoKEM` |
 | `GeMSS-128` | `GeMSS` |
@@ -354,6 +389,8 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `HashML-DSA-44` | `HashML-DSA` |
 | `HashSLH-DSA-SHA2-128s` | `HashSLH-DSA` |
 | `HashSLH-DSA-SHAKE-128s` | `HashSLH-DSA` |
+| `Kyber-1024-90s` | `CRYSTALS-Kyber` |
+| `Kyber-512` | `CRYSTALS-Kyber` |
 | `LESS` | `LESS` |
 | `LightSaber` | `LightSaber` |
 | `MAYO-1` | `MAYO` |
@@ -379,6 +416,9 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `SLH-DSA-SHA2-128s` | `SLH-DSA` |
 | `SLH-DSA-SHAKE-128s` | `SLH-DSA` |
 | `SNOVA` | `SNOVA` |
+| `SPHINCS+-haraka-192s` | `SPHINCS+` |
+| `SPHINCS+-sha2-128s-robust` | `SPHINCS+` |
+| `SPHINCS+-shake-256f-simple` | `SPHINCS+` |
 | `SQIsign` | `SQIsign` |
 | `SQIsign2D` | `SQIsign2D` |
 | `Saber` | `Saber` |
@@ -386,16 +426,17 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `ntrulpr761` | `ntrulpr761` |
 | `sntrup761` | `sntrup761` |
 
-### Key Derivation and Password Hashing (27 patterns)
+### Key Derivation and Password Hashing (32 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `ANSI-KDF-X9.42-SHA-256` | `ANSI-KDF-X9.42` |
 | `ANSI-KDF-X9.63-SHA-256` | `ANSI-KDF-X9.63` |
 | `Argon2d` | `Argon2d` |
 | `Argon2i` | `Argon2i` |
-| `CatKDF-KMAC` | `CatKDF` |
 | `Argon2id` | `Argon2id` |
+| `Argon2id-19456-2-1-16-0-0-32` | `Argon2id` |
+| `CatKDF-KMAC` | `CatKDF` |
 | `HKDF-SHA-256` | `HKDF` |
 | `IKEv2-PRF-SHA-256` | `IKEv2-PRF` |
 | `KeyCombine` | `KeyCombine` |
@@ -408,7 +449,10 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `PBKDF1-SHA-256` | `PBKDF1` |
 | `PBKDF2-SHA-256` | `PBKDF2` |
 | `SP800-108-CounterKDF-HMAC` | `SP800-108` |
+| `SP800-108-CounterKDF-HMAC-SHA-256-256` | `SP800-108` |
 | `SP800-56C-OneStep-SHA-256` | `SP800-56C` |
+| `SP800-56C-TwoStep-CounterKDF-HMAC-SHA-256-256` | `SP800-56C` |
+| `SP800_108_Counter` | `SP800-108` |
 | `SSH-KDF-SHA-256` | `SSH-KDF` |
 | `SSL30-PRF` | `SSL30-PRF` |
 | `TLS10-PRF` | `TLS10-PRF` |
@@ -417,11 +461,12 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `bcrypt-12` | `bcrypt` |
 | `scrypt-16384-8-1` | `scrypt` |
 | `yescrypt` | `yescrypt` |
+| `yescrypt-14-8-1-0` | `yescrypt` |
 
-### Random Number Generators (23 patterns)
+### Random Number Generators (27 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `A5/1` | `A5/1` |
 | `A5/1-something` | `A5/1` |
 | `A5/2` | `A5/2` |
@@ -445,28 +490,39 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `Xoroshiro` | `Xoroshiro` |
 | `Xoshiro` | `Xoshiro` |
 | `Yarrow-AES` | `Yarrow` |
+| `dev-random` | `dev-random` |
+| `dev-urandom` | `dev-urandom` |
+| `getentropy` | `getentropy` |
+| `getrandom` | `getrandom` |
 
-### CycloneDX-specific Families (6 patterns)
+### CycloneDX-specific Families (8 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `ECDHE-P-256` | `cdx:ECDHE` |
 | `Ed25519ctx` | `cdx:Ed25519ctx` |
 | `Ed25519ph` | `cdx:Ed25519ph` |
 | `Ed448ctx` | `cdx:Ed448ctx` |
 | `Ed448ph` | `cdx:Ed448ph` |
 | `FFDHE-ffdhe4096` | `cdx:FFDHE` |
+| `IKE1-PRF-DERIVE-SHA-256` | `cdx:IKE1_PRF_DERIVE` |
+| `J-PAKE-ffdhe2048-HKDF-HMAC` | `cdx:J-PAKE` |
+<!-- AUTOGEN:END tested-instance-patterns -->
 
-## Appendix B: all Template Patterns tested (149)
+## Appendix B: all Template Patterns tested
 
 Pattern templates validated in `TEMPLATE` mode, organized by taxonomy. Templates may
 contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeholders
-(`{x}`). Enumeration values are checked against the controlled vocabulary.
+(`{x}`). Enumeration values are checked against the controlled vocabulary. Generated from the test sources
+(templates validated with an asserted registry entry).
+
+<!-- AUTOGEN:BEGIN tested-template-patterns -->
+149 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
 
 ### Symmetric Ciphers (51 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `128-EEA1` | `128-EEA1` |
 | `128-EEA3` | `128-EEA3` |
 | `128-EIA1` | `128-EIA1` |
@@ -521,8 +577,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### Hash Functions and Checksums (19 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `Ascon-CXOF128` | `Ascon-CXOF128` |
 | `Ascon-Hash256` | `Ascon-Hash256` |
 | `Ascon-XOF128` | `Ascon-XOF128` |
@@ -531,8 +587,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `BLAKE2s-(160\|256)` | `BLAKE2s` |
 | `BLAKE2s-(160\|256)-HMAC` | `BLAKE2s` |
 | `BLAKE3[-{outputLength}]` | `BLAKE3` |
-| `GOSTR3411-2012-(256\|512)` | `GOSTR3411-2012` |
 | `GOSTR3411` | `GOSTR3411` |
+| `GOSTR3411-2012-(256\|512)` | `GOSTR3411-2012` |
 | `MD2` | `MD2` |
 | `MD4` | `MD4` |
 | `MD5` | `MD5` |
@@ -545,8 +601,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### Message Authentication Codes (5 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `AES-CMAC-PRF-128` | `AES-CMAC` |
 | `HMAC-GOSTR3411-2012-(256\|512)` | `HMAC-GOSTR3411-2012` |
 | `HMAC[-{hashAlgorithm}][-{tagLength}]` | `HMAC` |
@@ -555,15 +611,15 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### Asymmetric Cryptography (17 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `BLS(13-381\|13-377\|BN254)` | `BLS` |
 | `BLS[-{ellipticCurve}]` | `BLS` |
 | `DSA[-{length}][-{hashAlgorithm}]` | `DSA` |
 | `ECDSA[-{ellipticCurve}][-{hashAlgorithm}]` | `ECDSA` |
 | `ElGamal[-{keyLength}]` | `ElGamal` |
-| `GOSTR3410-2012-(256\|512)` | `GOSTR3410-2012` |
 | `GOSTR3410` | `GOSTR3410` |
+| `GOSTR3410-2012-(256\|512)` | `GOSTR3410-2012` |
 | `OPAQUE-3DH[-{group}][-{hashAlgorithm}][-{ksf}][-{kdf}][-{mac}]` | `OPAQUE-3DH` |
 | `SM2[-256]` | `SM2` |
 | `SM9-(ENC\|ENCRYPTION\|PKE\|PUBLICKEY-ENCRYPTION\|PUBLIC-KEY-ENCRYPTION)` | `SM9` |
@@ -577,8 +633,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### Post-quantum Cryptography (5 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `HashML-DSA-(44\|65\|87)[-{hashAlgorithm}]` | `HashML-DSA` |
 | `HashSLH-DSA-(SHA2\|SHAKE)-(128s\|128f\|192s\|192f\|256s\|256f)[-{hashAlgorithm}]` | `HashSLH-DSA` |
 | `ML-DSA-(44\|65\|87)` | `ML-DSA` |
@@ -587,8 +643,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### Key Derivation and Password Hashing (12 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `ANSI-KDF-X9.42[-{hashAlgorithm}]` | `ANSI-KDF-X9.42` |
 | `ANSI-KDF-X9.63[-{hashAlgorithm}]` | `ANSI-KDF-X9.63` |
 | `HKDF[-{hashAlgorithm}]` | `HKDF` |
@@ -604,8 +660,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### Random Number Generators (7 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `A5/1` | `A5/1` |
 | `A5/2` | `A5/2` |
 | `CTR_DRBG[-{cipherAlgorithm}][-{keyLength}]` | `CTR_DRBG` |
@@ -616,8 +672,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 
 ### CycloneDX-specific Families (33 patterns)
 
-| Pattern | Family |
-|---------|--------|
+| Pattern | Entry |
+|---------|-------|
 | `CMAC` | `cdx:CMAC` |
 | `CMAC[-{cipherAlgorithm}][-{length}]` | `cdx:CMAC` |
 | `EC-ElGamal[-{ellipticCurve}]` | `cdx:EC-ElGamal` |
@@ -626,8 +682,8 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `FFMQV[-{namedGroup}]` | `cdx:FFMQV` |
 | `GOST28147[-{mode}][-{padding}]` | `cdx:GOST28147` |
 | `GOST28147_MAC` | `cdx:GOST28147_MAC` |
-| `GOST38147[-{mode}][-{padding}]` | `cdx:GOST38147` (pre-2026-05-02 upstream typo, retained) |
-| `GOST38147_MAC` | `cdx:GOST38147_MAC` (pre-2026-05-02 upstream typo, retained) |
+| `GOST38147[-{mode}][-{padding}]` | `cdx:GOST38147` |
+| `GOST38147_MAC` | `cdx:GOST38147_MAC` |
 | `GOSTR3411_HMAC` | `cdx:GOSTR3411_HMAC` |
 | `IKE1_Extended_DERIVE` | `cdx:IKE1_Extended_DERIVE` |
 | `IKE1_PRF_DERIVE` | `cdx:IKE1_PRF_DERIVE` |
@@ -651,3 +707,4 @@ contain wildcards (`*`), enumerations (`[a\|b]`, `(a\|b)`), and variable placeho
 | `WOTSP-(SHA2\|SHAKE)[_{nbits}]` | `cdx:WOTSP` |
 | `X3DH` | `cdx:X3DH` |
 | `X3DH[-{hashAlgorithm}]` | `cdx:X3DH` |
+<!-- AUTOGEN:END tested-template-patterns -->

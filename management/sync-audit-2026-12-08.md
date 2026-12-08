@@ -1,7 +1,7 @@
 # Synchronisation Audit 2026-12-08
 
 Result of a repository-wide staleness audit (three parallel read-only passes, spot-checked) and a proposal for keeping
-derived content in sync before every commit. Status: **steps 1 and 2 of section 3.6 applied on 2026-12-08** (see section 4); steps 3 to 5 are open. Sections 1 and 2 describe the state found by the audit, before the corrections.
+derived content in sync before every commit. Status: **steps 1 to 3 of section 3.6 applied on 2026-12-08** (see section 4); steps 4 and 5 are open. Sections 1 and 2 describe the state found by the audit, before the corrections.
 
 Sources of truth used: the `cr-*.yaml` registry (570 algorithm + 370 composite entries, 751 OIDs), the Java sources and
 tests, the surefire reports of 2026-12-08 (1410 tests, 17 classes), `pom.xml`, and the scripts. Not verifiable offline:
@@ -136,13 +136,14 @@ removed.
 
 ### 3.1 Generate instead of Maintain (extend `generate_status_tables_from_yaml.py`)
 
-- [ ] Registry README: overview numbers, both file tables, subType lists.
-- [ ] Validator README: registry table and test table.
-- [ ] Test report: per-class counts (from surefire), Registry Statistics, Appendix A and B (extracted from the test
-  sources).
-- [ ] TLS document §1–§11 tables and the §8 summary (from the composite YAMLs).
-- [ ] Authority-inconsistency statistics (from check 9's computation).
-- [ ] `cryptographic-algorithms.md` Summary Counts per category (from section row counts).
+- [x] Registry README: overview numbers, both file tables, subType lists — kept hand-written (the tables carry
+  prose) and guarded by the new check 25 instead of generated.
+- [x] Validator README: registry table and test table — counts removed in step 2; nothing left to generate.
+- [x] Test report: Registry Statistics, Appendix A and B (extracted from the test sources). Per-class counts stay in
+  the hand-written table, guarded by check 8 against surefire.
+- [x] TLS document §1–§11 tables and the §8 summary (from the composite YAMLs).
+- [x] Authority-inconsistency statistics (from check 9's computation).
+- [x] `cryptographic-algorithms.md` Summary Counts per category (from section row counts).
 
 ### 3.2 Remove volatile Numbers from Prose
 
@@ -200,7 +201,35 @@ No git hooks (decision 2026-12-08): the checks are run by us as a regular routin
   149 rows); Appendix A total corrected to 295; per-class descriptions state the real coverage.
 - `cryptographic-registry-inconsistencies.md`: the five SP 800-185 rows no longer name non-existent `cdx:` ids.
 
-### 4.2 Found while applying (REVIEW)
+### 4.2 Applied 2026-12-08 (Step 3)
+
+New module `scripts/autogen_derived.py` (renderers), wired into `scripts/generate_status_tables_from_yaml.py`. A
+section whose marker pair is missing is now an error instead of a warning.
+
+| Document | Generated section | Source | Effect |
+|:---|:---|:---|:---|
+| `management/validator-test-report.md` | Appendix A | test sources | 295 → 337 patterns |
+| `management/validator-test-report.md` | Appendix B | test sources | 149 patterns (unchanged content) |
+| `management/validator-test-report.md` | Registry Statistics | `cr-*.yaml` | same figures, examples now derived |
+| `cryptographic-tls-cipher-suites.md` | §1–§7, §9–§11 tables | composite YAMLs | 230 → 289 entries; existing rows unchanged |
+| `cryptographic-tls-cipher-suites.md` | §8 summary | composite YAMLs | all 7 protocols, 370 entries |
+| `cryptographic-algorithms.md` | Summary Counts | catalogue rows | 5 category counts corrected; sums to 541 |
+| `cryptographic-authority-inconsistencies.md` | divergence statistics | status documents | 217 → 202 rows; 45 / 9 / 101 |
+
+Rules built into the generators:
+
+- Appendix A and B list every pattern validated with an asserted registry entry, grouped by the registry file of that
+  entry. `SpdxCoverageTest` and `CycloneDxCurveCoverageTest` are excluded (own report sections), so the `Magma` row,
+  which only the SPDX test produced, is no longer in Appendix A.
+- Summary Counts are defined by `SUMMARY_SPEC` (label → catalogue sections, subsections, crypto class). The generator
+  fails when a catalogue row is not counted exactly once, so a new section cannot be forgotten. The two rows of §27
+  (ISAAC, ANSI X9.31) were previously folded into "Non-cryptographic PRNGs" and now have their own row.
+- TLS 1.2 cipher suites are assigned to §2–§5 by their IANA name; an unknown name pattern is an error.
+
+Check 25 added: registry README figures (per-file entry counts, alias, parameter, implicit-parameter and per-protocol
+counts) and documentation of every subType in use.
+
+### 4.3 Found while applying (REVIEW)
 
 - The same certificate signature (`RSASSA-PKCS1-SHA-256`) is labelled `[DISALLOWED]` by `--cert` and `[DEPRECATED]`
   as `embeddedCert.signatureAlgorithm` by `--cms`.
@@ -208,9 +237,9 @@ No git hooks (decision 2026-12-08): the checks are run by us as a regular routin
 - `AES-999-GCM` reports "not in the controlled vocabulary for mode" plus `EXTRA_SEGMENT: GCM`: an unknown key length
   is attributed to the next parameter because `keyLength` is optional.
 
-### 4.3 Still open from Section 2
+### 4.4 Still open from Section 2
 
-Appendix A (43 tested instance patterns missing), the registry statistics and per-class descriptions are still
-hand-maintained (step 3). Not yet corrected: design record, taxonomy documents, plan, catalogue documents
-(`cryptographic-algorithms.md` counts, authority-inconsistency statistics and examples, registry-inconsistency
-counts, TLS tables, governance figures), script docstrings, and all REVIEW items.
+Not yet corrected: design record, taxonomy documents, plan, the remaining catalogue items
+(`cryptographic-algorithms.md` SPDX and coverage tables, authority-inconsistency example tables and tier
+description, registry-inconsistency counts, governance figures), the per-class descriptions of the test report
+(they change with step 5), the `generate_protocol_composites.py` docstring, and all REVIEW items.

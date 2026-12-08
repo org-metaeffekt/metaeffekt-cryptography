@@ -608,8 +608,11 @@ def parse_authority_tables(text: str) -> list[tuple[int, str, dict]]:
     return rows
 
 
-def check_authority_divergence(base: Path) -> bool:
-    """Check 9: detect rows where authority columns (IETF/NIST/BSI/CABF) disagree."""
+def compute_authority_divergence(base: Path) -> tuple[int, int, list]:
+    """Rows of the two status documents where at least two authorities state a posture:
+    (total rows, rows where all agree on the tier, divergences). A divergence is
+    (file label, line number, pattern, {authority: cell}, tier difference).
+    Also used by scripts/autogen_derived.py for the generated divergence statistics."""
     files_to_check = [
         ("cryptographic-algorithm-status.md", "algo"),
         ("cryptographic-protocol-status.md", "proto"),
@@ -641,6 +644,12 @@ def check_authority_divergence(base: Path) -> bool:
                 same_tier_rows += 1
             else:
                 divergences.append((label, line_no, pattern, auths, max_diff))
+    return total_rows, same_tier_rows, divergences
+
+
+def check_authority_divergence(base: Path) -> bool:
+    """Check 9: detect rows where authority columns (IETF/NIST/BSI/CABF) disagree."""
+    total_rows, same_tier_rows, divergences = compute_authority_divergence(base)
 
     if total_rows == 0:
         print(f"  SKIP  no authority-comparison tables found")
@@ -1764,6 +1773,56 @@ def check_readme_index(base: Path) -> bool:
     return True
 
 
+def check_registry_readme_figures(families: list[dict], yaml_files: list[tuple[str, dict]], base: Path) -> bool:
+    """Check 25: hand-written figures of the registry README — per-file entry counts, alias, parameter and
+    implicit-parameter counts, per-protocol composite counts — and its subType tables against the YAML."""
+    readme = base / "ae-pattern-validator" / "src" / "main" / "resources" / "registry" / "README.md"
+    text = readme.read_text()
+    problems = []
+
+    def expect(label: str, claimed, actual) -> None:
+        if claimed is None:
+            problems.append(f"{label}: no figure found in the registry README")
+        elif int(claimed) != actual:
+            problems.append(f"{label}: README says {claimed}, YAML has {actual}")
+
+    def find(pattern: str):
+        m = re.search(pattern, text)
+        return m.group(1) if m else None
+
+    for name, data in yaml_files:
+        expect(f"entries in {name}", find(r"\| `" + re.escape(name) + r"` \| (\d+) \|"),
+               len(data.get("entries") or []))
+
+    algorithms = [f for f in families if f.get("type", "algorithm") == "algorithm"]
+    composites = [f for f in families if f.get("type") == "composite"]
+    parameters = [p for f in algorithms for p in (f.get("parameters") or [])]
+    constrained = [p for p in parameters if p.get("values") or p.get("rule") or "min" in p or "max" in p]
+    expect("alias definitions", find(r"\*\*(\d+) alias definitions\*\*"),
+           sum(len(f.get("aliases") or []) for f in algorithms))
+    expect("parameter definitions", find(r"\*\*(\d+) parameter definitions\*\*"), len(parameters))
+    expect("parameter definitions with values or rules",
+           find(r"parameter definitions\*\*, (\d+) of them"), len(constrained))
+    expect("implicit parameter definitions", find(r"\*\*(\d+) implicit parameter definitions\*\*"),
+           sum(len(f.get("implicitParameters") or []) for f in algorithms))
+    expect("composite entries", find(r"\*\*(\d+) composite entries\*\*"), len(composites))
+    for protocol in sorted({f.get("protocol") for f in composites}):
+        expect(f"{protocol} composite entries", find(r"\*\*(\d+) " + re.escape(protocol) + r"\*\* entries"),
+               sum(1 for f in composites if f.get("protocol") == protocol))
+
+    documented = set(re.findall(r"^\| `([A-Za-z0-9]+)` \|", text, re.M))
+    for sub_type in sorted({f.get("subType") for f in families if f.get("subType")}):
+        if sub_type not in documented:
+            problems.append(f"subType `{sub_type}` is used in the YAML but not documented in the registry README")
+
+    if problems:
+        for problem in problems:
+            print(f"  FAIL  {problem}")
+        return False
+    print(f"  OK    per-file, alias, parameter and per-protocol figures and all subTypes match the YAML")
+    return True
+
+
 def main():
     if len(sys.argv) > 1:
         base = Path(sys.argv[1]).resolve()
@@ -1827,6 +1886,7 @@ def main():
         ("23. Counted headings vs tables and subsections",
                                                        lambda: check_heading_counts(base)),
         ("24. README index completeness",              lambda: check_readme_index(base)),
+        ("25. Registry README figures",                lambda: check_registry_readme_figures(families, yaml_files, base)),
     ]
 
     for title, fn in checks:

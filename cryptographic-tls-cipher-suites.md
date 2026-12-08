@@ -1,14 +1,14 @@
 # TLS Cipher Suite and Group Analysis
 
-> **Source of truth:** [`ae-pattern-validator/.../registry/cr-tls.yaml`](ae-pattern-validator/src/main/resources/registry/cr-tls.yaml) — every cipher suite, supported group, and signature scheme entry carries an `iana:` block (with `recommended:` flag), an optional `nist:` block (SP 800-52 Rev 2 status + section reference), and an optional `bsi:` block (TR-02102-2 v2026-01 status + `useUpTo:` year + table reference). Regenerate with `python3 scripts/generate_protocol_composites.py`. The Python file holds the BSI/NIST overlay tables — update them when the upstream documents are revised.
+> **Source of truth:** [`ae-pattern-validator/.../registry/cr-tls.yaml`](ae-pattern-validator/src/main/resources/registry/cr-tls.yaml) — every cipher suite, supported group, and signature scheme entry carries an `iana` registry identity (`registries.iana`) and the IANA Recommended posture (`authorities.iana.status`), an optional `nist:` block (SP 800-52 Rev 2 status + section reference), and an optional `bsi:` block (TR-02102-2 v2026-01 status + `useUpTo:` year + table reference). Regenerate with `python3 scripts/generate_protocol_composites.py`. The Python file holds the BSI/NIST overlay tables — update them when the upstream documents are revised.
 >
-> §1–§11 below are the human-readable view of the IANA portion (cipher suites, supported groups, signature schemes). §12 and §13 are the human-readable view of the BSI and NIST overlays. §14 is the side-by-side authority comparison.
+> §1–§11 below are the human-readable view of the IANA portion (cipher suites, supported groups, signature schemes) and of the SSH, IPsec and X.509 composites; their tables and the §8 summary are generated from the composite YAMLs by `scripts/generate_status_tables_from_yaml.py` and list every registry entry. §12 and §13 are the human-readable view of the BSI and NIST overlays. §14 is the side-by-side authority comparison.
 >
 > **Authorities covered:**
 >
 > | Authority | Document | Status |
 > |:---|:---|:---|
-> | **IANA** | TLS cipher suite registry | Recommended/Not-Recommended interop flag (encoded as `iana.recommended` in cr-tls.yaml) |
+> | **IANA** | TLS cipher suite registry | Recommended/Not-Recommended interop flag (encoded as `authorities.iana.status` in cr-tls.yaml) |
 > | **IETF** | RFC 8446 (TLS 1.3), RFC 5246 (TLS 1.2), RFC 8996 (TLS 1.0/1.1 deprecation) | Protocol-level MUST/SHOULD/MAY (referenced in §1–§11 notes) |
 > | **NIST** | SP 800-52 Rev 2 (Aug 2019) | US federal — minimum cipher-suite set with FIPS 140 validation requirement (encoded as `nist.status` / `nist.source` in cr-tls.yaml) |
 > | **BSI** | TR-02102-2 v2026-01 (Jan 2026) | German federal — `use up to` deadlines, 120-bit security level, 7-year prediction horizon (encoded as `bsi.status` / `bsi.useUpTo` / `bsi.source` in cr-tls.yaml) |
@@ -18,6 +18,7 @@
 
 ## 1. TLS 1.3 Cipher Suites
 
+<!-- AUTOGEN:BEGIN tls-decomposition-13 -->
 | IANA Value | Cipher Suite | Components | Notes |
 |---|---|---|---|
 | `0x13,0x01` | TLS_AES_128_GCM_SHA256 | `AES-128-GCM` + `HKDF-SHA-256` | IANA recommended |
@@ -25,9 +26,11 @@
 | `0x13,0x03` | TLS_CHACHA20_POLY1305_SHA256 | `ChaCha20-Poly1305` + `HKDF-SHA-256` | IANA recommended |
 | `0x13,0x04` | TLS_AES_128_CCM_SHA256 | `AES-128-CCM` + `HKDF-SHA-256` | IANA recommended |
 | `0x13,0x05` | TLS_AES_128_CCM_8_SHA256 | `AES-128-CCM` + `HKDF-SHA-256` | |
+<!-- AUTOGEN:END tls-decomposition-13 -->
 
 ## 2. TLS 1.2 Cipher Suites (ECDHE Key Exchange)
 
+<!-- AUTOGEN:BEGIN tls-decomposition-12-ecdhe -->
 | IANA Value | Cipher Suite | Key Exchange | Authentication | Cipher | Hash/PRF |
 |---|---|---|---|---|---|
 | `0xC0,0x06` | TLS_ECDHE_ECDSA_WITH_NULL_SHA | `ECDH` | `ECDSA` | `NULL` | `SHA-1` |
@@ -46,11 +49,17 @@
 | `0xC0,0x2C` | TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 | `ECDH` | `ECDSA` | `AES-256-GCM` | `SHA-384` |
 | `0xC0,0x2F` | TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 | `ECDH` | `RSASSA-PSS` | `AES-128-GCM` | `SHA-256` |
 | `0xC0,0x30` | TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 | `ECDH` | `RSASSA-PSS` | `AES-256-GCM` | `SHA-384` |
+| `0xC0,0xAC` | TLS_ECDHE_ECDSA_WITH_AES_128_CCM | `ECDH` | `ECDSA` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xAD` | TLS_ECDHE_ECDSA_WITH_AES_256_CCM | `ECDH` | `ECDSA` | `AES-256-CCM` | `SHA-256` |
+| `0xC0,0xAE` | TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8 | `ECDH` | `ECDSA` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xAF` | TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8 | `ECDH` | `ECDSA` | `AES-256-CCM` | `SHA-256` |
 | `0xCC,0xA8` | TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 | `ECDH` | `RSASSA-PSS` | `ChaCha20-Poly1305` | `SHA-256` |
 | `0xCC,0xA9` | TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 | `ECDH` | `ECDSA` | `ChaCha20-Poly1305` | `SHA-256` |
+<!-- AUTOGEN:END tls-decomposition-12-ecdhe -->
 
 ### Static ECDH (non-ephemeral)
 
+<!-- AUTOGEN:BEGIN tls-decomposition-12-ecdh -->
 | IANA Value | Cipher Suite | Key Exchange | Authentication | Cipher | Hash/PRF |
 |---|---|---|---|---|---|
 | `0xC0,0x01` | TLS_ECDH_ECDSA_WITH_NULL_SHA | `ECDH` | `ECDSA` | `NULL` | `SHA-1` |
@@ -73,9 +82,11 @@
 | `0xC0,0x2E` | TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384 | `ECDH` | `ECDSA` | `AES-256-GCM` | `SHA-384` |
 | `0xC0,0x31` | TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256 | `ECDH` | `RSASSA-PSS` | `AES-128-GCM` | `SHA-256` |
 | `0xC0,0x32` | TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384 | `ECDH` | `RSASSA-PSS` | `AES-256-GCM` | `SHA-384` |
+<!-- AUTOGEN:END tls-decomposition-12-ecdh -->
 
 ## 3. TLS 1.2 Cipher Suites (DHE Key Exchange)
 
+<!-- AUTOGEN:BEGIN tls-decomposition-12-dhe -->
 | IANA Value | Cipher Suite | Key Exchange | Authentication | Cipher | Hash/PRF |
 |---|---|---|---|---|---|
 | `0x00,0x0D` | TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA | `FFDH` | `DSA` | `3DES-CBC` | `SHA-1` |
@@ -113,10 +124,16 @@
 | `0x00,0xA5` | TLS_DH_DSS_WITH_AES_256_GCM_SHA384 | `FFDH` | `DSA` | `AES-256-GCM` | `SHA-384` |
 | `0x00,0xA6` | TLS_DH_anon_WITH_AES_128_GCM_SHA256 | `FFDH` | `NULL` | `AES-128-GCM` | `SHA-256` |
 | `0x00,0xA7` | TLS_DH_anon_WITH_AES_256_GCM_SHA384 | `FFDH` | `NULL` | `AES-256-GCM` | `SHA-384` |
+| `0xC0,0x9E` | TLS_DHE_RSA_WITH_AES_128_CCM | `FFDH` | `RSASSA-PSS` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0x9F` | TLS_DHE_RSA_WITH_AES_256_CCM | `FFDH` | `RSASSA-PSS` | `AES-256-CCM` | `SHA-256` |
+| `0xC0,0xA2` | TLS_DHE_RSA_WITH_AES_128_CCM_8 | `FFDH` | `RSASSA-PSS` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xA3` | TLS_DHE_RSA_WITH_AES_256_CCM_8 | `FFDH` | `RSASSA-PSS` | `AES-256-CCM` | `SHA-256` |
 | `0xCC,0xAA` | TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256 | `FFDH` | `RSASSA-PSS` | `ChaCha20-Poly1305` | `SHA-256` |
+<!-- AUTOGEN:END tls-decomposition-12-dhe -->
 
 ## 4. TLS 1.2 Cipher Suites (RSA Key Exchange)
 
+<!-- AUTOGEN:BEGIN tls-decomposition-12-rsa -->
 | IANA Value | Cipher Suite | Key Exchange | Authentication | Cipher | Hash/PRF |
 |---|---|---|---|---|---|
 | `0x00,0x01` | TLS_RSA_WITH_NULL_MD5 | `RSAES-PKCS1` | `RSASSA-PSS` | `NULL` | `MD5` |
@@ -129,9 +146,15 @@
 | `0x00,0x3D` | TLS_RSA_WITH_AES_256_CBC_SHA256 | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-256-CBC` | `SHA-256` |
 | `0x00,0x9C` | TLS_RSA_WITH_AES_128_GCM_SHA256 | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-128-GCM` | `SHA-256` |
 | `0x00,0x9D` | TLS_RSA_WITH_AES_256_GCM_SHA384 | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-256-GCM` | `SHA-384` |
+| `0xC0,0x9C` | TLS_RSA_WITH_AES_128_CCM | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0x9D` | TLS_RSA_WITH_AES_256_CCM | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-256-CCM` | `SHA-256` |
+| `0xC0,0xA0` | TLS_RSA_WITH_AES_128_CCM_8 | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xA1` | TLS_RSA_WITH_AES_256_CCM_8 | `RSAES-PKCS1` | `RSASSA-PSS` | `AES-256-CCM` | `SHA-256` |
+<!-- AUTOGEN:END tls-decomposition-12-rsa -->
 
 ## 5. TLS 1.2 Cipher Suites (PSK)
 
+<!-- AUTOGEN:BEGIN tls-decomposition-12-psk -->
 | IANA Value | Cipher Suite | Key Exchange | Authentication | Cipher | Hash/PRF |
 |---|---|---|---|---|---|
 | `0x00,0x2C` | TLS_PSK_WITH_NULL_SHA | `PSK` | `PSK` | `NULL` | `SHA-1` |
@@ -172,6 +195,12 @@
 | `0xC0,0x39` | TLS_ECDHE_PSK_WITH_NULL_SHA | `ECDH` | `PSK` | `NULL` | `SHA-1` |
 | `0xC0,0x3A` | TLS_ECDHE_PSK_WITH_NULL_SHA256 | `ECDH` | `PSK` | `NULL` | `SHA-256` |
 | `0xC0,0x3B` | TLS_ECDHE_PSK_WITH_NULL_SHA384 | `ECDH` | `PSK` | `NULL` | `SHA-384` |
+| `0xC0,0xA4` | TLS_PSK_WITH_AES_128_CCM | `PSK` | `PSK` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xA5` | TLS_PSK_WITH_AES_256_CCM | `PSK` | `PSK` | `AES-256-CCM` | `SHA-256` |
+| `0xC0,0xA6` | TLS_DHE_PSK_WITH_AES_128_CCM | `FFDH` | `PSK` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xA7` | TLS_DHE_PSK_WITH_AES_256_CCM | `FFDH` | `PSK` | `AES-256-CCM` | `SHA-256` |
+| `0xC0,0xA8` | TLS_PSK_WITH_AES_128_CCM_8 | `PSK` | `PSK` | `AES-128-CCM` | `SHA-256` |
+| `0xC0,0xA9` | TLS_PSK_WITH_AES_256_CCM_8 | `PSK` | `PSK` | `AES-256-CCM` | `SHA-256` |
 | `0xCC,0xAB` | TLS_PSK_WITH_CHACHA20_POLY1305_SHA256 | `PSK` | `PSK` | `ChaCha20-Poly1305` | `SHA-256` |
 | `0xCC,0xAC` | TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256 | `ECDH` | `PSK` | `ChaCha20-Poly1305` | `SHA-256` |
 | `0xCC,0xAD` | TLS_DHE_PSK_WITH_CHACHA20_POLY1305_SHA256 | `FFDH` | `PSK` | `ChaCha20-Poly1305` | `SHA-256` |
@@ -180,16 +209,24 @@
 | `0xD0,0x02` | TLS_ECDHE_PSK_WITH_AES_256_GCM_SHA384 | `ECDH` | `PSK` | `AES-256-GCM` | `SHA-384` |
 | `0xD0,0x03` | TLS_ECDHE_PSK_WITH_AES_128_CCM_8_SHA256 | `ECDH` | `PSK` | `AES-128-CCM` | `SHA-256` |
 | `0xD0,0x05` | TLS_ECDHE_PSK_WITH_AES_128_CCM_SHA256 | `ECDH` | `PSK` | `AES-128-CCM` | `SHA-256` |
+<!-- AUTOGEN:END tls-decomposition-12-psk -->
 
 ## 6. Supported Groups
 
+<!-- AUTOGEN:BEGIN tls-decomposition-groups -->
 | IANA Value | Group | Components | Notes |
 |---|---|---|---|
 | `23` | tls-group:secp256r1 | `ECDH-P-256` | IANA recommended |
 | `24` | tls-group:secp384r1 | `ECDH-P-384` | IANA recommended |
 | `25` | tls-group:secp521r1 | `ECDH-P-521` | |
+| `26` | tls-group:brainpoolP256r1 | `ECDH-brainpoolP256r1` | |
+| `27` | tls-group:brainpoolP384r1 | `ECDH-brainpoolP384r1` | |
+| `28` | tls-group:brainpoolP512r1 | `ECDH-brainpoolP512r1` | |
 | `29` | tls-group:x25519 | `ECDH-Curve25519` | IANA recommended |
 | `30` | tls-group:x448 | `ECDH-Curve448` | IANA recommended |
+| `31` | tls-group:brainpoolP256r1tls13 | `ECDH-brainpoolP256r1` | |
+| `32` | tls-group:brainpoolP384r1tls13 | `ECDH-brainpoolP384r1` | |
+| `33` | tls-group:brainpoolP512r1tls13 | `ECDH-brainpoolP512r1` | |
 | `256` | tls-group:ffdhe2048 | `FFDH-ffdhe2048` | |
 | `257` | tls-group:ffdhe3072 | `FFDH-ffdhe3072` | |
 | `258` | tls-group:ffdhe4096 | `FFDH-ffdhe4096` | |
@@ -201,9 +238,11 @@
 | `4587` | tls-group:SecP256r1MLKEM768 | `ECDH-P-256` + `ML-KEM-768` | |
 | `4588` | tls-group:X25519MLKEM768 | `ECDH-Curve25519` + `ML-KEM-768` | |
 | `4589` | tls-group:SecP384r1MLKEM1024 | `ECDH-P-384` + `ML-KEM-1024` | |
+<!-- AUTOGEN:END tls-decomposition-groups -->
 
 ## 7. Signature Schemes
 
+<!-- AUTOGEN:BEGIN tls-decomposition-sigs -->
 | IANA Value | Scheme | Components | Notes |
 |---|---|---|---|
 | `0x0201` | tls-sig:rsa_pkcs1_sha1 | `RSASSA-PKCS1-v1_5-SHA-1` | |
@@ -222,37 +261,42 @@
 | `0x0809` | tls-sig:rsa_pss_pss_sha256 | `RSASSA-PSS-SHA-256` | IANA recommended |
 | `0x080A` | tls-sig:rsa_pss_pss_sha384 | `RSASSA-PSS-SHA-384` | IANA recommended |
 | `0x080B` | tls-sig:rsa_pss_pss_sha512 | `RSASSA-PSS-SHA-512` | IANA recommended |
+| `0x081A` | tls-sig:ecdsa_brainpoolP256r1tls13_sha256 | `ECDSA-brainpoolP256r1-SHA-256` | |
+| `0x081B` | tls-sig:ecdsa_brainpoolP384r1tls13_sha384 | `ECDSA-brainpoolP384r1-SHA-384` | |
+| `0x081C` | tls-sig:ecdsa_brainpoolP512r1tls13_sha512 | `ECDSA-brainpoolP512r1-SHA-512` | |
 | `0x0904` | tls-sig:mldsa44 | `ML-DSA-44` | |
 | `0x0905` | tls-sig:mldsa65 | `ML-DSA-65` | |
 | `0x0906` | tls-sig:mldsa87 | `ML-DSA-87` | |
+<!-- AUTOGEN:END tls-decomposition-sigs -->
 
 ## 8. Summary
 
+<!-- AUTOGEN:BEGIN composite-summary -->
 ### Entries by Sub-Type
 
 | Sub-type | Count |
 |---|---|
-| cipherSuite | 135 |
-| supportedGroup | 16 |
-| signatureScheme | 19 |
-| **Total (TLS)** | **170** |
+| cipherSuite | 153 |
+| supportedGroup | 22 |
+| signatureScheme | 22 |
+| **Total (TLS)** | **197** |
 
 ### Cipher Suites by Protocol Version
 
 | Protocol Version | Count |
 |---|---|
 | TLS 1.3 | 5 |
-| TLS 1.2 | 130 |
+| TLS 1.2 | 148 |
 
 ### TLS 1.2 Cipher Suites by Key Exchange Category
 
 | Category | Count |
 |---|---|
-| ECDHE (ephemeral) | 18 |
+| ECDHE (ephemeral) | 22 |
 | Static ECDH (non-ephemeral) | 20 |
-| DHE / Static DH (FFDH) | 36 |
-| RSA Key Transport | 10 |
-| PSK (all variants) | 46 |
+| DHE / Static DH (FFDH) | 40 |
+| RSA Key Transport | 14 |
+| PSK (all variants) | 52 |
 
 Note: PSK cipher suites using ECDHE or DHE key exchange are counted in the PSK
 category since PSK authentication is their distinguishing characteristic.
@@ -261,46 +305,74 @@ category since PSK authentication is their distinguishing characteristic.
 
 | Protocol | Sub-type | Count |
 |---|---|---|
-| TLS | cipherSuite | 135 |
-| TLS | supportedGroup | 16 |
-| TLS | signatureScheme | 19 |
-| SSH | sshKex | 7 |
-| SSH | sshHostAuth | 6 |
-| SSH | sshCipher | 8 |
-| SSH | sshMac | 4 |
-| IPsec | ipsecDhGroup | 10 |
-| IPsec | espTransform | 7 |
-| IPsec | ipsecIntegrity | 5 |
+| TLS | cipherSuite | 153 |
+| TLS | supportedGroup | 22 |
+| TLS | signatureScheme | 22 |
+| SSH | sshKex | 14 |
+| SSH | sshHostAuth | 9 |
+| SSH | sshCipher | 11 |
+| SSH | sshMac | 9 |
+| IPsec | ipsecDhGroup | 18 |
+| IPsec | espTransform | 11 |
+| IPsec | ipsecIntegrity | 7 |
 | X.509 | compositeSignature | 13 |
-| **Total** | | **230** |
+| DNSSEC | dnssecAlgorithm | 11 |
+| DNSSEC | dnssecTsig | 7 |
+| Kerberos | krbEncType | 8 |
+| Kerberos | krbIntegrity | 3 |
+| Kerberos | krbKex | 3 |
+| SPDM | spdmAsym | 12 |
+| SPDM | spdmHash | 7 |
+| SPDM | spdmDhe | 7 |
+| SPDM | spdmAead | 4 |
+| SPDM | spdmKeySchedule | 1 |
+| SPDM | spdmPqcAsym | 15 |
+| SPDM | spdmKem | 3 |
+| **Total** | | **370** |
+<!-- AUTOGEN:END composite-summary -->
 
 ## 9. SSH Algorithms
 
 ### SSH Key Exchange (sshKex)
 
+<!-- AUTOGEN:BEGIN ssh-decomposition-kex -->
 | Algorithm | Components |
 |---|---|
 | curve25519-sha256 | `ECDH-Curve25519` + `SHA-256` |
+| curve25519-sha256@libssh.org | `ECDH-Curve25519` + `SHA-256` |
 | ecdh-sha2-nistp256 | `ECDH-P-256` + `SHA-256` |
 | ecdh-sha2-nistp384 | `ECDH-P-384` + `SHA-384` |
 | ecdh-sha2-nistp521 | `ECDH-P-521` + `SHA-512` |
 | diffie-hellman-group14-sha256 | `FFDH-ffdhe2048` + `SHA-256` |
+| diffie-hellman-group15-sha512 | `FFDH-ffdhe3072` + `SHA-512` |
 | diffie-hellman-group16-sha512 | `FFDH-ffdhe4096` + `SHA-512` |
+| diffie-hellman-group17-sha512 | `FFDH-ffdhe6144` + `SHA-512` |
 | diffie-hellman-group18-sha512 | `FFDH-ffdhe8192` + `SHA-512` |
+| diffie-hellman-group-exchange-sha256 | `FFDH` + `SHA-256` |
+| diffie-hellman-group14-sha1 | `FFDH-ffdhe2048` + `SHA-1` |
+| diffie-hellman-group1-sha1 | `FFDH-1024` + `SHA-1` |
+| diffie-hellman-group-exchange-sha1 | `FFDH` + `SHA-1` |
+<!-- AUTOGEN:END ssh-decomposition-kex -->
 
 ### SSH Host Key Authentication (sshHostAuth)
 
+<!-- AUTOGEN:BEGIN ssh-decomposition-host-auth -->
 | Algorithm | Components |
 |---|---|
 | ssh-ed25519 | `EdDSA-Ed25519` |
+| ssh-ed448 | `EdDSA-Ed448` |
 | ecdsa-sha2-nistp256 | `ECDSA-P-256-SHA-256` |
 | ecdsa-sha2-nistp384 | `ECDSA-P-384-SHA-384` |
 | ecdsa-sha2-nistp521 | `ECDSA-P-521-SHA-512` |
 | rsa-sha2-256 | `RSASSA-PSS-SHA-256` |
 | rsa-sha2-512 | `RSASSA-PSS-SHA-512` |
+| ssh-rsa | `RSASSA-PKCS1-v1_5-SHA-1` |
+| ssh-dss | `DSA-SHA-1` |
+<!-- AUTOGEN:END ssh-decomposition-host-auth -->
 
 ### SSH Ciphers (sshCipher)
 
+<!-- AUTOGEN:BEGIN ssh-decomposition-cipher -->
 | Algorithm | Components |
 |---|---|
 | chacha20-poly1305@openssh.com | `ChaCha20-Poly1305` |
@@ -311,20 +383,32 @@ category since PSK authentication is their distinguishing characteristic.
 | aes128-ctr | `AES-128-CTR` |
 | aes256-cbc | `AES-256-CBC` |
 | 3des-cbc | `3DES-CBC` |
+| arcfour | `RC4` |
+| arcfour128 | `RC4` |
+| arcfour256 | `RC4` |
+<!-- AUTOGEN:END ssh-decomposition-cipher -->
 
 ### SSH MACs (sshMac)
 
+<!-- AUTOGEN:BEGIN ssh-decomposition-mac -->
 | Algorithm | Components |
 |---|---|
 | hmac-sha2-256-etm@openssh.com | `HMAC-SHA-256` |
 | hmac-sha2-512-etm@openssh.com | `HMAC-SHA-512` |
+| umac-128-etm@openssh.com | `UMAC` |
 | hmac-sha2-256 | `HMAC-SHA-256` |
 | hmac-sha2-512 | `HMAC-SHA-512` |
+| hmac-sha1 | `HMAC-SHA-1` |
+| hmac-sha1-96 | `HMAC-SHA-1` |
+| hmac-md5 | `HMAC-MD5` |
+| hmac-md5-96 | `HMAC-MD5` |
+<!-- AUTOGEN:END ssh-decomposition-mac -->
 
 ## 10. IPsec Algorithms
 
 ### IKEv2 Key Exchange / DH Groups (ipsecDhGroup)
 
+<!-- AUTOGEN:BEGIN ipsec-decomposition-dh -->
 | Algorithm | Components |
 |---|---|
 | ipsec-dh:group14 | `FFDH-ffdhe2048` |
@@ -337,9 +421,19 @@ category since PSK authentication is their distinguishing characteristic.
 | ipsec-dh:group21 | `ECDH-P-521` |
 | ipsec-dh:group31 | `ECDH-Curve25519` |
 | ipsec-dh:group32 | `ECDH-Curve448` |
+| ipsec-dh:group25 | `ECDH-P-192` |
+| ipsec-dh:group26 | `ECDH-P-224` |
+| ipsec-dh:group5 | `FFDH-1536` |
+| ipsec-dh:group2 | `FFDH-1024` |
+| ipsec-dh:group1 | `FFDH-768` |
+| ipsec-dh:group22 | `FFDH-1024` |
+| ipsec-dh:group23 | `FFDH-2048` |
+| ipsec-dh:group24 | `FFDH-2048` |
+<!-- AUTOGEN:END ipsec-decomposition-dh -->
 
 ### ESP Encryption Transforms (espTransform)
 
+<!-- AUTOGEN:BEGIN ipsec-decomposition-esp -->
 | Algorithm | Components |
 |---|---|
 | ipsec-esp:aes-128-gcm | `AES-128-GCM` |
@@ -349,9 +443,15 @@ category since PSK authentication is their distinguishing characteristic.
 | ipsec-esp:aes-128-cbc | `AES-128-CBC` |
 | ipsec-esp:aes-256-cbc | `AES-256-CBC` |
 | ipsec-esp:3des-cbc | `3DES-CBC` |
+| ipsec-esp:aes-128-ctr | `AES-128-CTR` |
+| ipsec-esp:aes-192-ctr | `AES-192-CTR` |
+| ipsec-esp:aes-256-ctr | `AES-256-CTR` |
+| ipsec-esp:des-cbc | `DES-CBC` |
+<!-- AUTOGEN:END ipsec-decomposition-esp -->
 
 ### IKEv2 Integrity / PRF (ipsecIntegrity)
 
+<!-- AUTOGEN:BEGIN ipsec-decomposition-auth -->
 | Algorithm | Components |
 |---|---|
 | ipsec-auth:hmac-sha2-256-128 | `HMAC-SHA-256` |
@@ -359,9 +459,13 @@ category since PSK authentication is their distinguishing characteristic.
 | ipsec-auth:hmac-sha2-512-256 | `HMAC-SHA-512` |
 | ipsec-auth:aes-xcbc-96 | `AES-CMAC` |
 | ipsec-auth:hmac-sha1-96 | `HMAC-SHA-1` |
+| ipsec-auth:aes-cmac-96 | `AES-CMAC` |
+| ipsec-auth:hmac-md5-96 | `HMAC-MD5` |
+<!-- AUTOGEN:END ipsec-decomposition-auth -->
 
 ## 11. X.509 composite Signatures
 
+<!-- AUTOGEN:BEGIN x509-decomposition -->
 | OID | Name | Components |
 |---|---|---|
 | 2.16.840.1.114027.80.8.1.1 | MLDSA44-RSA2048-PSS-SHA256 | `ML-DSA-44` + `RSASSA-PSS-2048-SHA-256` |
@@ -377,6 +481,7 @@ category since PSK authentication is their distinguishing characteristic.
 | 2.16.840.1.114027.80.8.1.10 | MLDSA87-ECDSA-P384-SHA512 | `ML-DSA-87` + `ECDSA-P-384-SHA-512` |
 | 2.16.840.1.114027.80.8.1.11 | MLDSA87-ECDSA-brainpoolP384r1-SHA512 | `ML-DSA-87` + `ECDSA-brainpoolP384r1-SHA-512` |
 | 2.16.840.1.114027.80.8.1.12 | MLDSA87-Ed448 | `ML-DSA-87` + `EdDSA-Ed448` |
+<!-- AUTOGEN:END x509-decomposition -->
 
 ---
 

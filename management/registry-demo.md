@@ -345,12 +345,11 @@ python3 scripts/validate_consistency.py 2>&1 | grep -A1 "12\.\|13\.\|14\."
 python3 scripts/generate_status_tables_from_yaml.py
 ```
 
-Touches: `cryptographic-protocol-status.md` (10 sections),
-`cryptographic-tls-cipher-suites.md` (14 sections),
-`ae-pattern-validator/src/main/resources/registry/README.md` (2 sections:
-category + lifecycle distributions), `cryptographic-algorithms.md` (1 section:
-PQC lifecycle counts). Reports "no changes" if YAML and markdown are already
-in sync.
+Touches every section between `AUTOGEN` markers in `cryptographic-protocol-status.md`,
+`cryptographic-tls-cipher-suites.md`, `cryptographic-algorithms.md`,
+`cryptographic-authority-inconsistencies.md`, `management/validator-test-report.md` and
+`ae-pattern-validator/src/main/resources/registry/README.md`. Reports "no changes" if sources
+and markdown are already in sync.
 
 ### 7.4 Dry-Run Check (CI-friendly)
 

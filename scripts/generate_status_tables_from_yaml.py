@@ -4,13 +4,17 @@ Generate status-comparison tables in the status markdown files from the
 authoritative cr-*.yaml registry data.
 
 Reads:
-  - ae-pattern-validator/src/main/resources/registry/cr-tls.yaml
-  - ae-pattern-validator/src/main/resources/registry/cr-ssh.yaml
-  - ae-pattern-validator/src/main/resources/registry/cr-ipsec.yaml
+  - ae-pattern-validator/src/main/resources/registry/cr-*.yaml (composite and algorithm files)
+  - the validator test sources (tested patterns), through autogen_derived.py
+  - the catalogue rows of cryptographic-algorithms.md and the two status documents
 
 Writes back into:
-  - cryptographic-protocol-status.md       (SSH §1.x, IPsec §2.x)
-  - cryptographic-tls-cipher-suites.md     (BSI §12, NIST §13, comparison §14)
+  - cryptographic-protocol-status.md             (SSH, IPsec, Kerberos, DNSSEC comparison tables)
+  - cryptographic-tls-cipher-suites.md           (decomposition §1–§11, BSI §12, NIST §13)
+  - registry README.md                           (category and lifecycle distributions)
+  - cryptographic-algorithms.md                  (Summary Counts, PQC lifecycle counts)
+  - management/validator-test-report.md          (Registry Statistics, Appendix A and B)
+  - cryptographic-authority-inconsistencies.md   (divergence statistics)
 
 Replaces content between AUTOGEN markers, e.g.
 
@@ -611,6 +615,9 @@ def render_lifecycle_distribution() -> str:
 
 # ── PQC lifecycle counts (cryptographic-algorithms.md) ──────────────────────
 
+TEST_REPORT_MD = REPO_ROOT / "management" / "validator-test-report.md"
+AUTHORITY_INCONSISTENCIES_MD = REPO_ROOT / "cryptographic-authority-inconsistencies.md"
+X509_YAML = REGISTRY_DIR / "cr-x509.yaml"
 PQC_YAML = REGISTRY_DIR / "cr-pqc.yaml"
 ALGORITHMS_MD = REPO_ROOT / "cryptographic-algorithms.md"
 
@@ -817,6 +824,39 @@ def main():
         "tls-nist-13-3":     render_tls_nist_cipher_suites_section(tls, "§3.3.1.2"),
     }
 
+    import autogen_derived as derived
+    registry = derived.load_registry()
+    x509 = load_entries(X509_YAML)
+    sections_tls.update({
+        "tls-decomposition-13":        derived.render_tls13_suites(tls),
+        "tls-decomposition-12-ecdhe":  derived.render_tls12_suites(tls, "ecdhe"),
+        "tls-decomposition-12-ecdh":   derived.render_tls12_suites(tls, "ecdh"),
+        "tls-decomposition-12-dhe":    derived.render_tls12_suites(tls, "dhe"),
+        "tls-decomposition-12-rsa":    derived.render_tls12_suites(tls, "rsa"),
+        "tls-decomposition-12-psk":    derived.render_tls12_suites(tls, "psk"),
+        "tls-decomposition-groups":    derived.render_tls_named(tls, "supportedGroup", "Group"),
+        "tls-decomposition-sigs":      derived.render_tls_named(tls, "signatureScheme", "Scheme"),
+        "composite-summary":           derived.render_composite_summary(registry),
+        "ssh-decomposition-kex":       derived.render_composite_list(ssh, "sshKex"),
+        "ssh-decomposition-host-auth": derived.render_composite_list(ssh, "sshHostAuth"),
+        "ssh-decomposition-cipher":    derived.render_composite_list(ssh, "sshCipher"),
+        "ssh-decomposition-mac":       derived.render_composite_list(ssh, "sshMac"),
+        "ipsec-decomposition-dh":      derived.render_composite_list(ipsec, "ipsecDhGroup"),
+        "ipsec-decomposition-esp":     derived.render_composite_list(ipsec, "espTransform"),
+        "ipsec-decomposition-auth":    derived.render_composite_list(ipsec, "ipsecIntegrity"),
+        "x509-decomposition":          derived.render_x509_composites(x509),
+    })
+
+    sections_test_report = {
+        "registry-statistics":         derived.render_registry_statistics(registry),
+        "tested-instance-patterns":    derived.render_tested_patterns("INSTANCE", registry),
+        "tested-template-patterns":    derived.render_tested_patterns("TEMPLATE", registry),
+    }
+
+    sections_authority = {
+        "authority-divergence-summary": derived.render_divergence_summary(),
+    }
+
     sections_registry = {
         "registry-category-distribution": render_category_distribution(),
         "registry-lifecycle-distribution": render_lifecycle_distribution(),
@@ -824,20 +864,25 @@ def main():
 
     sections_algorithms = {
         "pqc-lifecycle-counts": render_pqc_lifecycle_counts(),
+        "summary-counts": derived.render_summary_counts(),
     }
 
     overall_ok = True
     for path, sections in [(PROTOCOL_STATUS_MD, sections_protocol),
                            (TLS_CIPHER_SUITES_MD, sections_tls),
                            (REGISTRY_README_MD, sections_registry),
-                           (ALGORITHMS_MD, sections_algorithms)]:
+                           (ALGORITHMS_MD, sections_algorithms),
+                           (TEST_REPORT_MD, sections_test_report),
+                           (AUTHORITY_INCONSISTENCIES_MD, sections_authority)]:
         original = path.read_text()
         new_text, replaced, missing = substitute(original, sections)
 
         if missing:
-            print(f"  WARN  {path.name}: {len(missing)} sections produced but no marker found:", file=sys.stderr)
+            # A section without its marker pair is never written, so the document would go stale silently.
+            print(f"  ERROR: {path.name}: {len(missing)} sections produced but no marker found:", file=sys.stderr)
             for name in missing:
                 print(f"    - {name}", file=sys.stderr)
+            overall_ok = False
 
         if args.check:
             if new_text == original:
