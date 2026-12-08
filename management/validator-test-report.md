@@ -27,7 +27,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `InstanceValidationKdfTest` | 27 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
 | `InstanceValidationRngTest` | 31 | All 25 RNG families (incl. OS entropy APIs) |
 | `TemplateValidationTest` | 33 | Templates, constraints, normalisation, choice groups, fixed identifiers, equivalentPattern |
-| `CycloneDxCurveCoverageTest` | 323 | Every CycloneDX `ellipticCurves` name (229 representable of 246) resolves; every upstream curve OID (92) is indexed; SECG/X9.62 redirects |
+| `CycloneDxCurveCoverageTest` | 552 | Every CycloneDX `ellipticCurves` name (229 representable of 246) resolves to a `curve/*` entry (three algorithm-named exceptions documented: SM2, Ed25519, Ed448) and validates; every upstream curve OID (92) is indexed; SECG/X9.62 redirects |
 | `CycloneDxRegistryCoverageTest` | 224 | Full CycloneDX cryptography-defs.json coverage (as of upstream commit 2026-08-15) + all 36 cdx families + alternative pattern variants |
 | `SpdxCoverageTest` | 170 | Full SPDX cryptographic-algorithm-list coverage (127 identifiers) |
 | `CertificateAnalyserTest` | 5 | X.509 certificate analysis (RSA-2048, EC-P256) |
@@ -37,7 +37,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `MainTest` | 28 | CLI integration (all modes incl. cert, cms, cbom, table/verbose) |
 | `AlgorithmRegistryTest` | 27 | Registry loading, duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1180** | |
+| **Total** | **1409** | |
 
 ---
 

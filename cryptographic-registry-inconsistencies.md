@@ -528,7 +528,9 @@ registered or validated as patterns.
 groups 19–21, 25–26) and the NIST `P-` curves; Oakley groups 3 and 4 (EC2N 155/185-bit, RFC 2409)
 have no modern use. The MNT family is omitted as a whole rather than registering the two
 slash-free names inconsistently. All other 229 CycloneDX curve names resolve
-(`CycloneDxCurveCoverageTest`).
+to a `curve/*` entry (`CycloneDxCurveCoverageTest`, strict since 2026-10-09), with three documented
+exceptions where CycloneDX lists an algorithm name under `ellipticCurves`: `SM2` (the curve is
+`SM2-P256`), `Ed25519` and `Ed448` (the curves are `Edwards25519` / `Edwards448`).
 
 ---
 
