@@ -11,3 +11,5 @@ ae-pattern-validator
 scripts/.iana-cache/
 
 scripts/__pycache__/
+
+/.scratch/
