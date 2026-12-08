@@ -93,7 +93,7 @@ Family present, OID absent, standards/BC-sourced:
 | Twofish | `1.3.6.1.4.1.25258.3.3` (+GCM/OCB/SIV) | Botan (vendor) | Medium |
 | Threefish-512 (absent family) | `1.3.6.1.4.1.25258.3.2` | Botan | Medium |
 | SM1 / SSF33 (absent families) | `1.2.156.10197.1.102.*` / `.103.*` | GmSSL/OSCCA | High |
-| CAST3 (absent) | `1.2.840.113533.7.66.3` | Entrust arc | Medium |
+| CAST3 (added 2026-12-08) | `1.2.840.113533.7.66.3` (cast3CBC) | Entrust arc; verified against oid-base.com | High |
 | ElGamal | `1.3.6.1.4.1.3029.1.2.1` (cryptlib), `1.3.6.1.7.2.1.1` (Crypto++) | vendor only | Medium |
 | ECIES | `1.3.132.1.{7,8}` | SEC1 (BC SECObjectIdentifiers) | High |
 | MQV | `1.3.132.1.{3-6,13}` | SEC1 | High |
@@ -107,6 +107,14 @@ Family present, OID absent, standards/BC-sourced:
 (`1.2.840.113549.2.{7,9,10,11}`) are already carried by the `HMAC` entry. Recommend collapsing them
 into `HMAC` (or making them aliases) rather than adding OIDs. (Same pattern to check for `SHA224`
 etc., though those legitimately carry distinct OIDs.)
+
+**Resolved (reviewed 2026-12-08):** the four entries are redirect aliases (`patternStatus: deprecated`,
+`preferredPattern: HMAC-SHA-*`, fixed identifiers) and carry no OIDs; the OIDs live once on `HMAC`. This is the
+same convention as the no-dash hash spellings (`SHA1`, `SHA224`, …), so no change is needed.
+
+**REVIEW (found 2026-12-08):** the Entrust/Nortel algorithms arc `1.2.840.113533.7.66` also registers
+`cast40CBC` (`.0`), `cast64CBC` (`.1`) and `cast64MAC` (`.2`) (oid-base.com). They are not in the registry; it is
+unclear which CAST generation they belong to, so they are not attached to an entry yet.
 
 ## Confirmed NON-gaps (already resolve, do not re-add)
 

@@ -39,6 +39,16 @@ for arg in "$@"; do
   esac
 done
 
+# The Python scripts need Python >= 3.10 with PyYAML. Use $PYTHON if set, else the
+# workspace venv (.scratch/venv) if present, else python3 from the PATH.
+if [ -z "${PYTHON:-}" ]; then
+  if [ -x .scratch/venv/bin/python ]; then
+    PYTHON=.scratch/venv/bin/python
+  else
+    PYTHON=python3
+  fi
+fi
+
 FAILED=0
 
 run_step() {
@@ -54,10 +64,10 @@ run_step() {
 }
 
 run_step "Consistency validator (20 checks)" \
-  python3 scripts/validate_consistency.py
+  "$PYTHON" scripts/validate_consistency.py
 
 run_step "Autogen tables up to date" \
-  python3 scripts/generate_status_tables_from_yaml.py --check
+  "$PYTHON" scripts/generate_status_tables_from_yaml.py --check
 
 if [ "$RUN_TESTS" -eq 1 ]; then
   if [ -f ae-pattern-validator/pom.xml ]; then

@@ -2,7 +2,7 @@
 
 Test statistics for the `ae-pattern-validator` module (Java 17, JUnit 6.1.0-M1,
 Spring Boot 4.1.0-M4). Generated from the test suite against the YAML validation
-registry (17 files, 569 algorithm entries + 370 composite entries, 750 unique OIDs indexed).
+registry (17 files, 570 algorithm entries + 370 composite entries, 751 unique OIDs indexed).
 The composite YAMLs encode authority overlays per entry: cr-tls.yaml (NIST SP 800-52 Rev 2
 + BSI TR-02102-2 v2026-01), cr-ssh.yaml (RFC 9142/8332/8709/etc. + NIST SP 800-131A Rev 2
 + BSI TR-02102-4 v2026-01), cr-ipsec.yaml (RFC 8221/8247 + NIST SP 800-131A Rev 2 +
@@ -20,7 +20,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 
 | Test class | Tests | Scope |
 |------------|------:|-------|
-| `InstanceValidationSymmetricTest` | 87 | All 77 symmetric families (incl. 2TDEA, RC4-HMAC-EXP) |
+| `InstanceValidationSymmetricTest` | 88 | All 78 symmetric families (incl. 2TDEA, RC4-HMAC-EXP, CAST3) |
 | `InstanceValidationHashMacTest` | 74 | All hash + MAC families (incl. HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
 | `InstanceValidationAsymmetricTest` | 61 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
 | `InstanceValidationPqcTest` | 60 | All 49 PQC families (incl. ALTEQ; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
@@ -37,45 +37,60 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `MainTest` | 28 | CLI integration (all modes incl. cert, cms, cbom, table/verbose) |
 | `AlgorithmRegistryTest` | 27 | Registry loading, duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1409** | |
+| **Total** | **1410** | |
 
 ---
 
 ## Registry Statistics
 
-| Registry file | Families | With segments | Fixed identifiers | Wildcard |
-|---------------|:--------:|:-------------:|:-----------------:|:--------:|
-| `cr-symmetric-ciphers.yaml` | 78 | 29 | 10 | 39 |
-| `cr-hash-functions.yaml` | 49 | 20 | 28 | 1 |
-| `cr-macs.yaml` | 14 | 8 | 6 | 0 |
-| `cr-asymmetric.yaml` | 37 | 27 | 4 | 6 |
-| `cr-pqc.yaml` | 40 | 20 | 5 | 15 |
-| `cr-kdfs.yaml` | 27 | 21 | 3 | 3 |
-| `cr-rngs.yaml` | 25 | 8 | 15 | 2 |
-| `cr-cdx.yaml` | 34 | 3 | 31 | 0 |
-| `cr-spdx.yaml` | 38 | 0 | 38 | 0 |
-| **Total** | **342** | **144** | **140** | **58** |
+Algorithm files (recomputed from the `cr-*.yaml` files on 2026-12-08):
 
-### Family Validation Modes
+| Registry file | Entries | Parameters defined | Fixed identifiers | Wildcard |
+|---------------|:-------:|:------------------:|:-----------------:|:--------:|
+| `cr-symmetric-ciphers.yaml` | 89 | 36 | 18 | 35 |
+| `cr-hash-functions.yaml` | 50 | 20 | 28 | 2 |
+| `cr-macs.yaml` | 17 | 9 | 6 | 2 |
+| `cr-asymmetric.yaml` | 37 | 32 | 2 | 3 |
+| `cr-ecc-curves.yaml` | 202 | 4 | 198 | 0 |
+| `cr-pqc.yaml` | 49 | 24 | 5 | 20 |
+| `cr-kdfs.yaml` | 27 | 22 | 1 | 4 |
+| `cr-rngs.yaml` | 25 | 8 | 15 | 2 |
+| `cr-cdx.yaml` | 36 | 21 | 15 | 0 |
+| `cr-spdx.yaml` | 38 | 8 | 30 | 0 |
+| **Total** | **570** | **184** | **318** | **68** |
+
+The seven composite files (`cr-tls.yaml` 197, `cr-spdm.yaml` 49, `cr-ssh.yaml` 43, `cr-ipsec.yaml` 36,
+`cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13 — 370 entries) hold fixed composite identifiers
+without a `parameters` field.
+
+### Entry Validation Modes
+
+Algorithm entries only (570):
 
 | Mode | Count | Behaviour |
 |------|:-----:|-----------|
-| Parameters defined | 143 | Parameters validated against controlled vocabulary + constraints |
-| Fixed identifiers (`parameters: []`) | 124 | Trailing parameters rejected (`EXTRA_SEGMENT`) |
-| Wildcard (no `parameters` field) | 57 | Any trailing parameters accepted |
+| Parameters defined | 184 | Parameters validated against controlled vocabulary + constraints |
+| Fixed identifiers (`parameters: []`) | 318 | Trailing parameters rejected (`EXTRA_SEGMENT`) |
+| Wildcard (no `parameters` field) | 68 | Any trailing parameters accepted |
 
 ### Status Distribution
 
-Family-level `status:` (security posture of the algorithm — canonical families only):
+Entry-level NIST posture (`authorities.nist.status`) across the 570 algorithm entries. Postures on individual
+parameter values (e.g. key lengths, hash functions) are not counted here.
 
 | Status | Count | Examples |
 |--------|:-----:|---------|
-| Approved (implicit default) | 219 | AES, ML-KEM, SHA, ECDH, ChaCha20 |
-| Deprecated | 8 | DSA, MD6, Blowfish, IDEA, CAST5, RC5, Yarrow, RC4-PRNG |
-| Disallowed | 18 | 3DES, 3DES-TKW, Skipjack, RC2, RC4, RC4-HMAC, 2TDEA, PBKDF1, Dual_EC_DRBG, ANSIX931, A5/1, MT19937, PCG, LCG, SplitMix64, ISAAC, Xoshiro, Xoroshiro |
-| Broken | 8 | DES, MD5, MD4, MD2, FEAL, CMEA, PANAMA, A5/2 |
+| `approved` | 240 | ECIES, SM2, LMS, XMSS, FFDH, HPKE, MQV |
+| `non-approved` | 128 | BN-P256, SM2-P256, ristretto255, decaf448, BLS12-381, GOST parameter sets |
+| `disallowed` | 62 | RSAES-PKCS1, brainpoolP160r1, secp192k1, sect163r1, secp112r1 |
+| `recommended` | 25 | RSAES-OAEP, RSASSA-PSS, ECDSA, EdDSA, ECDH, SHA, SHA3, HKDF |
+| `deprecated` | 19 | RSASSA-PKCS1, DSA, MD6, CBC-MAC, CRYSTALS-Kyber, CRYSTALS-Dilithium |
+| `conditional` | 12 | brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256k1, Poly1305 |
+| `broken` | 12 | MD5, MD4, MD2, SIKE, Rainbow, GeMSS, A5/2, DES, FEAL, PANAMA, CMEA |
+| no entry-level status | 72 | Redirect and umbrella entries (P, K, B), entries carrying only a note (HAS-160, CAST3) |
 
-In addition, `cdx:` and `spdx:` naming-alternative entries carry `patternStatus: deprecated` (pattern canonicity — separate from security posture).
+In addition, 94 naming-alternative entries (`cdx:`, `spdx:`, no-dash and SECG/X9.62 spellings) carry
+`patternStatus: deprecated` (pattern canonicity — separate from security posture).
 
 ---
 
@@ -107,7 +122,7 @@ matched — zero unmatched. Split into two test sets.
 
 Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 
-### Symmetric Ciphers (92 patterns)
+### Symmetric Ciphers (93 patterns)
 
 | Pattern | Family |
 |---------|--------|
@@ -138,6 +153,7 @@ Concrete algorithm strings validated in `INSTANCE` mode, organized by taxonomy.
 | `Blowfish-128` | `Blowfish` |
 | `Blowfish-448-CBC` | `Blowfish` |
 | `CAMELLIA-128` | `Camellia` |
+| `CAST3-CBC` | `CAST3` |
 | `CAST5` | `CAST5` |
 | `CAST6-128` | `CAST6` |
 | `CMEA` | `CMEA` |

@@ -122,6 +122,7 @@ Cryptographic Algorithms
 | `idea` | IDEA (International Data Encryption Algorithm) | Symmetric block cipher (deprecated) | `1.3.6.1.4.1.188.7.1.1.2` | `IDEA-*` | Lai & Massey 1991; BSI removed |
 | `cast5` | CAST-128 · CAST5 | Symmetric block cipher (deprecated) | `1.2.840.113533.7.66.10` | `CAST5-*` | RFC 2144; 64-bit block |
 | `cast6` | CAST-256 · CAST6 | Symmetric block cipher | — | `CAST6-[128\|192\|256]-*` | RFC 2612 |
+| `cast3` | CAST3 | Symmetric block cipher (legacy, proprietary) | `1.2.840.113533.7.66.3` (cast3CBC) | `CAST3-*` | Entrust/Nortel; no public specification |
 | `rc2` | RC2 · ARC2 | Symmetric block cipher (disallowed) | `1.2.840.113549.3.2` | `RC2-*` | RFC 2268; SP 800-131A (disallowed) |
 | `rc5` | RC5 | Symmetric block cipher (deprecated) | `1.2.840.113549.3.8` | `RC5-*` | Rivest 1994 |
 | `rc6` | RC6 | Symmetric block cipher | — | `RC6-[128\|192\|256]-*` | AES finalist (1998) |
@@ -942,7 +943,7 @@ Each composite algorithm combines ML-DSA with a traditional signature algorithm,
 
 | Category | Count |
 |:---|:---|
-| Symmetric block ciphers (approved + legacy, incl. 2TDEA, Magma) | 42 |
+| Symmetric block ciphers (approved + legacy, incl. 2TDEA, Magma) | 43 |
 | Symmetric stream ciphers (incl. 3GPP: A5, EEA/EIA, MILENAGE, TUAK) | 32 |
 | Block cipher modes (inc. AEAD, FPE, tweakable, Ascon-AEAD128) | 36 |
 | Hash functions and XOFs (incl. SP 800-185 TupleHash/ParallelHash, GOSTR3411) | 46 |
@@ -966,7 +967,7 @@ Each composite algorithm combines ML-DSA with a traditional signature algorithm,
 | Non-cryptographic PRNGs (incl. Xoroshiro) | 7 |
 | Padding / encoding schemes | 5 |
 | Composite / hybrid constructs (incl. 18 Composite ML-DSA) | 22 |
-| **Total** | **~540** |
+| **Total** | **~541** |
 
 ### Post-quantum Algorithm Counts by Lifecycle
 
