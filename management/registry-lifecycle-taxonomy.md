@@ -1,8 +1,8 @@
 # Registry Lifecycle Taxonomy
 
 > [!NOTE]
-> Specification for the proposed `lifecycle:` field on registry algorithm
-> entries. The field carries a standardisation-process-lineage indicator
+> Specification of the `lifecycle:` field on registry algorithm entries (adopted; every algorithm entry carries
+> it and `scripts/validate_consistency.py` checks the vocabulary). The field carries a standardisation-process-lineage indicator
 > orthogonal to the functional `category:` field. Companion to
 > [`registry-category-taxonomy.md`](registry-category-taxonomy.md) and
 > [`registry-design-v2.md`](registry-design-v2.md).
@@ -39,8 +39,9 @@ auto-generated end-to-end from YAML.
 Single primary lifecycle per entry — no `lifecycles:` list. An algorithm has
 *one* position in the standardisation pipeline at any given moment. When a
 single SBOM identifier covers multiple algorithms in different lifecycle
-states (e.g. `spdx:rsa` covers RSAES-OAEP + RSASSA-PSS, both standardised),
-use the `"unspecific"` sentinel matching the category convention.
+states, use the `"unspecific"` sentinel matching the category convention. An umbrella whose members share
+one state carries that state (e.g. `spdx:rsa` covers RSAES-OAEP + RSASSA-PSS, both standardised, and is
+`lifecycle: standardised` with `category: unspecific`).
 
 Composite entries (`type: composite`) do not carry `lifecycle:`. The
 composite's lifecycle is implicit in its `protocol:` version and the
@@ -63,11 +64,11 @@ Concrete demonstrations of the orthogonality:
 - **AES is `lifecycle: standardised` and `nist.status: recommended`.** The
   algorithm is finalised (FIPS 197); NIST recommends it for deployment.
   Same lifecycle and per-authority status — they agree.
-- **MD5 is `lifecycle: broken` and `nist.status: disallowed`.** The algorithm
+- **RC4 is `lifecycle: broken` and `nist.status: disallowed`.** The algorithm
   is cryptanalytically broken (lifecycle: terminal state of analysis); NIST
-  disallows its use for new deployments (deployment recommendation). Same
+  disallows its use (deployment recommendation). Same
   conclusion, different *reason* — lifecycle records the analysis fact;
-  status records the policy decision.
+  status records the policy decision. (MD5 carries `broken` in both fields.)
 - **HQC is `lifecycle: selected` and `nist.status: approved`.** Selected by
   NIST for standardisation in March 2025; final FIPS document pending. NIST
   approves the algorithm for deployment in advance of the final standard.
@@ -79,7 +80,7 @@ Concrete demonstrations of the orthogonality:
 - **SIKE is `lifecycle: broken` and `nist.status: broken`.** Cryptanalysis
   showed SIDH (and therefore SIKE) is fundamentally insecure during Round 4
   evaluation. Both fields point the same way.
-- **DES is `lifecycle: withdrawn` and `nist.status: disallowed`.** FIPS 46
+- **DES is `lifecycle: withdrawn` and `nist.status: broken`.** FIPS 46
   was withdrawn in 2005; per-authority status records the deployment
   consequence.
 
@@ -107,11 +108,11 @@ withdrawn      # Formerly standardised but formally withdrawn (DES from FIPS 46,
                # ANSI X9.31 PRNG, ...). Distinguished from `broken` by being
                # an *administrative* outcome rather than an analytical one.
 broken         # Cryptanalytically compromised — security materially broken
-               # (SIKE, Rainbow, Picnic, GeMSS, MD5, RC4 prefix bias, ...).
+               # (SIKE, Rainbow, GeMSS, MD5, RC4 prefix bias, ...).
                # Terminal state of analysis.
 legacy         # Established by use, vendor practice, or academic publication
                # but never formally standardised by a top-tier body
-               # (MT19937, LCG, RC2, Skipjack, ...). Distinguished from
+               # (MT19937, LCG, RC2, Lucifer, ...). Distinguished from
                # `broken` by being non-standard rather than compromised, and
                # from `withdrawn` by having never been standardised.
 unspecific     # Sentinel matching the category convention — used for SBOM
@@ -246,7 +247,7 @@ once the v1 vocabulary has been exercised against real annotation:
   vocabulary is in place and Summary Counts row mapping has stabilised.
 - **`broken/standardised` vs `broken/candidate` distinction.** Some
   algorithms (MD5, RC4, DES) were once standardised and *then* broken; others
-  (SIKE, Rainbow, Picnic) were broken during candidate evaluation and never
+  (SIKE, Rainbow, GeMSS) were broken during candidate evaluation and never
   reached standardisation. The flat `broken` value conflates these. Could be
   split as `broken/post-standardisation` vs `broken/candidate` if downstream
   queries need the distinction.
@@ -268,7 +269,11 @@ once the v1 vocabulary has been exercised against real annotation:
   legacy axis carried by `lifecycle: legacy | withdrawn | broken`. Mapping
   to be finalised in a follow-up.
 
-## Implementation Plan (when adopted)
+## Implementation Plan (completed)
+
+Record of the roll-out; all steps are done. Entry counts in the steps and in the note below are those of the
+roll-out; current counts are in the generated lifecycle tables of the registry README and of
+`cryptographic-algorithms.md`.
 
 1. Add `lifecycle:` to the YAML schema documentation
    (`ae-pattern-validator/src/main/resources/registry/README.md`).

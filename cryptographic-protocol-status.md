@@ -6,7 +6,7 @@
 
 > Protocol-specific and domain-specific deployment status information for cryptographic algorithms.
 > Covers SSH, IPsec/IKEv2, CNSA 2.0 migration, quantum threat context, PKI, S/MIME,
-> Kerberos, and DNSSEC.
+> Kerberos, DNSSEC, and SPDM.
 >
 > For algorithm-level security status (approved/deprecated/disallowed/broken), see
 > [cryptographic-algorithm-status.md](cryptographic-algorithm-status.md).
@@ -616,4 +616,4 @@ Base arc `id-DMTF-spdm` = `1.3.6.1.4.1.412.274`.
 
 ---
 
-*Last updated: 2026-04-06 (split from cryptographic-algorithm-status.md §14–§21; sections renumbered §1–§8; §9 SPDM added 2026-07-03). Consult current BSI TR-02102, NSA CNSA advisory, and NIST SP 800-57 Part 3 for any post-publication amendments.*
+*Split from cryptographic-algorithm-status.md §14–§21 on 2026-04-06 (sections renumbered §1–§8); §9 SPDM added 2026-07-03. Consult current BSI TR-02102, NSA CNSA advisory, and NIST SP 800-57 Part 3 for any post-publication amendments.*

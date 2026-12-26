@@ -1,7 +1,8 @@
 # Registry Category Taxonomy
 
 > [!NOTE]
-> Specification for the proposed `category:` field on registry algorithm entries. The
+> Specification of the `category:` field on registry algorithm entries (adopted; every algorithm entry carries
+> it and `scripts/validate_consistency.py` checks the vocabulary against this document). The
 > field carries a path-valued functional taxonomy aligned with the section
 > structure of `cryptographic-algorithms.md`. Companion to `registry-design-v2.md`.
 
@@ -88,17 +89,17 @@ symmetric/
   block-cipher/mode                  # §3  generic block-cipher mode-of-operation
   block-cipher/mode/aead             # §3  AEAD modes (GCM, CCM, OCB, Ascon-AEAD128, ...)
   block-cipher/mode/fpe              # §3  format-preserving encryption modes (FF1, FF3-1)
-  stream-cipher                      # §2  ChaCha20, Salsa20, RC4, ZUC, SNOW, A5, EEA/EIA, ...
+  stream-cipher                      # §2  ChaCha20, Salsa20, RC4, ZUC, SNOW, EEA/EIA, ...
 
 hash/
   cryptographic                      # §4  SHA-2, SHA-3, BLAKE2/3, GOSTR3411, ...
-  cryptographic/xof                  # §4  SHAKE, cSHAKE, KMACXOF, TupleHash, ParallelHash
+  cryptographic/xof                  # §4  SHAKE, cSHAKE, TupleHashXOF, ParallelHashXOF, Ascon-XOF
   non-cryptographic                  # §23 Adler, CRC, ...
 
 mac                                  # §5  HMAC, AES-CMAC, KMAC, Poly1305, GMAC, ...
 
 asymmetric/
-  encryption                         # §6  RSA-OAEP, RSAES-PKCS1, ECIES, DLIES, SM2, ...
+  encryption                         # §6  RSA-OAEP, RSAES-PKCS1, ECIES, DLIES, ...
   kem                                # §6  ML-KEM, HQC, FrodoKEM, NTRU, BIKE, ...
   signature/stateless                # §7  ECDSA, EdDSA, RSA-PSS, ML-DSA, SLH-DSA, FN-DSA, SM2/SM9, GOSTR3410, ...
   signature/stateful                 # §8  LMS, LMS/HSS, XMSS, XMSSMT
@@ -172,7 +173,7 @@ deeper path".
 | Accumulator-based CSPRNGs | `category STARTSWITH rng/csprng` |
 | OS entropy + hardware RNGs | `category IN {rng/os-entropy, rng/hardware}` |
 | Non-cryptographic PRNGs | `category = rng/non-crypto` |
-| Padding / encoding | `category = padding` |
+| Padding / encoding | not a category — parameter-level (see above); counted from the catalogue rows of §18 |
 | Composite / hybrid | `category = composite` |
 
 PQC-specific Summary rows ("PQC KEMs — standardised", "PQC signatures — Round 2
@@ -182,15 +183,15 @@ companion spec and are not derivable from `category` alone.
 
 ## Worked Examples
 
+Illustrative; some ids below are parameterised instances of an entry (`SHA-256`, `ML-KEM-768`) and not entry ids
+of their own. Tweakable modes and padding schemes are parameter values and have no category.
+
 ```yaml
 - id: "AES"
   category: "symmetric/block-cipher"
 
 - id: "AES-GCM"
   category: "symmetric/block-cipher/mode/aead"
-
-- id: "AES-XTS"
-  category: "symmetric/block-cipher/mode/tweakable"
 
 - id: "ChaCha20"
   category: "symmetric/stream-cipher"
@@ -255,9 +256,6 @@ companion spec and are not derivable from `category` alone.
 - id: "MT19937"
   category: "rng/non-crypto"
 
-- id: "OAEP"
-  category: "padding"
-
 - id: "x25519mlkem768"
   category: "composite"
 ```
@@ -268,10 +266,9 @@ These are intentionally not specified here; they belong to separate companion
 specs and will be added in follow-up passes.
 
 - **Lifecycle field.** Standardisation lineage (`standardised | selected |
-  candidate | broken | …`) is an independent axis and will be specified
-  separately. Its interaction with the existing per-authority `nist.status` /
-  `bsi.status` / `cnsa.*` blocks needs analysis to avoid redundant
-  categorisation.
+  candidate | broken | …`) is an independent axis. Resolved: specified in
+  [`registry-lifecycle-taxonomy.md`](registry-lifecycle-taxonomy.md), including its relationship to the
+  per-authority status blocks.
 - **§20–§27 historical / legacy mapping.** The markdown's "Additional /
   legacy / historical" sections (§20 legacy block ciphers, §21 eSTREAM
   portfolio, §22 legacy hashes, §24 historical asymmetric, §26 Windows
@@ -286,7 +283,12 @@ specs and will be added in follow-up passes.
   extension can be
   introduced — but the goal is to avoid this.
 
-## Implementation Plan (when adopted)
+## Implementation Plan (completed)
+
+Record of the roll-out; steps 1 to 4 are done. The entry and file counts in step 3 are those of the roll-out. Step 5
+was resolved differently on 2026-12-08: the Summary Counts table is generated from the catalogue's own rows
+(`scripts/autogen_derived.py`), because the catalogue counts rows and the registry counts entries; `check_summary_counts`
+(step 6) stays as a cross-check of the total.
 
 1. Add `category:` to the YAML schema documentation (`registry/README.md`).
 2. Add `category` field handling to `RegistryEntry.java` (Lombok-derived

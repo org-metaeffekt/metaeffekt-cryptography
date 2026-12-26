@@ -82,8 +82,10 @@ classification — shown only where TCG registers the algorithm.
 
 > **CNSA 2.0 column conventions:**
 > - **✅ Mandatory** — explicitly named in CNSA 2.0 as the required algorithm and parameter set
-> - **🔜 Transitional** — permitted only during the 2025-2030 transition window; will be replaced by PQC
-> - **🚫 Not in CNSA** — not part of the CNSA 2.0 suite (effectively disallowed for NSS use)
+> - **✓ Approved (…)** — acceptable in CNSA 2.0 contexts within the stated limit (e.g. "AES-256 only")
+> - **🔜 Transitional / Until \<year\>** — permitted only during the transition window; will be replaced by PQC
+> - **🚫 Disallowed** — a parameter set or variant that CNSA 2.0 excludes (not permitted for NSS use)
+> - **— Not in CNSA 2.0** — the algorithm is not part of the CNSA 2.0 suite; no posture is recorded
 > - **—** — no CNSA position (out-of-scope: e.g., non-cryptographic checksums, password hashes)
 
 ---
@@ -142,17 +144,17 @@ classification — shown only where TCG registers the algorithm.
 
 | Pattern | Output | Security | NIST | BSI | CNSA | TCG | Sources | Notes |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| `SHA-384` | 384 bit | 192 bit | ✅ Recommended (TR-02102-1 Table 4.1) | ✅ Recommended (TR-02102-1 Table 4.1) | ✓ Approved (SHA-384 mandatory; SHA-512 acceptable) | ✓ Standard | FIPS 180-4; CNSA 2.0 | CNSA 2.0 mandates SHA-384 for general use |
-| `SHA-512` | 512 bit | 256 bit | ✅ Recommended (TR-02102-1 Table 4.1) | ✅ Recommended (TR-02102-1 Table 4.1) | ✓ Approved | — | FIPS 180-4 | Acceptable in CNSA 2.0 contexts; SHA-384 preferred |
-| `SHA-256` | 256 bit | 128 bit | ✅ Recommended (TR-02102-1 Table 4.1) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed | ✓ Standard | FIPS 180-4; BSI TR-02102-1 | Minimum for NIST/BSI; CNSA 2.0 mandates SHA-384 |
-| `SHA-512/256` | 256 bit | 256 bit | ✅ Recommended (TR-02102-1 Table 4.1) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed | — | FIPS 180-4 | Truncated SHA-512; efficient on 64-bit |
+| `SHA-384` | 384 bit | 192 bit | ✅ Recommended (FIPS 180-4) | ✅ Recommended (TR-02102-1 Table 4.1) | ✓ Approved (SHA-384 mandatory; SHA-512 acceptable) | ✓ Standard | FIPS 180-4; CNSA 2.0 | CNSA 2.0 mandates SHA-384 for general use |
+| `SHA-512` | 512 bit | 256 bit | ✅ Recommended (FIPS 180-4) | ✅ Recommended (TR-02102-1 Table 4.1) | ✓ Approved | — | FIPS 180-4 | Acceptable in CNSA 2.0 contexts; SHA-384 preferred |
+| `SHA-256` | 256 bit | 128 bit | ✅ Recommended (FIPS 180-4) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed | ✓ Standard | FIPS 180-4; BSI TR-02102-1 | Minimum for NIST/BSI; CNSA 2.0 mandates SHA-384 |
+| `SHA-512/256` | 256 bit | 256 bit | ✅ Recommended (FIPS 180-4) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed | — | FIPS 180-4 | Truncated SHA-512; efficient on 64-bit |
 | `SHA3-[256\|384\|512]` | 256–512 bit | 128–256 bit | ✅ Recommended | ✅ Recommended (TR-02102-1 Table 4.1) | — Not in CNSA 2.0 | — | FIPS 202; BSI TR-02102-1 | Structurally independent of SHA-2; CNSA 2.0 only specifies SHA-2 |
 | `SHAKE128` | variable | 128 bit | ✓ Approved | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | — | FIPS 202 | XOF; use ≥ 32-byte (256-bit) output for 128-bit security; SHAKE128 not in BSI TR-02102-1 Table 4.1 |
 | `SHAKE256` | variable | 256 bit | ✓ Approved | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | — | FIPS 202 | XOF; use ≥ 64-byte (512-bit) output for 256-bit security; SHAKE256 not in BSI TR-02102-1 Table 4.1 |
 | `BLAKE2b-[256\|384\|512]` | variable | 128–256 bit | ✓ Approved | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | — | — | Not in NIST FIPS, BSI TR-02102-1, or CNSA list |
 | `BLAKE3` | variable | 128 bit | ✓ Approved | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | — | — | Not yet in NIST or BSI formal guidance |
-| `SHA-224` | 224 bit | 112 bit | 🚫 Disallowed (Not in TR-02102-1 Table 4.1) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed | — | FIPS 180-4; SP 800-131A | 112-bit security; acceptable through 2030; disallowed from 2031 per SP 800-131A Rev 3 IPD; prefer SHA-256 for new designs. BSI requires ≥120-bit security (240-bit hash output); SHA-224 not in TR-02102-1 Table 4.1 |
-| `SHA-1` | 160 bit | 69 bit (collision) | 🚫 Disallowed (TR-02102-1 Remark 4.2) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed | ❌ Legacy | SP 800-131A Rev 2 §9; BSI TR-02102-1 | **Disallowed for signatures, certificates, and collision-resistance** since 2013. Permitted only for HMAC-SHA-1 at legacy 112-bit security level through 2030 (NIST only). BSI: should never be used |
+| `SHA-224` | 224 bit | 112 bit | 🔜 Until 2030 (SP 800-131A Rev 2) | 🚫 Disallowed (Not in TR-02102-1 Table 4.1) | 🚫 Disallowed | — | FIPS 180-4; SP 800-131A | 112-bit security; acceptable through 2030; disallowed from 2031 per SP 800-131A Rev 3 IPD; prefer SHA-256 for new designs. BSI requires ≥120-bit security (240-bit hash output); SHA-224 not in TR-02102-1 Table 4.1 |
+| `SHA-1` | 160 bit | 69 bit (collision) | ❌ Deprecated (SP 800-131A Rev 2 §9) | 🚫 Disallowed (TR-02102-1 Remark 4.2) | 🚫 Disallowed | ❌ Legacy | SP 800-131A Rev 2 §9; BSI TR-02102-1 | **Disallowed for signatures, certificates, and collision-resistance** since 2013. Permitted only for HMAC-SHA-1 at legacy 112-bit security level through 2030 (NIST only). BSI: should never be used |
 | `MD5` | 128 bit | — | 🚫 Broken | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | — | SP 800-131A; RFC 6151 | Collision attacks demonstrated; disallowed for all security purposes. MD5 not mentioned in BSI TR-02102-1 |
 | `MD4` | 128 bit | — | 🚫 Broken | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | — | — | Broken |
 
@@ -197,9 +199,9 @@ classification — shown only where TCG registers the algorithm.
 
 | Pattern | NIST Level | Security (classical / quantum) | NIST | BSI | CNSA | Notes |
 |:---|:---|:---|:---|:---|:---|:---|
-| `ML-KEM-512` | 1 | 128 / 128 bit | 🚫 Disallowed (Below Category 3) | ✅ Recommended (TR-02102-1 §2.4.3) | 🚫 Disallowed | Below BSI minimum (Category 3 required); CNSA mandates ML-KEM-1024 |
-| `ML-KEM-768` | 3 | 192 / 192 bit | ✅ Recommended (TR-02102-1 Table 2.7) | ✅ Recommended (TR-02102-1 §2.4.3) | 🚫 Disallowed | NIST default recommendation; BSI requires hybrid with classical KEM until 2031; CNSA mandates ML-KEM-1024 |
-| `ML-KEM-1024` | 5 | 256 / 256 bit | ✅ Recommended (TR-02102-1 Table 2.7) | ✅ Recommended (TR-02102-1 §2.4.3) | ✓ Approved (ML-KEM-1024 only) | CNSA 2.0 mandates this parameter set; BSI requires hybrid with classical KEM |
+| `ML-KEM-512` | 1 | 128 / 128 bit | ✓ Approved (FIPS 203) | 🚫 Disallowed (TR-02102-1) | 🚫 Disallowed | Below BSI minimum (Category 3 required); CNSA mandates ML-KEM-1024 |
+| `ML-KEM-768` | 3 | 192 / 192 bit | ✅ Recommended (FIPS 203) | ✅ Recommended (TR-02102-1 Table 2.7) | 🚫 Disallowed | NIST default recommendation; BSI requires hybrid with classical KEM until 2031; CNSA mandates ML-KEM-1024 |
+| `ML-KEM-1024` | 5 | 256 / 256 bit | ✓ Approved (FIPS 203) | ✅ Recommended (TR-02102-1 Table 2.7) | ✓ Approved (ML-KEM-1024 only) | CNSA 2.0 mandates this parameter set; BSI requires hybrid with classical KEM |
 
 > ⚠ **Hybrid deployment:** Until ML-KEM implementations have accrued operational confidence, deploy as **hybrid** with a classical key exchange (X25519 or P-256). The TLS 1.3 hybrid scheme `X25519MLKEM768` is defined in `draft-ietf-tls-hybrid-design` and is the current recommendation. The combiner is simple concatenation fed into the TLS 1.3 HKDF key schedule (`{hybridKemCombiner}=concat`).
 
@@ -326,9 +328,9 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 
 | Pattern | NIST Level | Security | NIST | BSI | CNSA | Notes |
 |:---|:---|:---|:---|:---|:---|:---|
-| `ML-DSA-44` | 2 | 128 bit | 🚫 Disallowed (Below Category 3) | ✅ Recommended (TR-02102-1 §5.3.4.2) | 🚫 Disallowed | Smallest signatures (2420 B); CNSA mandates ML-DSA-87. BSI requires Category 3 minimum; only ML-DSA-65/87 listed |
-| `ML-DSA-65` | 3 | 192 bit | ✅ Recommended (TR-02102-1 Table 5.7) | ✅ Recommended (TR-02102-1 §5.3.4.2) | 🚫 Disallowed | Balanced; NIST recommends; CNSA mandates ML-DSA-87 |
-| `ML-DSA-87` | 5 | 256 bit | ✅ Recommended (TR-02102-1 Table 5.7) | ✅ Recommended (TR-02102-1 §5.3.4.2) | ✓ Approved (ML-DSA-87 only) | CNSA 2.0 mandates this parameter set for general signing |
+| `ML-DSA-44` | 2 | 128 bit | ✓ Approved (FIPS 204) | 🚫 Disallowed (TR-02102-1) | 🚫 Disallowed | Smallest signatures (2420 B); CNSA mandates ML-DSA-87. BSI requires Category 3 minimum; only ML-DSA-65/87 listed |
+| `ML-DSA-65` | 3 | 192 bit | ✅ Recommended (FIPS 204) | ✅ Recommended (TR-02102-1 Table 5.7) | 🚫 Disallowed | Balanced; NIST recommends; CNSA mandates ML-DSA-87 |
+| `ML-DSA-87` | 5 | 256 bit | ✓ Approved (FIPS 204) | ✅ Recommended (TR-02102-1 Table 5.7) | ✓ Approved (ML-DSA-87 only) | CNSA 2.0 mandates this parameter set for general signing |
 | `ML-DSA-[44\|65\|87]-(deterministic)` | — | — | ✅ Recommended | 🚫 Disallowed | ✓ Approved (ML-DSA-87 only) | Deterministic mode vulnerable to fault attacks; use hedged mode |
 | `ML-DSA-[44\|65\|87]-(hedged)` | — | — | ✅ Recommended | ✅ Recommended | ✓ Approved (ML-DSA-87 only) | FIPS 204 §5.2 hedged mode; fault-attack resistant; CNSA only at Level 5 |
 
@@ -719,8 +721,8 @@ Application-specific requirements (SP 800-57 Part 3 Rev 1):
 
 ---
 
-For protocol-specific deployment guidance (SSH, IPsec/IKEv2, CNSA 2.0, quantum threat context, PKI, S/MIME, Kerberos, DNSSEC), see [cryptographic-protocol-status.md](cryptographic-protocol-status.md).
+For protocol-specific deployment guidance (SSH, IPsec/IKEv2, CNSA 2.0, quantum threat context, PKI, S/MIME, Kerberos, DNSSEC, SPDM), see [cryptographic-protocol-status.md](cryptographic-protocol-status.md).
 
 ---
 
-*Last updated: 2026-04-06 (§14–§21 moved to cryptographic-protocol-status.md). Consult current NIST SP 800-131A, BSI TR-02102, and NSA CNSA advisory editions for horizon dates and any post-publication amendments.*
+*§14–§21 were moved to cryptographic-protocol-status.md on 2026-04-06. Consult current NIST SP 800-131A, BSI TR-02102, and NSA CNSA advisory editions for horizon dates and any post-publication amendments.*

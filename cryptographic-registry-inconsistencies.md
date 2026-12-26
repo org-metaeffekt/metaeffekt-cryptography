@@ -9,14 +9,14 @@ and the current resolution status. Resolution mechanisms:
 
 1. **Aliases** on canonical families — simple name remapping; emits `ALIAS_USED` warning
 2. **Deprecated CycloneDX families** in `cr-cdx.yaml` — structural naming alternatives
-   marked `status: deprecated` with a `note` explaining the preferred canonical form;
-   emits `DEPRECATED_VALUE` warning with the rationale
+   marked `patternStatus: deprecated` with a `preferredPattern` and `remarks` explaining the preferred
+   canonical form; emits a `PREFER_CANONICAL_PATTERN` hint naming the preferred pattern
 3. **New CycloneDX families** in `cr-cdx.yaml` — algorithms only present in the
    CycloneDX registry with no canonical equivalent; no deprecation warning
 4. **SPDX aliases** on canonical families — SPDX alternative names (rijndael, desede,
    sms4, chacha, kazumi, diffiehellman, dhe, tdes); emit `ALIAS_USED` warning
 5. **Deprecated SPDX families** in `cr-spdx.yaml` — SPDX-specific identifiers that
-   differ from canonical names; marked `status: deprecated` with rationale
+   differ from canonical names; marked `patternStatus: deprecated` with rationale
 6. **New SPDX families** in `cr-spdx.yaml` — SPDX entries with no canonical equivalent
 
 ---
@@ -280,12 +280,12 @@ the same NIST SP 800-38F algorithm.
 | This repo | `TLS12-PRF-{hash}`, `TLS13-HKDF-{hash}` |
 
 **Issue:** CycloneDX uses `TLS13-PRF` while this repo uses `TLS13-HKDF` (reflecting
-that TLS 1.3 uses HKDF, not a standalone PRF). `TLS1-PRF` (for TLS 1.0/1.1) is not
-registered in this repo at all.
+that TLS 1.3 uses HKDF, not a standalone PRF). `TLS1-PRF` (for TLS 1.0/1.1) has no
+canonical entry in this repo.
 
 **Resolution:** `TLS13-PRF` registered as alias for canonical `TLS13-HKDF`. Validator
-emits `ALIAS_USED` warning. `TLS1-PRF` is not yet registered (recommend adding as
-a deprecated family).
+emits `ALIAS_USED` warning. `TLS1-PRF` is registered as the CycloneDX-only family
+`cdx:TLS1-PRF` (NIST posture deprecated; the validator emits `DEPRECATED_VALUE`).
 
 ---
 
@@ -329,9 +329,9 @@ validator identifies the canonical family and emits an `ALIAS_USED` warning.
 ### 15.2 Resolved via Deprecated CycloneDX Families (cr-cdx.yaml)
 
 These patterns are now matched through dedicated CycloneDX-specific family entries in
-`cr-cdx.yaml`. Families that duplicate a canonical entry are marked `status: deprecated`
-with a `note` field explaining the preferred canonical name. The validator emits a
-`DEPRECATED_VALUE` warning with the rationale included in the message.
+`cr-cdx.yaml`. Families that duplicate a canonical entry are marked `patternStatus: deprecated`
+with a `preferredPattern` and `remarks` explaining the preferred canonical name. The validator emits a
+`PREFER_CANONICAL_PATTERN` hint that names the preferred pattern.
 
 **Deprecated alternatives** (canonical equivalent exists in another registry file):
 
@@ -359,7 +359,7 @@ with a `note` field explaining the preferred canonical name. The validator emits
 | `GOST38147[-{mode}]` | `cdx:GOST38147` | `GOST-28147` | Historical upstream typo, retained for older tooling |
 | `GOST38147_MAC` | `cdx:GOST38147_MAC` | `GOST-28147-MAC` | Historical upstream typo, retained for older tooling |
 | `GOSTR3411_HMAC` | `cdx:GOSTR3411_HMAC` | `HMAC` + `GOSTR3411` | Underscore form |
-| `TLS1-PRF[-RFC7627]` | `cdx:TLS1-PRF` | *(none)* | TLS 1.0/1.1 deprecated per RFC 8996 |
+| `RSA-X9.31[-{hash}][-{keyLength}]` | `cdx:RSA-X931` | `RSASSA-PKCS1` | ANSI X9.31 signature scheme |
 
 **New families** (no canonical equivalent — not deprecated):
 
@@ -374,6 +374,7 @@ with a `note` field explaining the preferred canonical name. The validator emits
 | `X3DH[-{hash}]` | `cdx:X3DH` | Signal protocol |
 | `J-PAKE[-{group}][-{kdf}][-{mac}]` | `cdx:J-PAKE` | RFC 8236 |
 | `WOTSP-(SHA2\|SHAKE)` | `cdx:WOTSP` | Winternitz OTS (XMSS component) |
+| `TLS1-PRF[-RFC7627]` | `cdx:TLS1-PRF` | TLS 1.0/1.1 PRF; NIST posture deprecated (TLS 1.0/1.1 deprecated per RFC 8996) |
 
 ### 15.3 Resolved via Family Consolidation and Segment Additions
 
@@ -409,7 +410,7 @@ registering each expanded concrete name as a **separate family** with its own pr
 and segment definitions.
 
 Families that represent protocol-level variants of a canonical algorithm (ECDHE, FFDHE,
-Ed25519ph/ctx) are in `cr-cdx.yaml` marked `status: deprecated` with a note pointing
+Ed25519ph/ctx) are in `cr-cdx.yaml` marked `patternStatus: deprecated` with remarks pointing
 to the canonical family. Families that already existed as canonical entries require no
 additional registration.
 
@@ -456,8 +457,8 @@ These SPDX identifiers are registered as aliases and produce an `ALIAS_USED` war
 
 ### 16.2 Resolved via Deprecated SPDX Families (cr-spdx.yaml)
 
-These SPDX identifiers are registered as deprecated families with a `spdx:` prefix and a
-`note` explaining the preferred canonical form:
+These SPDX identifiers are registered as deprecated families with a `spdx:` prefix and
+`remarks` explaining the preferred canonical form:
 
 **Generic unqualified names** (too broad to alias to a single canonical family):
 
@@ -487,6 +488,21 @@ These SPDX identifiers are registered as deprecated families with a `spdx:` pref
 | `umd5` | `spdx:umd5` | MD5 | Unicode MD5 |
 | `usha` | `spdx:usha` | SHA | Unicode SHA |
 | `gea0-x` | `spdx:gea0-x` | GEA | Generic GEA family |
+
+**Condensed identifiers** (SPDX writes a canonical name without separators or as a generic name):
+
+| SPDX identifier | spdx family | Canonical equivalent | Rationale |
+|-----------------|-------------|---------------------|-----------|
+| `adler32` | `spdx:adler32` | Adler-32 | Condensed identifier |
+| `crc16` | `spdx:crc16` | CRC-16 | Condensed identifier |
+| `crc32` | `spdx:crc32` | CRC-32 | Condensed identifier |
+| `mdc2` | `spdx:mdc2` | MDC-2 | Condensed identifier |
+| `hc128` | `spdx:hc128` | HC-128 | Condensed identifier |
+| `hc256` | `spdx:hc256` | HC-256 | Condensed identifier |
+| `argon2` | `spdx:argon2` | Argon2id, Argon2i, Argon2d | Generic Argon2 — ambiguous which variant |
+| `ansix942` | `spdx:ansix942` | ANSI-KDF-X9.42 | Condensed identifier |
+| `ansix963` | `spdx:ansix963` | ANSI-KDF-X9.63 | Condensed identifier |
+| `blum-goldwasser` | `spdx:blum-goldwasser` | BlumGoldwasser | Dashed identifier |
 
 **Encoding frameworks** (not cryptographic algorithms):
 
@@ -540,13 +556,13 @@ exceptions where CycloneDX lists an algorithm name under `ellipticCurves`: `SM2`
 |----------|-------|--------|
 | **CycloneDX** | | |
 | Naming convention conflicts (RSA, AES-Wrap, TLS13, case) | 5 | Resolved via aliases |
-| CycloneDX naming alternatives with canonical equivalent | 31 | Resolved via deprecated cdx families (cr-cdx.yaml) |
-| CycloneDX-only families (no canonical equivalent) | 4 | Registered in cr-cdx.yaml (not deprecated): PBMAC1, X3DH, J-PAKE, WOTSP |
+| CycloneDX naming alternatives with canonical equivalent | — | Resolved via deprecated cdx families (cr-cdx.yaml) |
+| CycloneDX-only families (no canonical equivalent) | 5 | Registered in cr-cdx.yaml (not deprecated): PBMAC1, X3DH, J-PAKE, WOTSP, TLS1-PRF |
 | Remaining CycloneDX template notation gaps | 0 | All instance patterns covered |
 | CycloneDX curve names not representable as pattern tokens | 17 | Excluded by design (see §17): 7 Oakley/IKE group descriptions (spaces), 10 MNT example curves (8 with a slash) |
 | **SPDX** | | |
 | SPDX aliases on canonical families | 8 | rijndael, desede, tdes, sms4, chacha, diffiehellman, dhe, kazumi |
-| SPDX deprecated alternatives (generic/variant names) | 24 | Resolved via deprecated spdx families (cr-spdx.yaml) |
+| SPDX deprecated alternatives (generic/variant names) | — | Resolved via deprecated spdx families (cr-spdx.yaml) |
 | SPDX-only families (no canonical equivalent) | 4 | dcc, ubi, uffizi, uxn |
 | Remaining SPDX unmatched identifiers | 0 | All 127 identifiers covered |
 | **Structural** | | |
@@ -557,16 +573,17 @@ exceptions where CycloneDX lists an algorithm name under `ellipticCurves`: `SM2`
 | Missing from CycloneDX registry | 6+ families | Upstream gap |
 
 All CycloneDX and SPDX algorithm identifiers are now covered for **instance validation**.
-The registry uses 338 families across 9 YAML files. Eight resolution mechanisms are in place:
+The numbers of deprecated `cdx:` and `spdx:` families change with every upstream release and are not restated
+here; the registry README carries the generated distributions. Eight resolution mechanisms are in place:
 
 1. **CycloneDX aliases** — RSA-PSS, X25519, AES-Wrap, RABBIT, TLS13-PRF
 2. **SPDX aliases** — rijndael, desede, tdes, sms4, chacha, diffiehellman, dhe, kazumi
-3. **Deprecated CycloneDX families** (`cr-cdx.yaml`) — 29 families for CycloneDX-specific
+3. **Deprecated CycloneDX families** (`cr-cdx.yaml`) — families for CycloneDX-specific
    naming (underscore separators, ECDHE/FFDHE, Ed25519ph/ctx, GOST compact forms)
-4. **Deprecated SPDX families** (`cr-spdx.yaml`) — 24 families for SPDX-specific naming
+4. **Deprecated SPDX families** (`cr-spdx.yaml`) — families for SPDX-specific naming
    (generic names, variant names, encoding frameworks)
-5. **New CycloneDX families** (`cr-cdx.yaml`) — 4 families only in CycloneDX
-   (PBMAC1, X3DH, J-PAKE, WOTSP); TupleHash/ParallelHash/KMACXOF were moved to canonical files
+5. **New CycloneDX families** (`cr-cdx.yaml`) — 5 families only in CycloneDX
+   (PBMAC1, X3DH, J-PAKE, WOTSP, TLS1-PRF); TupleHash/ParallelHash/KMACXOF were moved to canonical files
 6. **New SPDX families** (`cr-spdx.yaml`) — 4 families only in SPDX (dcc, ubi, uffizi, uxn)
 7. **Family consolidation** — SHA, CRC, Adler, HC consolidated from per-variant to
    single families with parameter segments

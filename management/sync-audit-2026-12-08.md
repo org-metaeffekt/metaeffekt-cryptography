@@ -1,7 +1,7 @@
 # Synchronisation Audit 2026-12-08
 
 Result of a repository-wide staleness audit (three parallel read-only passes, spot-checked) and a proposal for keeping
-derived content in sync before every commit. Status: **steps 1 to 3 of section 3.6 applied on 2026-12-08** (see section 4); steps 4 and 5 are open. Sections 1 and 2 describe the state found by the audit, before the corrections.
+derived content in sync before every commit. Status: **steps 1 to 4 of section 3.6 applied on 2026-12-08** (see section 4); step 5 is open. Sections 1 and 2 describe the state found by the audit, before the corrections.
 
 Sources of truth used: the `cr-*.yaml` registry (570 algorithm + 370 composite entries, 751 OIDs), the Java sources and
 tests, the surefire reports of 2026-12-08 (1410 tests, 17 classes), `pom.xml`, and the scripts. Not verifiable offline:
@@ -144,11 +144,14 @@ removed.
 - [x] TLS document §1–§11 tables and the §8 summary (from the composite YAMLs).
 - [x] Authority-inconsistency statistics (from check 9's computation).
 - [x] `cryptographic-algorithms.md` Summary Counts per category (from section row counts).
+- [x] Divergence tables of `cryptographic-authority-inconsistencies.md` (MAJOR rows per pattern, MEDIUM rows, minor
+  rows by direction, pattern overview) and the pattern-type counts of `cryptographic-algorithms.md` (step 4).
 
 ### 3.2 Remove volatile Numbers from Prose
 
-- [ ] Root README, design record, demo, plan, governance: replace restated counts by a link to the one generated
-  location, or keep them inside an autogen block.
+- [x] Root README, design record, demo, plan, governance: replace restated counts by a link to the one generated
+  location, or keep them inside an autogen block. Historical records (design record state, completed plan items) keep
+  their figures and are labelled as dated.
 
 ### 3.3 New Checks (`validate_consistency.py`)
 
@@ -164,8 +167,9 @@ removed.
 
 ### 3.4 One-off manual Corrections
 
-- [ ] Everything in section 2 that is neither generated nor removed: wrong examples, schema descriptions, "proposed"
-  wording, scope summaries, REVIEW items.
+- [x] Everything in section 2 that is neither generated nor removed: wrong examples, schema descriptions, "proposed"
+  wording, scope summaries.
+- [ ] REVIEW items (sections 2 and 4.3) — step 5.
 
 ### 3.5 Enforcement before every Commit
 
@@ -229,7 +233,41 @@ Rules built into the generators:
 Check 25 added: registry README figures (per-file entry counts, alias, parameter, implicit-parameter and per-protocol
 counts) and documentation of every subType in use.
 
-### 4.3 Found while applying (REVIEW)
+### 4.3 Applied 2026-12-08 (Step 4)
+
+Generated (new AUTOGEN sections, renderers in `scripts/autogen_derived.py`):
+
+- `cryptographic-authority-inconsistencies.md`: all divergence tables. Every MAJOR row is assigned to one pattern by
+  the authority that stands apart: A CNSA stricter, B BSI stricter, C IETF more permissive, D BSI more permissive,
+  plus "Other". The former hand-written patterns D (migration window) and E (coverage anomaly) are merged into D,
+  because rows with a BSI deadline are at most MEDIUM under the tier rules. The hand-written "Reason" columns are
+  gone; the tables name the source section whose Notes column explains the row. The tier table now shows the six
+  tiers the script uses (it described eight).
+- `cryptographic-algorithms.md`: pattern-type counts of the Coverage Model (87 parameterised, 411 fixed, 43 without
+  pattern; the text said ~62 / ~295 / 7).
+
+Corrected by hand:
+
+- `cryptographic-algorithms.md`: taxonomy tree gained §18; "five algorithm patterns"; the SPDX table of approximate
+  counts became three statements without unguarded numbers; the Coverage by Scope table carries a REVIEW note (its
+  counts are an April 2026 analysis that cannot be re-derived offline).
+- `cryptographic-registry-inconsistencies.md`: `patternStatus` / `preferredPattern` / `remarks` terminology and the
+  `PREFER_CANONICAL_PATTERN` hint; `cdx:TLS1-PRF` described as registered and moved to the CycloneDX-only families
+  (5); `cdx:RSA-X931` and ten condensed SPDX identifiers added to the family tables; restated family counts removed.
+- `cryptographic-governance.md`: approximate category counts replaced by a link to the Summary Counts.
+- Status documents: SPDM in the scope summaries; "Last updated" lines turned into dated change notes; CNSA legend
+  matches the cell wording.
+- `management/registry-design-v2.md`: subType lists; "Current State" relabelled as the historical state after the
+  migration with pointers to the current figures.
+- `management/registry-category-taxonomy.md`, `management/registry-lifecycle-taxonomy.md`: "proposed" → adopted;
+  examples aligned with the YAML (no `padding` / `mode/tweakable` category; RC4 instead of MD5 as the
+  broken-versus-disallowed example; DES `nist.status: broken`; Picnic and Skipjack removed from the wrong lists;
+  `spdx:rsa`); implementation plans marked as completed records.
+- `management/content-update-plan.md`: dependency tree for phase 6, `authorities.<id>.status` terminology, sizes
+  table labelled as not maintained, Summary Counts item closed, verification via `scripts/check.sh --tests`.
+- `scripts/generate_protocol_composites.py`: docstring states all six outputs and that it writes YAML only.
+
+### 4.4 Found while applying (REVIEW)
 
 - The same certificate signature (`RSASSA-PKCS1-SHA-256`) is labelled `[DISALLOWED]` by `--cert` and `[DEPRECATED]`
   as `embeddedCert.signatureAlgorithm` by `--cms`.
@@ -237,9 +275,30 @@ counts) and documentation of every subType in use.
 - `AES-999-GCM` reports "not in the controlled vocabulary for mode" plus `EXTRA_SEGMENT: GCM`: an unknown key length
   is attributed to the next parameter because `keyLength` is optional.
 
-### 4.4 Still open from Section 2
+- **Authority key mix-up in the registry (found in step 4, fixed 2026-12-08).** Twelve parameter-value `nist:`
+  blocks carried BSI postures: `SHA` variants 1, 224, 256, 384, 512, 512/224, 512/256, `ML-KEM` 512 / 768 / 1024 and
+  `ML-DSA` 44 / 65 / 87 (present since the v2 migration, submodule commit `0f1c14c`). The blocks were moved to `bsi:`
+  unchanged. The NIST postures were restored from the hand-written status tables that preceded the YAML-driven
+  regeneration (`cryptographic-algorithm-status.md` before commit `51333dc`): SHA-1 deprecated (SP 800-131A Rev 2
+  §9), SHA-224 transitional until 2030, SHA-256 / 384 / 512 / 512/256 recommended, ML-KEM-768 and ML-DSA-65
+  recommended, the other ML-KEM and ML-DSA parameter sets approved. The twelve rows of
+  `cryptographic-algorithm-status.md` were regenerated; the divergence tables followed (MAJOR 45 → 43). No test
+  asserted the wrong verdicts, so the suite needed no change.
+  - REVIEW: `SHA-512/224` had no row in the old tables; it was given the SHA-224 posture (same 112-bit strength).
+  - REVIEW: the SHA-224 horizon cites SP 800-131A Rev 3 IPD, as the Notes column of the status table does.
+- **BSI postures recorded on the family only.** Pattern D of the divergence tables still lists `HMAC-SHA-1`,
+  `HMAC-MD5`, `DSA-1024-*`, `ECDSA-[P-192|secp192r1]` and `DSA-[2048|3072]-…` with BSI `✅ Recommended`: the entries
+  carry the BSI posture at entry level and no value-level BSI override for the weak variants. Needs a pass against
+  TR-02102-1.
+- `scripts/generate_status_tables.py --apply` would currently also rewrite eight ECDH / ECDSA rows and `TLS10-PRF-*`
+  (it does not resolve the curve-typed postures; e.g. it would set `ECDH-secp256k1` NIST to recommended). Only the
+  twelve rows above were taken over; the tool needs the curve resolution before it can be applied wholesale.
+- Registry postures and categories that look wrong and need a source check: `A5/1` and `A5/2` are
+  `category: rng/non-crypto`; `Picnic`, `SM2` and `Lucifer` carry `nist.status: approved`.
+- `scripts/generate_status_tables.py --check` reports 3 discrepancies (the ECDH / ECDSA rows named above) and is not part of
+  `scripts/check.sh`.
 
-Not yet corrected: design record, taxonomy documents, plan, the remaining catalogue items
-(`cryptographic-algorithms.md` SPDX and coverage tables, authority-inconsistency example tables and tier
-description, registry-inconsistency counts, governance figures), the per-class descriptions of the test report
-(they change with step 5), the `generate_protocol_composites.py` docstring, and all REVIEW items.
+### 4.5 Still open from Section 2
+
+Not yet corrected: the per-class descriptions of the test report (they change with step 5), the Coverage by Scope
+table of `cryptographic-algorithms.md` (needs a new comparison with the CycloneDX registry), and all REVIEW items.

@@ -154,14 +154,17 @@ required to make that usage meaningful.
 
 A complete reference must cover:
 
-- **~40 symmetric block ciphers** across approved, deprecated, and disallowed categories
-- **~35 block cipher modes**, each with distinct security properties and AEAD vs. confidentiality-only implications
-- **~37 hash functions and XOFs**, spanning SHA-2, SHA-3, lightweight (Ascon), national standards (SM3, GOST), and broken legacy algorithms (MD5, SHA-1)
-- **~15 MAC constructions** with differing key management and authentication guarantees
-- **32 post-quantum signature parameter sets** (ML-DSA, HashML-DSA, SLH-DSA, HashSLH-DSA) plus 2 FN-DSA variants — each with different security levels, performance profiles, and OIDs
-- **9 post-quantum KEM variants** — standardised, selected, and under migration guidance
-- **25 random number generator families**, from NIST SP 800-90A DRBGs to OS entropy APIs to non-cryptographic PRNGs that must not be used for security purposes
+- **Symmetric block ciphers** across approved, deprecated, and disallowed categories
+- **Block cipher modes**, each with distinct security properties and AEAD vs. confidentiality-only implications
+- **Hash functions and XOFs**, spanning SHA-2, SHA-3, lightweight (Ascon), national standards (SM3, GOST), and broken legacy algorithms (MD5, SHA-1)
+- **MAC constructions** with differing key management and authentication guarantees
+- **Post-quantum signature parameter sets** (ML-DSA, HashML-DSA, SLH-DSA, HashSLH-DSA, FN-DSA) — each with different security levels, performance profiles, and OIDs
+- **Post-quantum KEM variants** — standardised, selected, and under migration guidance
+- **Random number generator families**, from NIST SP 800-90A DRBGs to OS entropy APIs to non-cryptographic PRNGs that must not be used for security purposes
 - **Cross-cutting parameter dimensions**: key lengths, hash functions, curves, padding schemes, tag lengths, iteration counts — each affecting security strength independently
+
+The current number of entries per category is listed in the
+[Summary Counts](cryptographic-algorithms.md#summary-counts) of the algorithm catalogue.
 
 This taxonomy spans multiple dimensions simultaneously. An algorithm entry in a CBOM is not
 a string like `"AES"` — it is a structured object describing key length, mode, authentication

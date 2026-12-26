@@ -58,8 +58,12 @@ by the existing `PatternValidator`. No new resolution syntax.
 
 `subType` classifies entries without changing validation logic:
 
-- **Algorithm:** `family`, `fixed`, `redirect`, `alias`
-- **Composite:** `cipherSuite`, `supportedGroup`, `signatureScheme`, `sshKex`, `sshHostAuth`, `sshCipher`, `sshMac`, `compositeSignature`
+- **Algorithm:** `fixed`, `redirect` (most entries carry none; the originally planned `family` and `alias`
+  values were never used)
+- **Composite:** one subType per protocol registry, at the time of the decision `cipherSuite`, `supportedGroup`,
+  `signatureScheme`, `sshKex`, `sshHostAuth`, `sshCipher`, `sshMac`, `compositeSignature`. Later protocols (IPsec,
+  Kerberos, DNSSEC, SPDM) added their own; the registry README lists all subTypes in use (guarded by check 25 of
+  `scripts/validate_consistency.py`).
 
 ### 4. `id` replaces `family`
 
@@ -142,9 +146,15 @@ per-object assessment; `basis: scope` marks the authority's default for unlisted
 | 4 | Added `--authority` CLI flag; configurable authority on all validators |
 | 5 | Added `cr-ssh.yaml` (25 composites), `cr-x509.yaml` (13 composites) |
 
-## Current State
+## State after the Migration (historical)
+
+Figures recorded when the migration was completed; they are not maintained here:
 
 - 546 entries (338 algorithms + 208 composites) across 12 files
 - 191 unique OIDs
 - 786 tests passing
 - 6 known authorities: `nist`, `bsi`, `cnsa`, `iana`, `ietf`, `cabf`
+
+Current figures: entry and OID counts in the root `README.md` and the registry README, test counts and registry
+statistics in [`validator-test-report.md`](validator-test-report.md). Authority ids added since: `ietf-ikev2` and
+`tcg`.

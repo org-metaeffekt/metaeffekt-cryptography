@@ -419,6 +419,34 @@ def render_summary_counts() -> str:
     return "\n".join(lines)
 
 
+def render_pattern_type_counts() -> str:
+    """Catalogue rows by the kind of their Pattern cell (parameterised, fixed, none)."""
+    counts = Counter()
+    pattern_column = None
+    for line in ALGORITHMS_MD.read_text().splitlines():
+        if not line.startswith("|"):
+            pattern_column = None
+            continue
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)]
+        if pattern_column is None:
+            pattern_column = cells.index("Pattern") if "Pattern" in cells else -1
+            continue
+        if pattern_column < 0 or not re.match(r"\|\s*`[^`]+`\s*\|", line):
+            continue
+        pattern = cells[pattern_column] if pattern_column < len(cells) else ""
+        counts["none" if pattern in ("", "—", "-") else "parameterised" if "{" in pattern else "fixed"] += 1
+    if sum(counts.values()) != len(catalogue_rows()):
+        raise SystemExit("ERROR: catalogue rows without a Pattern column in their table")
+    return "\n".join([
+        "| Pattern type | Count | Example |", "|:---|:---|:---|",
+        f"| Parameterised (`{{placeholder}}`) | {counts['parameterised']} | `AES-{{keyLength}}-{{mode}}`, "
+        "`ECDSA-{ellipticCurve}-{hashAlgorithm}` |",
+        f"| Fixed name / wildcard (`*`) | {counts['fixed']} | `SHA-256`, `ML-KEM-768`, `FAEST-128s` |",
+        f"| No pattern defined | {counts['none']} | `ristretto255`, `decaf448`, `pkcs7`, `pkcs12`, `x509`, `cms`, "
+        "`asn1` |",
+    ])
+
+
 # ── Authority divergence statistics (cryptographic-authority-inconsistencies.md) ──
 
 def render_divergence_summary() -> str:
@@ -439,3 +467,99 @@ def render_divergence_summary() -> str:
         f"| ↳ MEDIUM (tier diff = 2) | {groups['MEDIUM']} | {share(groups['MEDIUM'])} |",
         f"| ↳ minor (tier diff = 1) | {groups['minor']} | {share(groups['minor'])} |",
     ])
+
+
+# Patterns of MAJOR divergence: (key, title, direction, reconciliation). Every MAJOR row belongs to exactly one.
+DIVERGENCE_PATTERNS = [
+    ("A", "CNSA stricter than the other Authorities", "CNSA stricter",
+     "Use the CNSA suite for NSS; NIST/BSI for civilian systems"),
+    ("B", "BSI stricter than the other Authorities", "BSI stricter",
+     "Follow BSI where TR-02102 compliance is required"),
+    ("C", "IETF retains for Protocol Interoperability", "IETF more permissive",
+     "NIST/BSI override in regulated environments"),
+    ("D", "BSI more permissive than the other Authorities", "BSI more permissive",
+     "Plan on the stricter posture; verify against the BSI text"),
+    ("other", "Other MAJOR Divergences", "mixed", "Review case by case"),
+]
+_STATUS_DOCUMENTS = {"algo": ("cryptographic-algorithm-status.md", "Algorithm status"),
+                     "proto": ("cryptographic-protocol-status.md", "Protocol status")}
+
+
+def _divergence_rows() -> list[dict]:
+    """Diverging rows of the two status documents with their tiers, source section and severity."""
+    import validate_consistency as vc
+
+    _, _, divergences = vc.compute_authority_divergence(REPO_ROOT)
+    lines = {label: (REPO_ROOT / name).read_text().splitlines() for label, (name, _) in _STATUS_DOCUMENTS.items()}
+    rows = []
+    for label, line_no, pattern, cells, diff in divergences:
+        tiers = {name: vc.normalize_status(cell) for name, cell in cells.items()}
+        tiers = {name: tier for name, tier in tiers.items() if tier is not None}
+        section = ""
+        for line in reversed(lines[label][:line_no]):
+            m = re.match(r"^#{2,3} (\d+(?:\.\d+)?)\.? ", line)
+            if m:
+                section = " §" + m.group(1)
+                break
+        low, high = min(tiers.values()), max(tiers.values())
+        rows.append({
+            "label": label, "source": _STATUS_DOCUMENTS[label][1] + section, "pattern": pattern,
+            "cells": {name: cells[name] for name in tiers},
+            "permissive": {name for name, tier in tiers.items() if tier == low},
+            "strict": {name for name, tier in tiers.items() if tier == high},
+            "severity": "MAJOR" if diff >= 3 else "MEDIUM" if diff == 2 else "minor",
+        })
+    return rows
+
+
+def _divergence_pattern(row: dict) -> str:
+    if row["strict"] == {"CNSA"}:
+        return "A"
+    if row["strict"] == {"BSI"}:
+        return "B"
+    if row["permissive"] == {"IETF"}:
+        return "C"
+    if row["permissive"] == {"BSI"}:
+        return "D"
+    return "other"
+
+
+def _divergence_table(rows: list[dict]) -> str:
+    import validate_consistency as vc
+
+    if not rows:
+        return "No rows at present."
+    authorities = [name for name in vc.AUTHORITY_NAMES if any(name in row["cells"] for row in rows)]
+    lines = ["| Source | Pattern | " + " | ".join(authorities) + " |", "|:---|:---|" + ":---|" * len(authorities)]
+    for row in rows:
+        lines.append(f"| {row['source']} | {row['pattern']} | "
+                     + " | ".join(row["cells"].get(name, "—") for name in authorities) + " |")
+    return "\n".join(lines)
+
+
+def render_divergence_sections() -> dict[str, str]:
+    """AUTOGEN sections listing the diverging rows: one per MAJOR pattern, the MEDIUM rows per status
+    document, the minor rows counted by direction, and the pattern overview."""
+    rows = _divergence_rows()
+    major = [row for row in rows if row["severity"] == "MAJOR"]
+    by_pattern = {key: [row for row in major if _divergence_pattern(row) == key] for key, *_ in DIVERGENCE_PATTERNS}
+    sections = {f"authority-divergence-major-{key.lower()}": _divergence_table(by_pattern[key])
+                for key, *_ in DIVERGENCE_PATTERNS}
+
+    overview = ["| Pattern | Direction | MAJOR Rows | Reconciliation |", "|:---|:---|:---:|:---|"]
+    for key, title, direction, reconciliation in DIVERGENCE_PATTERNS:
+        name = title if key == "other" else f"{key}: {title}"
+        overview.append(f"| **{name}** | {direction} | {len(by_pattern[key])} | {reconciliation} |")
+    sections["authority-divergence-patterns"] = "\n".join(overview)
+
+    for label in _STATUS_DOCUMENTS:
+        sections[f"authority-divergence-medium-{label}"] = _divergence_table(
+            [row for row in rows if row["severity"] == "MEDIUM" and row["label"] == label])
+
+    directions = Counter((" + ".join(sorted(row["permissive"])), " + ".join(sorted(row["strict"])))
+                         for row in rows if row["severity"] == "minor")
+    minor = ["| More permissive | Stricter by one Tier | Rows |", "|:---|:---|---:|"]
+    minor += [f"| {permissive} | {strict} | {n} |"
+              for (permissive, strict), n in sorted(directions.items(), key=lambda kv: (-kv[1], kv[0]))]
+    sections["authority-divergence-minor"] = "\n".join(minor)
+    return sections

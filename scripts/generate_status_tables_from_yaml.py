@@ -855,6 +855,7 @@ def main():
 
     sections_authority = {
         "authority-divergence-summary": derived.render_divergence_summary(),
+        **derived.render_divergence_sections(),
     }
 
     sections_registry = {
@@ -865,6 +866,7 @@ def main():
     sections_algorithms = {
         "pqc-lifecycle-counts": render_pqc_lifecycle_counts(),
         "summary-counts": derived.render_summary_counts(),
+        "pattern-type-counts": derived.render_pattern_type_counts(),
     }
 
     overall_ok = True
