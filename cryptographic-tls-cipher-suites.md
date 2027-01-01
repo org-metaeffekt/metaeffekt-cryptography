@@ -8,7 +8,7 @@
 >
 > | Authority | Document | Status |
 > |:---|:---|:---|
-> | **IANA** | TLS cipher suite registry | Recommended/Not-Recommended interop flag (encoded as `authorities.iana.status` in cr-tls.yaml) |
+> | **IANA** | TLS cipher suite registry | Recommended column: Y (recommended), N (no IETF statement), D (discouraged); encoded as `authorities.iana.term` with the derived `status` in cr-tls.yaml |
 > | **IETF** | RFC 8446 (TLS 1.3), RFC 5246 (TLS 1.2), RFC 8996 (TLS 1.0/1.1 deprecation) | Protocol-level MUST/SHOULD/MAY (referenced in §1–§11 notes) |
 > | **NIST** | SP 800-52 Rev 2 (Aug 2019) | US federal — minimum cipher-suite set with FIPS 140 validation requirement (encoded as `nist.status` / `nist.source` in cr-tls.yaml) |
 > | **BSI** | TR-02102-2 v2026-01 (Jan 2026) | German federal — `use up to` deadlines, 120-bit security level, 7-year prediction horizon (encoded as `bsi.status` / `bsi.useUpTo` / `bsi.source` in cr-tls.yaml) |

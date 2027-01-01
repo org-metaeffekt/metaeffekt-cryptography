@@ -392,10 +392,8 @@ def check_composite_schema(families: list[dict]) -> bool:
                 print(f"  FAIL  {name} {block_name}: `level` was folded into `term` (decision D10)")
                 ok = False
 
-        # authorities.iana: the IANA "Recommended" posture — a boolean when present.
-        # (The IANA identity — registry/value/references — stays in the top-level iana block.)
-        # authorities.iana carries the IANA "Recommended" column as a status
-        # ("recommended" / "not recommended"; validity checked by check 5) plus a source.
+        # authorities.iana carries the IANA "Recommended" column as `term` (Y, N, D) with the derived
+        # status ("recommended" / "not recommended" / "deprecated"; checks 5 and 27) plus a source.
         # (The IANA identity — registry/value/references — stays in the top-level iana block.)
         iana_auth = fam_auths.get("iana")
         if iana_auth is not None and not iana_auth.get("source"):
@@ -1911,7 +1909,7 @@ def _check_term(label: str, obj: dict, vocabulary: "dict | None", processing: bo
     entry = vocabulary.get(obj["term"])
     if entry is None:
         return [f"{label}: term '{obj['term']}' is not in the authority's vocabulary {sorted(vocabulary)}"]
-    expected = entry.get("processingStatus", entry["status"]) if processing else entry["status"]
+    expected = entry.get("processingStatus", entry.get("status")) if processing else entry.get("status")
     if obj.get("status") != expected:
         return [f"{label}: status '{obj.get('status')}' is not the meaning of term '{obj['term']}' "
                 f"({'processing: ' if processing else ''}'{expected}')"]
@@ -2180,7 +2178,8 @@ def load_authorities(registry_dir: Path, source_ids: set) -> tuple[dict, list[st
             if entry["term"] in vocabulary:
                 problems.append(f"{term_where}: duplicate term")
             for key in ("status", "processingStatus"):
-                if (key == "status" or key in entry) and entry.get(key) not in VALID_STATUSES:
+                # a term without `status` is a classification without a posture (TCG: Assigned)
+                if key in entry and entry.get(key) not in VALID_STATUSES:
                     problems.append(f"{term_where}: `{key}` must be a registry status, found '{entry.get(key)}'")
             problems += _check_citations(term_where, entry, source_ids)
             vocabulary[entry["term"]] = entry

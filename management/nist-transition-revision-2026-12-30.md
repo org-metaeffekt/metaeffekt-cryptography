@@ -939,6 +939,53 @@ four CycloneDX aliases is `auxFunction`, the name of the parameter catalogue and
 property of that name (`hash`, `HMAC`, `KMAC128`, `KMAC256`) is dropped; the five NIST rules list the parameter
 values they cover (`SHA-1`, `HMAC-SHA-1`, …), with the same statuses as before. Pattern strings are unchanged.
 
+### 4.16 Term Vocabularies of BSI, CNSA, IANA and TCG; Blocks on the new Entries (2027-01-01)
+
+`scripts/check.sh --tests` green (1513 tests, 29 checks). Scratch tooling: `decision_terms_register.py`,
+`decision_terms.py`, `decision_new_entry_blocks.py`. Later tranche of decision D9. Rule applied: a block gets a
+`term` where the source document uses that word for the object; a status that is the registry's reading stays
+without a term, as for NIST.
+
+| Authority | Terms (→ status) | Blocks with a term | Blocks without |
+|-----------|------------------|--------------------|----------------|
+| IANA | `Y` → `recommended`, `N` → `not recommended`, `D` → `deprecated` | 197 of 197 | none |
+| TCG | `tcg-standard` → `approved`, `tcg-legacy` → `deprecated`, `assigned` → no status | 20 of 20 | none |
+| CNSA | `cnsa-2.0` → `approved`, `cnsa-1.0` → `transitional` | 16 of 365 | 246 `non-approved` (scope), 75 status-less, 19 `disallowed`, 9 `mandatory` |
+| BSI | `recommended` → `recommended`, `not-recommended` → `not recommended` | 224 of 571 | 242 status-less notes, 49 `disallowed`, 34 `approved`, 12 `conditional`, 5 `transitional`, 2 `deprecated`, 3 `broken` |
+
+- **IANA.** The terms are the values of the Recommended column, read from the cached IANA registries
+  (`scripts/.iana-cache`, April 2026) by code point; definitions from RFC 9847 §3 (checked against the RFC text).
+  The registry had recorded only recommended or not: 104 entries marked **D (discouraged)** were `not recommended`
+  and are `deprecated` now. 61 entries are `N`, 32 are `Y`.
+- **TCG.** Definitions verbatim from the Algorithm Registry Rev 1.35 §1. `assigned` is defined without a status
+  (check 27 allows a term that is a classification without a posture); no block uses it yet.
+- **CNSA.** The advisory defines no terms; `cnsa-2.0` and `cnsa-1.0` name the table of the advisory that lists
+  the algorithm (Table IV and Table V).
+- **BSI.** TR-02102 has no glossary; `recommended` is its word for listed mechanisms, `not-recommended` is used in
+  running text. The introduction says that mechanisms not listed are not necessarily considered insecure, which
+  is why unlisted mechanisms carry a note without a status.
+- Eight sources added to `sources.yaml` (RFC 8447, RFC 9847, TR-02102-1, the CNSA 2.0 advisory, the TCG Algorithm
+  Registry; RFC 2119, 8221 and 8247 came with D10).
+- **Blocks on the entries added by the revision.** `HSS`: BSI `recommended` (TR-02102-1 §5.3.4.3 recommends
+  LMS/HSS) and CNSA `mandatory` as for LMS. `KAS1`, `KAS2`: CNSA `cnsa-1.0` / `transitional` until 2035 (Table V:
+  RSA key establishment by SP 800-56B, modulus of at least 3072 bits), BSI not addressed. `AES-FF3`, `RBG1`,
+  `RBG2`, `RBG3`, `RBGC`, `SP800-90B`: the "not addressed" notes of their neighbours.
+
+#### 4.16.1 For Review
+
+- **CNSA `mandatory`.** Nine blocks (LMS, XMSS and their variants, HSS, and the values SHA-384, AES-256,
+  ML-KEM-1024, ML-DSA-87) read `mandatory`; the advisory says "approved" and "use". They have no term, because
+  `cnsa-2.0` maps to `approved`. Either they become `approved` with the term and a condition naming the required
+  parameter, or they stay a registry reading.
+- **BSI `disallowed`, `approved` and the other statuses without a term.** BSI does not use these words. In
+  particular `RSAES-PKCS1` and `RSASSA-PKCS1` are `disallowed` with source "TR-02102-1 §1.5", while §1.5 says of
+  PKCS #1 v1.5 padding that "it is not recommended to use this format in new systems" and that no practical
+  attacks are known: the text supports `not-recommended`, not `disallowed`. The 105 blocks need a pass against
+  the TR texts (part of the source citation audit).
+- **TCG `assigned`.** About fifty objects carry a TCG identifier without a `tcg:` block (for example `EdDSA`,
+  `SM2`, `LMS`, `P-521`, `SHA-512`, `GCM`). Their classification can be added from the registry tables.
+- `scripts/generate_protocol_composites.py` still emits the IANA posture as recommended or not.
+
 ## 5. Open Questions
 
 - Closed 2027-01-01: the joint statement of 2026-12-02 (ONCD, NSA, CISA; `.downloads/`) is read. It names no

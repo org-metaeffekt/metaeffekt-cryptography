@@ -65,9 +65,9 @@ decides; the vocabulary columns show how the authorities' own terms map onto the
 | 0 | ✅ | Mandatory / Recommended | Preferred acceptable | Empfohlen | Required | Recommended=Y | MUST |
 | 1 | ✓ | Approved | Acceptable | — | — | — | SHOULD |
 | 2 | ⚠ / ◯ | Conditional | Acceptable (restricted) | — | — | — | MAY, MUST- |
-| 3 | 🔜 | Transitional | Deprecated (with date) | Until \<year\> | Transitional | Recommended=D | — |
-| 4 | ❌ / ⊘ | Deprecated / Not approved | Deprecated; not in the status catalogue | Legacy | Not in CNSA 2.0 | — | SHOULD NOT |
-| 5 | 🚫 | Disallowed / Broken | Disallowed | Not recommended | Disallowed | Recommended=N | MUST NOT |
+| 3 | 🔜 | Transitional | Deprecated (with date) | Until \<year\> | Transitional | — | — |
+| 4 | ❌ / ⊘ | Deprecated / Not approved | Deprecated; not in the status catalogue | Legacy | Not in CNSA 2.0 | Recommended=N, Recommended=D | SHOULD NOT |
+| 5 | 🚫 | Disallowed / Broken | Disallowed | Not recommended | Disallowed | — | MUST NOT |
 
 Cells without a posture (`—`) are not compared. `⊘ Not approved` means that the authority does not list the
 algorithm among its approved ones (NIST: not in the status catalogue; CNSA: not in CNSA 2.0, for the functions the
