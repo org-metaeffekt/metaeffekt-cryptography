@@ -1823,6 +1823,38 @@ def check_registry_readme_figures(families: list[dict], yaml_files: list[tuple[s
     return True
 
 
+# Registry files whose entries are covered by their own coverage classes (SpdxCoverageTest,
+# CycloneDxRegistryCoverageTest, CycloneDxCurveCoverageTest) and resolve to entries of other files.
+INSTANCE_COVERAGE_EXCLUDED_FILES = ("cr-cdx.yaml", "cr-spdx.yaml", "cr-ecc-curves.yaml")
+
+
+def check_instance_test_coverage(yaml_files: list[tuple[str, dict]]) -> bool:
+    """Check 26: every algorithm entry of the canonical registry files is asserted by an instance test, and
+    no prefix or alias token contains a dash (patterns are split at dashes, so such an entry never matches)."""
+    import autogen_derived
+
+    problems = []
+    for name, data in yaml_files:
+        for entry in data.get("entries") or []:
+            for tokens in [entry.get("prefix") or []] + list(entry.get("aliases") or []):
+                if any("-" in str(token) for token in tokens):
+                    problems.append(f"{name}: {entry.get('id')} has an unmatchable prefix/alias token in {tokens}")
+
+    asserted = {family for mode, _, family in autogen_derived.tested_patterns() if mode == "INSTANCE"}
+    expected = [(name, entry["id"]) for name, data in yaml_files if name not in INSTANCE_COVERAGE_EXCLUDED_FILES
+                for entry in data.get("entries") or [] if entry.get("type", "algorithm") == "algorithm"]
+    problems += [f"{name}: {entry_id} is not asserted by any instance test"
+                 for name, entry_id in expected if entry_id not in asserted]
+
+    if problems:
+        for problem in problems:
+            print(f"  FAIL  {problem}")
+        return False
+    print(f"  OK    all {len(expected)} algorithm entries of the canonical files are asserted by an instance test; "
+          "no prefix or alias token contains a dash")
+    return True
+
+
 def main():
     if len(sys.argv) > 1:
         base = Path(sys.argv[1]).resolve()
@@ -1887,6 +1919,7 @@ def main():
                                                        lambda: check_heading_counts(base)),
         ("24. README index completeness",              lambda: check_readme_index(base)),
         ("25. Registry README figures",                lambda: check_registry_readme_figures(families, yaml_files, base)),
+        ("26. Instance test coverage of the registry", lambda: check_instance_test_coverage(yaml_files)),
     ]
 
     for title, fn in checks:

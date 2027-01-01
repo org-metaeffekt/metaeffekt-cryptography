@@ -64,7 +64,7 @@ Authority IDs: `nist | bsi | cnsa | iana | ietf | ietf-ikev2 | cabf | tcg`. Defa
 
 ```bash
 java -jar $JAR "MD5"                              # WARN:DISALLOWED_VALUE — broken (collision attacks)
-java -jar $JAR "SHA-1"                            # WARN:DISALLOWED_VALUE — disallowed (SHAttered)
+java -jar $JAR "SHA-1"                            # WARN:DEPRECATED_VALUE — NIST deprecated (SP 800-131A Rev 2; SHAttered)
 java -jar $JAR "RC4"                              # WARN:DISALLOWED_VALUE — disallowed
 java -jar $JAR "DES-CBC"                          # WARN:DISALLOWED_VALUE — broken (FIPS 46-3 withdrawn 2005)
 ```

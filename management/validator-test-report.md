@@ -20,10 +20,10 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 
 | Test class | Tests | Scope |
 |------------|------:|-------|
-| `InstanceValidationSymmetricTest` | 88 | 78 of the 89 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3); not asserted here: the eight generic mode entries (CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB), Magma, SM1, SSF33 |
-| `InstanceValidationHashMacTest` | 74 | 66 of the 67 hash + MAC entries; not asserted: HAS-160 (incl. HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
+| `InstanceValidationSymmetricTest` | 99 | All 89 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3, Magma, SM1, SSF33 and the eight generic mode entries CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB) |
+| `InstanceValidationHashMacTest` | 75 | All 67 hash + MAC entries (incl. HAS-160, HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
 | `InstanceValidationAsymmetricTest` | 61 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
-| `InstanceValidationPqcTest` | 60 | 44 of the 49 PQC entries; not asserted: AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA (incl. ALTEQ; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
+| `InstanceValidationPqcTest` | 65 | All 49 PQC entries (incl. ALTEQ, AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
 | `InstanceValidationKdfTest` | 27 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
 | `InstanceValidationRngTest` | 31 | All 25 RNG families (incl. OS entropy APIs) |
 | `TemplateValidationTest` | 33 | Templates, constraints, normalisation, choice groups, fixed identifiers, `preferredPattern`, aliases, implicit parameters |
@@ -35,9 +35,10 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `CBomAnalyserTest` | 8 | CycloneDX CBOM validation (6 components, compliance check) |
 | `CBomGeneratorTest` | 4 | CBOM JSON generation from cert/CMS analysis |
 | `MainTest` | 28 | CLI integration (all modes incl. cert, cms, cbom, table/verbose) |
+| `DocumentedExamplesTest` | 44 | Golden-output test of the documented CLI examples: every command of the module README against the output printed below it, every command of `management/registry-demo.md` against its stated expectation |
 | `AlgorithmRegistryTest` | 27 | Registry loading, duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1410** | |
+| **Total** | **1471** | |
 
 ---
 
@@ -129,9 +130,9 @@ still resolved. The patterns of `SpdxCoverageTest` and `CycloneDxCurveCoverageTe
 sections and not repeated here.
 
 <!-- AUTOGEN:BEGIN tested-instance-patterns -->
-337 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
+354 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
 
-### Symmetric Ciphers (95 patterns)
+### Symmetric Ciphers (106 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -168,14 +169,21 @@ sections and not repeated here.
 | `CAST3-CBC` | `CAST3` |
 | `CAST5` | `CAST5` |
 | `CAST6-128` | `CAST6` |
+| `CBC` | `CBC` |
+| `CCM` | `CCM` |
+| `CFB` | `CFB` |
 | `CMEA` | `CMEA` |
+| `CTR` | `CTR` |
 | `ChaCha20` | `ChaCha20` |
 | `ChaCha20-Poly1305` | `ChaCha20` |
 | `Cobra` | `Cobra` |
 | `DES` | `DES` |
 | `DES-ECB` | `DES` |
+| `EAX` | `EAX` |
+| `ECB` | `ECB` |
 | `FCrypt` | `FCrypt` |
 | `FEAL` | `FEAL` |
+| `GCM` | `GCM` |
 | `GEA-4` | `GEA` |
 | `GOST-28147` | `GOST-28147` |
 | `Grain-128` | `Grain-128` |
@@ -192,8 +200,10 @@ sections and not repeated here.
 | `MILENAGE` | `MILENAGE` |
 | `MISTY1` | `MISTY1` |
 | `MULTI2` | `MULTI2` |
+| `Magma-CTR` | `Magma` |
 | `NOEKEON` | `NOEKEON` |
 | `Nimbus` | `Nimbus` |
+| `OFB` | `OFB` |
 | `PANAMA` | `PANAMA` |
 | `QUAD` | `QUAD` |
 | `RABBIT` | `Rabbit` |
@@ -209,11 +219,13 @@ sections and not repeated here.
 | `SEED-128-CBC` | `SEED` |
 | `SHACAL-1` | `SHACAL` |
 | `SHARK` | `SHARK` |
+| `SM1-CBC` | `SM1` |
 | `SM4` | `SM4` |
 | `SNOW-3G` | `SNOW-3G` |
 | `SNOW-V` | `SNOW-V` |
 | `SOBER` | `SOBER` |
 | `SOSEMANUK` | `SOSEMANUK` |
+| `SSF33-ECB` | `SSF33` |
 | `Salsa20` | `Salsa20` |
 | `Sapphire` | `Sapphire` |
 | `Serpent-128` | `Serpent` |
@@ -231,7 +243,7 @@ sections and not repeated here.
 | `ZipCrypt` | `ZipCrypt` |
 | `f8` | `f8` |
 
-### Hash Functions and Checksums (52 patterns)
+### Hash Functions and Checksums (53 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -248,6 +260,7 @@ sections and not repeated here.
 | `Fletcher-32` | `Fletcher` |
 | `GOSTR3411` | `GOSTR3411` |
 | `GOSTR3411-2012-256` | `GOSTR3411-2012` |
+| `HAS-160` | `HAS-160` |
 | `HAVAL-3-256` | `HAVAL` |
 | `MD2` | `MD2` |
 | `MD4` | `MD4` |
@@ -368,10 +381,11 @@ sections and not repeated here.
 | `XMSSMT-test` | `XMSSMT` |
 | `XTR` | `XTR` |
 
-### Post-quantum Cryptography (53 patterns)
+### Post-quantum Cryptography (58 patterns)
 
 | Pattern | Entry |
 |---------|-------|
+| `AIMer` | `AIMer` |
 | `ALTEQ` | `ALTEQ` |
 | `BIKE-L1` | `BIKE` |
 | `CROSS` | `CROSS` |
@@ -384,6 +398,7 @@ sections and not repeated here.
 | `FireSaber` | `FireSaber` |
 | `FrodoKEM-640` | `FrodoKEM` |
 | `GeMSS-128` | `GeMSS` |
+| `HAETAE` | `HAETAE` |
 | `HAWK-512` | `HAWK` |
 | `HQC-128` | `HQC` |
 | `HashML-DSA-44` | `HashML-DSA` |
@@ -406,6 +421,7 @@ sections and not repeated here.
 | `Mirath` | `Mirath` |
 | `NTRU-HPS` | `NTRU-HPS` |
 | `NTRU-HRSS` | `NTRU-HRSS` |
+| `NewHope` | `NewHope` |
 | `PERK` | `PERK` |
 | `Picnic` | `Picnic` |
 | `QR-UOV` | `QR-UOV` |
@@ -419,11 +435,13 @@ sections and not repeated here.
 | `SPHINCS+-haraka-192s` | `SPHINCS+` |
 | `SPHINCS+-sha2-128s-robust` | `SPHINCS+` |
 | `SPHINCS+-shake-256f-simple` | `SPHINCS+` |
+| `SPHINCS-256` | `SPHINCS-256` |
 | `SQIsign` | `SQIsign` |
 | `SQIsign2D` | `SQIsign2D` |
 | `Saber` | `Saber` |
 | `UOV` | `UOV` |
 | `ntrulpr761` | `ntrulpr761` |
+| `qTESLA` | `qTESLA` |
 | `sntrup761` | `sntrup761` |
 
 ### Key Derivation and Password Hashing (32 patterns)
