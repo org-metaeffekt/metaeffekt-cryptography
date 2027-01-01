@@ -13,5 +13,7 @@ scripts/.iana-cache/
 scripts/__pycache__/
 
 /.scratch/
+
+# ignored for the time being
 /sources/nist/crypto-status.json
 /sources/nist/crypto-status.schema.json
