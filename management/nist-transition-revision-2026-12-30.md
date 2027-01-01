@@ -46,7 +46,7 @@ prime-field curves other than P-384 and P-521 "should be quickly transitioned".
 | D7 | The joint statement's urgency tiers are a note plus citation on the `nist:` block; no new authority id | decided 2027-01-01 |
 | D8 | All model extensions E1 to E8 of section 4.1.6 are adopted now | decided 2027-01-01 |
 | D9 | Each authority's own term is preserved (`term`); the normalized `status` is derived from it through a per-authority vocabulary (extension E9, section 4.4). Scope now: NIST; the other authorities follow in a later tranche | decided 2027-01-01 |
-| D10 | Whether the IETF `level` is folded into `term` | open |
+| D10 | The IETF `level` is folded into `term`; `status` is derived through a vocabulary of `ietf` and `ietf-ikev2` (section 4.15) | decided 2027-01-01 |
 
 ## 3. Steps
 
@@ -896,15 +896,50 @@ Scratch tooling: `decision_ike_groups.py`, `decision_ecdaa.py`, `decision_cnsa.p
 - Check 24 no longer expects README links for documents listed by path in `.gitignore` (the two timelines
   documents are local working files for the time being).
 
-#### 4.14.1 Carried further, no Decision yet
+#### 4.14.1 Carried further
 
-- Naming choices of sections 4.7 and 4.8; D10; the two records of D16.
-- Check 28 compares value-level blocks "against any record"; an exact check needs the record link on every value.
+Resolved in section 4.15.
+
+### 4.15 Carried-over Items (2027-01-01)
+
+`scripts/check.sh --tests` green (1513 tests, 29 checks). Scratch tooling: `decision_mqv.py`,
+`decision_mqv_cdx.py`, `decision_d16.py`, `decision_d10.py`.
+
+- **Check 28 is exact.** A value-level block without a record link is compared with the catalogue rows whose
+  source quote it cites, no longer with "any record": 249 blocks against the cited rows, 85 against the linked
+  record, 220 against the record of the entry. No registry change was needed; no block failed.
+- **D10: the IETF `level` is folded into `term`.** 103 blocks of `ietf` and `ietf-ikev2` (`cr-ssh`, `cr-ipsec`,
+  `cr-dnssec`, `cr-kerberos`) carry `term` and a derived `status`. Vocabulary in `authorities.yaml`, definitions
+  from RFC 2119, for `must-` from RFC 8221 §2 and RFC 8247 §1.1 (three sources added): must → `mandatory`,
+  must- → `conditional`, should → `approved`, may → `conditional`, should-not → `deprecated`, must-not →
+  `disallowed`. This is the tier mapping of the divergence document. `level` is no longer an authority-block
+  field (check 2 rejects it). `RegistryEntry.getIetfLevel()` and `getIetfIkev2Level()` read `term`.
+  `scripts/generate_protocol_composites.py` emits `term` and `status`; its NIST overlays predate the revision, so
+  it must not be used to regenerate the protocol files.
+- **D16, AES-FF3-1.** `non-approved` with `basis: scope` on the entry and its implicit `fpeMode` (the catalogue
+  has FF1 and FF3 only); the former `approved` is under `previous`.
+- **D16, `krb:pkinit-rsa-2048`.** Components are `RSASSA-PKCS1-2048` and `RSAES-PKCS1-2048`; the block is derived
+  from both (D14) and is disallowed through the PKCS #1 v1.5 key transport. The pre-revision block stays under
+  `previous`; the note records the signature-only reading that was in force until 2027-01-01.
+- **MQV curve list.** The closed list of `MQV` and `cdx:ECMQV` holds the fifteen NIST curves the catalogue
+  assesses MQV on (P-192 to P-521, K-163 to K-571, B-163 to B-571). Nine new inline values per entry take the
+  NIST block of the same ECDH value; K-163 and B-163 resolve through the curve entries, as for ECDH. Brainpool
+  and other curves stay incompatible. `ECMQV-P-192` now validates (129 of 132 CycloneDX names of the catalogue;
+  the other three are range abbreviations).
+
+#### 4.15.1 Naming Choices
+
+Kept as they are: the ids `RBG1`, `RBG2`, `RBG3`, `RBGC` and `SP800-90B`, the property names `conformance` and
+`usage`, the alias `RSA-PKCS1-1.5`, the group names `modp1024s160`, `modp2048s224`, `modp2048s256`, the slash
+spellings of SHA without OID.
+
+Renamed (decision of 2027-01-01, `decision_auxfunction.py`): the parameter `hashAlgorithm` of `SP800-56C` and of its
+four CycloneDX aliases is `auxFunction`, the name of the parameter catalogue and of the CycloneDX pattern. The
+property of that name (`hash`, `HMAC`, `KMAC128`, `KMAC256`) is dropped; the five NIST rules list the parameter
+values they cover (`SHA-1`, `HMAC-SHA-1`, …), with the same statuses as before. Pattern strings are unchanged.
 
 ## 5. Open Questions
 
-- D10: fold the IETF `level` (103 blocks) into `term`, so that one field holds the authority's word for all
-  authorities, or leave `level` as it is.
 - SP 800-131A Rev 3 and IR 8547 Rev 1 are cited by the catalogue as final but carry no publication date there. Are
   the final PDFs available for `.downloads/`?
 - The joint statement of 2026-12-02 is still unread (optional, for the governance document).

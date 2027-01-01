@@ -425,7 +425,7 @@ Parameters that identify a hash function or PRF used as a sub-component within a
 | **Type** | algorithm reference |
 | **Canonical values** | `SHA-1` `SHA-224` `SHA-256` `SHA-384` `SHA-512` `SHA-512/224` `SHA-512/256` `SHA3-224` `SHA3-256` `SHA3-384` `SHA3-512` `SHAKE128` `SHAKE256` `SM3` `GOSTR3411` `BLAKE2b-256` `BLAKE2s-256` |
 | **Implementation note** | SHA-1 deprecated for signatures (collision found). SHA-256 minimum for new designs. SHA-384/512 for high-security. SHA3 series for diversity. |
-| **Used in** | HMAC, HKDF, PBKDF1, PBKDF2, scrypt, TLS-PRF, IKE-PRF, SP800-108, SP800-56C, RSASSA-PKCS1, RSASSA-PSS, ECDSA, DSA, ANSI-KDF, CTR_DRBG, HMAC_DRBG, Hash_DRBG, LMS, XMSS, SLH-DSA, ML-DSA, OPAQUE, SPAKE2, SRP |
+| **Used in** | HMAC, HKDF, PBKDF1, PBKDF2, scrypt, TLS-PRF, IKE-PRF, SP800-108, RSASSA-PKCS1, RSASSA-PSS, ECDSA, DSA, ANSI-KDF, CTR_DRBG, HMAC_DRBG, Hash_DRBG, LMS, XMSS, SLH-DSA, ML-DSA, OPAQUE, SPAKE2, SRP |
 
 ---
 
@@ -479,7 +479,7 @@ Parameters that identify a hash function or PRF used as a sub-component within a
 | **Short** | Auxiliary function (SP 800-56C) |
 | **Description** | The auxiliary hash or MAC used in the one-step or two-step key derivation in SP 800-56C. |
 | **Type** | algorithm reference |
-| **Canonical values** | `H(SHA-256)` `H(SHA-384)` `H(SHA-512)` `HMAC-SHA256` `HMAC-SHA512` `KMAC128` `KMAC256` |
+| **Canonical values** | `SHA-256` `SHA-384` `SHA-512` (hash H) `HMAC-SHA-256` `HMAC-SHA-512` `KMAC128` `KMAC256` `CMAC-AES` (two-step extraction) |
 | **Implementation note** | SP 800-56Cr2 §4: "H-function" can be a hash function, HMAC, or KMAC. Selection affects domain separation. |
 | **Used in** | SP800-56C |
 

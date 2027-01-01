@@ -22,7 +22,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 |------------|------:|-------|
 | `InstanceValidationSymmetricTest` | 101 | All 90 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3, Magma, SM1, SSF33 and the eight generic mode entries CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB) |
 | `InstanceValidationHashMacTest` | 78 | All 67 hash + MAC entries (incl. HAS-160, HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
-| `InstanceValidationAsymmetricTest` | 84 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
+| `InstanceValidationAsymmetricTest` | 85 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
 | `InstanceValidationPqcTest` | 65 | All 49 PQC entries (incl. ALTEQ, AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
 | `InstanceValidationKdfTest` | 33 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
 | `InstanceValidationRngTest` | 36 | All 30 RNG families (incl. OS entropy APIs) |
@@ -38,7 +38,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `DocumentedExamplesTest` | 44 | Golden-output test of the documented CLI examples: every command of the module README against the output printed below it, every command of `management/registry-demo.md` against its stated expectation |
 | `AlgorithmRegistryTest` | 29 | Registry loading (incl. the extended assessment and identity fields; the source register is not an entry file), duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1512** | |
+| **Total** | **1513** | |
 
 ---
 
@@ -84,9 +84,9 @@ individual parameter values (e.g. key lengths, hash functions) are not counted h
 | Status | Count | Examples |
 |--------|:-----:|---------|
 | `recommended` | 3 | Curve25519, Curve448, TLS13-HKDF |
-| `approved` | 93 | RSAES-OAEP, KAS1, KAS2, RSASSA-PSS, RSASSA-PKCS1, ECDSA |
+| `approved` | 92 | RSAES-OAEP, KAS1, KAS2, RSASSA-PSS, RSASSA-PKCS1, ECDSA |
 | `conditional` | 12 | brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256k1, brainpoolP224r1, brainpoolP320r1 |
-| `non-approved` | 299 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
+| `non-approved` | 300 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
 | `deprecated` | 21 | Ed25519, cdx:Ed25519ph, cdx:Ed25519ctx, cdx:TLS1-PRF, Edwards25519, MD6 |
 | `disallowed` | 64 | RSAES-PKCS1, DSA, cdx:RSA-X931, brainpoolP160r1, brainpoolP192r1, brainpoolP160t1 |
 | `broken` | 12 | MD5, MD4, MD2, SIKE, Rainbow, GeMSS |

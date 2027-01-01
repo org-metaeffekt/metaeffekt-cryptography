@@ -28,6 +28,10 @@ Options:
 """
 
 import argparse
+
+# Meaning of the IETF requirement levels, as in the registry's authorities.yaml
+IETF_TERM_STATUS = {"must": "mandatory", "must-": "conditional", "should": "approved", "may": "conditional",
+                    "should-not": "deprecated", "must-not": "disallowed"}
 import csv
 import io
 import os
@@ -1493,7 +1497,9 @@ def emit_authorities(lines: list, entry: dict) -> None:
         if block:
             fields = []
             if "level" in block:
-                fields.append(("level", block["level"].lower()))
+                # the requirement level is the authority's term; the status is its meaning (authorities.yaml)
+                fields.append(("term", block["level"].lower()))
+                fields.append(("status", IETF_TERM_STATUS[block["level"].lower()]))
             fields.append(("source", block["source"]))
             lines.append(f'      {key}: {_inline_authority(fields)}')
     if nist:

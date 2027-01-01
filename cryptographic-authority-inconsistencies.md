@@ -113,8 +113,8 @@ Total comparable rows across both files: **219**
 |:---|---:|---:|
 | All authorities agree | 33 | 15 % |
 | Diverging guidance | 186 | 85 % |
-| ↳ MAJOR (tier diff ≥ 3) | 75 | 34 % |
-| ↳ MEDIUM (tier diff = 2) | 9 | 4 % |
+| ↳ MAJOR (tier diff ≥ 3) | 76 | 35 % |
+| ↳ MEDIUM (tier diff = 2) | 8 | 4 % |
 | ↳ minor (tier diff = 1) | 102 | 47 % |
 <!-- AUTOGEN:END authority-divergence-summary -->
 
@@ -137,7 +137,7 @@ the source document explains the individual case.
 |:---|:---|:---:|:---|
 | **A: CNSA stricter than the other Authorities** | CNSA stricter | 32 | Use the CNSA suite for NSS; NIST/BSI for civilian systems |
 | **B: BSI stricter than the other Authorities** | BSI stricter | 11 | Follow BSI where TR-02102 compliance is required |
-| **C: IETF retains for Protocol Interoperability** | IETF more permissive | 6 | NIST/BSI override in regulated environments |
+| **C: IETF retains for Protocol Interoperability** | IETF more permissive | 7 | NIST/BSI override in regulated environments |
 | **D: BSI more permissive than the other Authorities** | BSI more permissive | 19 | Plan on the stricter posture; verify against the BSI text |
 | **E: NIST stricter than the other Authorities** | NIST stricter | 3 | Plan on the NIST schedule where FIPS validation or US federal use applies |
 | **Other MAJOR Divergences** | mixed | 4 | Review case by case |
@@ -229,6 +229,7 @@ retaining algorithms that NIST and BSI disallow:
 | Protocol status §1.3 | `3des-cbc` | ◯ MAY (RFC 4253) | 🚫 Disallowed | 🚫 Disallowed |
 | Protocol status §1.4 | `hmac-md5` | ◯ MAY (RFC 4253) | 💥 Broken | 🚫 Disallowed |
 | Protocol status §1.4 | `hmac-md5-96` | ◯ MAY (RFC 4253) | 💥 Broken | 🚫 Disallowed |
+| Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | 🚫 Disallowed | 🔜 Transitional (use up to 2030) |
 | Protocol status §8.2 | `dnssec-tsig:hmac-sha1` | ✅ MUST (RFC 8945 §6) | ❌ Deprecated | ⚠ Conditional |
 | Protocol status §8.2 | `dnssec-tsig:hmac-md5` | ◯ MAY (RFC 8945 §6) | 💥 Broken | 🚫 Disallowed |
 <!-- AUTOGEN:END authority-divergence-major-c -->
@@ -330,7 +331,6 @@ No rows at present.
 | Protocol status §1.3 | `aes128-gcm@openssh.com` | ◯ MAY (RFC 5647) | ✓ Approved | ✅ Recommended | — |
 | Protocol status §5.1 | RSA-2048 | — | ✓ Approved | 🔜 Transitional | ✓ Permitted |
 | Protocol status §7 | Integrity (MAC) | ◯ MAY (RFC 3962) | ❌ Deprecated | ⚠ Conditional | — |
-| Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | ✓ Approved | 🔜 Transitional (use up to 2030) | — |
 | Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | ✓ Approved | 🔜 Transitional (use up to 2030) | — |
 | Protocol status §8.1 | `dnssec:ECDSAP384SHA384` | ◯ MAY (RFC 8624 §3.1) | ✓ Approved | ✅ Recommended | — |
 | Protocol status §8.2 | `dnssec-tsig:hmac-sha384` | ◯ MAY (RFC 8945 §6) | ✓ Approved | ✅ Recommended | — |

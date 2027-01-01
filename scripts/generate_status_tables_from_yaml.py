@@ -158,7 +158,7 @@ def render_ietf(entry: dict) -> str:
         return "—"
 
     def _one(block: dict) -> str:
-        level = block.get("level")
+        level = block.get("term")
         src = short_ietf_source(block["source"])
         if level:
             return f"{IETF_LEVEL_DISPLAY.get(level, level)} ({src})"

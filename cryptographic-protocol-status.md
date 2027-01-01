@@ -529,7 +529,7 @@ The Schedule gives one Status per Algorithm, Parameter and Use. The Table states
 | Integrity (MAC) | `krb:hmac-sha384-192` | ✓ SHOULD (RFC 8009) | ✓ Approved | ✅ Recommended | HMAC-SHA-384 truncated to 192 bits |
 | Key exchange (PKINIT) | `krb:pkinit-dh-2048` | ◯ MAY (RFC 4556) | ✓ Approved | 🔜 Transitional (use up to 2030) | PKINIT Diffie-Hellman ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
 | Key exchange (PKINIT) | `krb:pkinit-dh-3072` | ◯ MAY (RFC 4556) | ✓ Approved | ✓ Approved | PKINIT Diffie-Hellman ≥ 3072 bits; meets BSI ≥3000-bit requirement |
-| Key exchange (PKINIT) | `krb:pkinit-rsa-2048` | ◯ MAY (RFC 4556) | ✓ Approved | 🔜 Transitional (use up to 2030) | PKINIT RSA key transport ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
+| Key exchange (PKINIT) | `krb:pkinit-rsa-2048` | ◯ MAY (RFC 4556) | 🚫 Disallowed | 🔜 Transitional (use up to 2030) | PKINIT RSA key transport ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
 <!-- AUTOGEN:END kerberos -->
 
 > **Password RNG:** SP 800-90A DRBG — recommended for random password generation (algorithm-level guidance lives in `cryptographic-algorithm-status.md` §10).

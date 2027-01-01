@@ -105,7 +105,7 @@ writes the curve into CycloneDX 1.6 `algorithmProperties.curve`.
 **Compatibility and combination posture (same day, after review):** resolving names against
 the whole curve registry must not mean any algorithm composes with any curve. The parameter
 declares `curveCategories` (structural forms the algorithm is defined on) and optionally a
-closed `curves` list (SP 800-56A MQV); a resolvable but incompatible curve is the error
+closed `curves` list (MQV: the fifteen NIST curves, widened on 2027-01-01 from P-224…P-521 to the set the NIST status catalogue assesses); a resolvable but incompatible curve is the error
 `INCOMPATIBLE_CURVE`. Posture is two-layered: the curve entry holds what is intrinsic to the
 curve (security strength, SP 800-186 status), and the algorithm's inline values hold the
 combination-specific authority statements — CNSA 2.0 "P-384 only" for ECDSA/ECDH, BSI

@@ -370,7 +370,7 @@ def check_composite_schema(families: list[dict]) -> bool:
                         print(f"  FAIL  {name} iana.references[{i}]: unexpected key(s) {sorted(extra)}")
                         ok = False
 
-        # ietf and ietf-ikev2: same shape — { level?: enum, source: str }. Migrated
+        # ietf and ietf-ikev2: same shape — { term?: enum, status?: derived, source: str }. Migrated
         # into the authorities map; fall back to legacy top-level blocks.
         fam_auths = fam.get("authorities") or {}
         for block_name, legacy_key in (("ietf", "ietf"), ("ietf-ikev2", "ietfIkev2")):
@@ -384,9 +384,12 @@ def check_composite_schema(families: list[dict]) -> bool:
             if "source" not in block:
                 print(f"  FAIL  {name} {block_name}: missing required `source` field")
                 ok = False
-            level = block.get("level")
+            level = block.get("term")
             if level is not None and level not in valid_ietf_levels:
-                print(f"  FAIL  {name} {block_name}.level: '{level}' not in {sorted(valid_ietf_levels)}")
+                print(f"  FAIL  {name} {block_name}.term: '{level}' not in {sorted(valid_ietf_levels)}")
+                ok = False
+            if "level" in block:
+                print(f"  FAIL  {name} {block_name}: `level` was folded into `term` (decision D10)")
                 ok = False
 
         # authorities.iana: the IANA "Recommended" posture — a boolean when present.
@@ -1868,7 +1871,7 @@ def check_instance_test_coverage(yaml_files: list[tuple[str, dict]]) -> bool:
 # ---------------------------------------------------------------------------
 
 # Keys of an authority block. `rules` is allowed on entry-level blocks only.
-AUTHORITY_BLOCK_KEYS = {"term", "status", "level", "source", "basis", "condition", "requires", "until", "useUpTo",
+AUTHORITY_BLOCK_KEYS = {"term", "status", "source", "basis", "condition", "requires", "until", "useUpTo",
                         "note", "phases", "processing", "conditions", "citations", "rules", "previous"}
 # `previous` keeps the block a revision superseded, verbatim, plus the day until which it was recorded.
 PREVIOUS_KEYS = (AUTHORITY_BLOCK_KEYS - {"previous"}) | {"recordedUntil"}
@@ -2305,8 +2308,8 @@ def _block_timeline(block: dict) -> tuple:
 def check_nist_catalogue(families: list[dict], base: Path) -> bool:
     """Check 28: round trip against the NIST status catalogue snapshot (sources/nist/crypto-status.json).
     Every `nist:` block that carries a term (and is not derived: basis `rule` or `scope`) has the timeline of a
-    status row of the catalogue: of the record the object links to, else of the record of its entry or of any
-    record; the block itself and its rules for a new-protection use, `processing` for any use. Every record is linked by
+    status row of the catalogue: of the record the object links to, else of the record of its entry, else of
+    the rows whose source quote it cites, else of any record; the block itself and its rules for a new-protection use, `processing` for any use. Every record is linked by
     `registries.nist`, and every OID and IANA code point of the catalogue is recorded."""
     import json
     snapshot = base / "sources" / "nist" / "crypto-status.json"
@@ -2315,10 +2318,16 @@ def check_nist_catalogue(families: list[dict], base: Path) -> bool:
         return True
     catalogue = json.loads(snapshot.read_text(encoding="utf-8"))
     new_protection, any_use = {}, {}
+    cited_new, cited_any = {}, {}          # (source id, quote) -> timelines of the rows with that quote
     for record in catalogue["records"]:
         for row in record.get("status") or []:
             timeline = tuple((p.get("status"), p.get("from"), p.get("until")) for p in row["timeline"])
             any_use.setdefault(record["id"], set()).add(timeline)
+            quotes = [(s.get("source"), s.get("quote")) for s in row.get("sources") or [] if s.get("quote")]
+            for quote in quotes:
+                cited_any.setdefault(quote, set()).add(timeline)
+                if NIST_NEW_PROTECTION_USES & set(row.get("uses") or []):
+                    cited_new.setdefault(quote, set()).add(timeline)
             if NIST_NEW_PROTECTION_USES & set(row.get("uses") or []):
                 new_protection.setdefault(record["id"], set()).add(timeline)
     record_ids = [r["id"] for r in catalogue["records"]]
@@ -2345,6 +2354,27 @@ def check_nist_catalogue(families: list[dict], base: Path) -> bool:
                              f"timeline of {scope}")
         return found
 
+    def quotes_of(part):
+        return [(c.get("source"), c.get("quote")) for c in part.get("citations") or []
+                if isinstance(c, dict) and c.get("quote")]
+
+    def compare_cited(label, block):
+        """Problems of a block against the rows it cites; None when it cites no catalogue quote."""
+        own_quotes = [q for q in quotes_of(block) if q in cited_any]
+        if not own_quotes:
+            return None
+        found = []
+        if _block_timeline(block) not in timelines(own_quotes, cited_new):
+            found.append(f"{label}: timeline {_block_timeline(block)} is not a new-protection timeline of the "
+                         f"catalogue rows it cites")
+        processing = block.get("processing")
+        if isinstance(processing, dict) and processing.get("term"):
+            quotes = [q for q in quotes_of(processing) if q in cited_any] or own_quotes
+            if _block_timeline(processing) not in timelines(quotes, cited_any):
+                found.append(f"{label} processing: timeline {_block_timeline(processing)} is not a timeline "
+                             f"of the catalogue rows it cites")
+        return found
+
     for label, obj, entry in _nist_objects(families):
         own = _nist_records_of(obj)
         linked.update(own)
@@ -2360,8 +2390,11 @@ def check_nist_catalogue(families: list[dict], base: Path) -> bool:
             problems += compare(label, block, own, f"catalogue record {', '.join(own)}")
         elif _nist_records_of(entry) and not compare(label, block, _nist_records_of(entry), ""):
             checked["against the record of the entry"] += 1
+        elif not block.get("rules") and compare_cited(label, block) is not None:
+            # e.g. a hash function or curve value: its status comes from another record, which it cites
+            checked["against the cited rows"] += 1
+            problems += compare_cited(label, block)
         else:
-            # e.g. a hash function or curve value: its status comes from another record
             checked["against any record"] += 1
             problems += compare(label, block, record_ids, "any catalogue record")
 

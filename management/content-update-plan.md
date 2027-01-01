@@ -168,7 +168,7 @@ Phase 9 (Style Conventions)           ── independent; applies to all markdow
 > status catalogue (`crypto-status.json`, dataset 0.1.0; snapshot in `sources/nist/`). All `nist:` assessments,
 > the entries, OIDs and IANA code points of the catalogue, the checks (28, 29) and the documents were revised;
 > plan and results in [`nist-transition-revision-2026-12-30.md`](nist-transition-revision-2026-12-30.md). Registry:
-> **950 entries / 755 OIDs / 1512 tests**. The catalogue and the transitions page join the currency sweep.
+> **950 entries / 755 OIDs / 1513 tests**. The catalogue and the transitions page join the currency sweep.
 
 ### 2.2 SPDX Algorithm List
 

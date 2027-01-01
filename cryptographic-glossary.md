@@ -499,7 +499,7 @@ See **FN-DSA**.
 A 1987 block cipher (Shimizu & Miyaguchi) intended as a software-friendly alternative to DES. Cryptanalytically broken at every round count: differential, linear, and higher-order differential attacks recover the key in seconds. Of historical interest only.
 
 **FF1 / FF3-1 — Format-Preserving Encryption Modes**
-NIST-approved format-preserving encryption modes (SP 800-38G and SP 800-38G Rev 1). FF1 supports arbitrary alphabet sizes and tweakable plaintexts; FF3-1 is a revision of FF3 that addresses a cryptanalysis result and uses a 56-bit tweak. Used to encrypt structured data (credit-card numbers, account identifiers) without changing format. See also: FPE.
+Format-preserving encryption modes of NIST SP 800-38G and SP 800-38G Rev 1. The NIST status catalogue of 2026-12 lists FF1 as acceptable and FF3 as disallowed; it has no record for FF3-1, which is therefore treated as not approved. FF1 supports arbitrary alphabet sizes and tweakable plaintexts; FF3-1 is a revision of FF3 that addresses a cryptanalysis result and uses a 56-bit tweak. Used to encrypt structured data (credit-card numbers, account identifiers) without changing format. See also: FPE.
 
 **FFDH — Finite Field Diffie-Hellman**
 Standard Diffie-Hellman key exchange using named finite-field groups (RFC 7919). Minimum recommended group: ffdhe2048 (2048-bit). Used when ECDH is not available (e.g. some legacy FIPS-constrained deployments).
@@ -541,7 +541,7 @@ A generic technique for converting an interactive identification scheme (a "sigm
 A generic technique for converting an IND-CPA-secure public-key encryption scheme (or a passively secure KEM) into an IND-CCA2-secure KEM. The transform works by hashing the randomness used for encryption into the key material, so that any decryption that fails to reproduce the expected ciphertext is rejected. First introduced by Fujisaki and Okamoto (1999). All NIST-standardised lattice KEMs use a variant of the FO-transform: ML-KEM uses the Hofheinz-Hövelmanns-Kiltz (HHK) modular variant with tightly provable security. The FO-transform enables tight security proofs in both the ROM and the QROM, which is why all NIST PQC KEM finalists adopted it.
 
 **FPE — Format-Preserving Encryption**
-Encryption that produces ciphertext in the same format and length as the plaintext (e.g., a 16-digit credit card number encrypts to another 16-digit number). NIST-approved algorithms: AES-FF1 (SP 800-38G) and AES-FF3-1 (SP 800-38G Rev 1).
+Encryption that produces ciphertext in the same format and length as the plaintext (e.g., a 16-digit credit card number encrypts to another 16-digit number). NIST algorithms: AES-FF1 (SP 800-38G; acceptable) and AES-FF3-1 (SP 800-38G Rev 1; not in the NIST status catalogue of 2026-12, FF3 is disallowed).
 
 **FrodoKEM**
 A conservative lattice-based key encapsulation mechanism based on the plain Learning With Errors (LWE) problem rather than the structured (ring or module) variants used by ML-KEM. FrodoKEM has larger keys and ciphertexts but its security relies on a simpler, more well-studied mathematical problem. Not selected for NIST standardisation (NIST judged ML-KEM more efficient), but **recommended by BSI TR-02102-1 §2.4.1** as the "more conservative choice" (unstructured lattice): FrodoKEM-976 and FrodoKEM-1344 are approved for long-term confidentiality in hybrid use (FrodoKEM-640 is not BSI-recommended). Currently being standardised at ISO; available in the Cloudflare CIRCL library and liboqs / OQS-OpenSSL.

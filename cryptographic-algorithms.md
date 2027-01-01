@@ -567,7 +567,7 @@ Cryptographic Algorithms
 |:---|:---|:---|:---|:---|:---|
 | `hkdf` | HKDF (HMAC-based Key Derivation Function) | Key derivation function | — | `HKDF-{hashAlgorithm}` | RFC 5869; SP 800-56C Rev 2 |
 | `sp800-108` | SP 800-108 KDF (counter / feedback / pipeline) | Key derivation function | — | `SP800-108-{mode}-{prf}` | NIST SP 800-108 Rev 1 |
-| `sp800-56c` | SP 800-56C KDF (one-step / two-step) | Key derivation function | — | `SP800-56C-{mode}-{hashAlgorithm}` | NIST SP 800-56C Rev 2 |
+| `sp800-56c` | SP 800-56C KDF (one-step / two-step) | Key derivation function | — | `SP800-56C-{mode}-{auxFunction}` | NIST SP 800-56C Rev 2 |
 | `ansi-x9-42` | ANSI X9.42 KDF | Key derivation function | — | `ANSI-KDF-X9.42-{hashAlgorithm}` | ANSI X9.42; SP 800-56A |
 | `ansi-x9-63` | ANSI X9.63 KDF | Key derivation function | — | `ANSI-KDF-X9.63-{hashAlgorithm}` | ANSI X9.63; SEC 1 |
 | `ssl-prf-30` | SSL 3.0 PRF (disallowed) | Protocol-specific KDF | — | `SSL30-PRF` | RFC 6101; protocol disallowed per RFC 7568 |
