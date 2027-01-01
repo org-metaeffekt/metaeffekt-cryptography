@@ -12,7 +12,7 @@
 > SP 800-107 Rev 1 · SP 800-131A Rev 3 (as cited by the NIST transition schedule of 2026-12-30; supersedes Rev 2) · SP 800-38 series ·
 > SP 800-52 Rev 2 (Aug 2019, TLS) ·
 > SP 800-56A Rev 3 · SP 800-56B/C · SP 800-90A Rev 1 (Rev 2 pre-draft 2025) · SP 800-90B · SP 800-132 · SP 800-135 ·
-> SP 800-186 · SP 800-208 · NIST IR 8214C · FIPS 140-3 · FIPS 180-4 · FIPS 186-5 · FIPS 197 · FIPS 198-1 · FIPS 202 · FIPS 203/204/205 · FIPS 206 (in development) ·
+> SP 800-186 · SP 800-208 · FIPS 140-3 · FIPS 180-4 · FIPS 186-5 · FIPS 197 · FIPS 198-1 · FIPS 202 · FIPS 203/204/205 · FIPS 206 (in development) ·
 > NSA CNSA 2.0 (PP-22-1338, Sep 2022) ·
 > BSI TR-02102-1 v2026-01 (2026-01-23) · BSI TR-02102-2 v2026-01 (2026-01-27) ·
 > BSI TR-02102-3 v2026-01 (2026-01-27) · BSI TR-02102-4 v2026-01 (2026-01-27) · BSI AIS 20/31 v3 (2022) ·
@@ -102,7 +102,7 @@ classification — shown only where TCG registers the algorithm.
 | `AES-256-*` | 256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table 3.1) | ✓ Approved (AES-256 only) | ✓ Standard | FIPS 197; SP 800-57; BSI TR-02102-1 §3.3; CNSA 2.0 | CNSA 2.0 mandates AES-256 only |
 | `AES-[128\|192]-*` | 128–192 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table 3.1) | 🚫 Disallowed | ✓ Standard | FIPS 197; SP 800-57; BSI TR-02102-1 §3.3 | NIST/BSI accept; CNSA 2.0 only allows AES-256 |
 | `CAMELLIA-[128\|256]-*` | 128–256 bit | ⊘ Not approved | — Not in TR-02102-1 Table 3.1; recommended via TR-02102-2 for TLS | ⊘ Not approved | — | BSI TR-02102-2 | Not in TR-02102-1 Table 3.1 (only AES listed); recommended via TR-02102-2 for TLS. Not in NIST FIPS or CNSA list |
-| `3DES-*` | ≤112 bit | 🚫 Disallowed | — Not addressed in TR-02102-1 | ⊘ Not approved | ❌ Legacy | SP 800-131A Rev 2 §2; NIST IR 8214C | Disallowed for encryption after 2023; 64-bit block causes birthday-bound issues at ≥ 2³² blocks |
+| `3DES-*` | ≤112 bit | 🚫 Disallowed | — Not addressed in TR-02102-1 | ⊘ Not approved | ❌ Legacy | SP 800-131A Rev 2 §2 | Disallowed for encryption after 2023; 64-bit block causes birthday-bound issues at ≥ 2³² blocks |
 | `DES-*` | 56 bit | 🚫 Broken | — Not addressed in TR-02102-1 | ⊘ Not approved | — | SP 800-131A Rev 2 | Cryptographically broken |
 | `RC2-*` | ≤128 bit | 🚫 Disallowed | — Not addressed in TR-02102-1 | ⊘ Not approved | — | SP 800-131A Rev 2 | Legacy only; no new use |
 | `RC4-*` | — | 🚫 Disallowed | — Not addressed in TR-02102-1 | ⊘ Not approved | — | SP 800-131A Rev 2; RFC 7465 | Stream cipher; statistically weak; banned in TLS |

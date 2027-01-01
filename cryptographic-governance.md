@@ -102,8 +102,15 @@ October 2026:
   deprecated from 2029 and disallowed from 2033.
 - DSA, RSA below 2048 bits and the Diffie-Hellman groups of RFC 5114 are disallowed.
 
-On the same day a joint statement of the US Government (ODNI, ONCD, NSA, CISA and NIST) followed up
-on a first statement of 2026-12-02. It says that "mathematical discoveries by US frontier SI labs
+A first joint statement of ONCD, NSA and CISA of 2026-12-02 ("Recent Advances in Cryptographic and
+Cybersecurity Capabilities") had prepared the ground. It reports that US frontier SI (Super Intelligence)
+models solve previously unsolved mathematical problems and that their developers "have disclosed
+discoveries that impact the security of some cryptography currently in use". Its assessment was that
+these advances "do not present an immediate and widespread threat to that cryptography", but that
+industry and government have to "expeditiously upgrade our digital infrastructure". It names no
+algorithm and no date.
+
+The follow-up statement of 2026-12-30 (ODNI, ONCD, NSA, CISA and NIST) is the concrete one. It says that "mathematical discoveries by US frontier SI labs
 have revealed novel findings that pose a risk to some traditional public key cryptography", so the
 urgency no longer rests on the arrival of a quantum computer alone. The statement names DSA,
 deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography

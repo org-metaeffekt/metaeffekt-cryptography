@@ -834,8 +834,9 @@ to 4.9 (`rebuild_all.sh`, from `orig/`) is retired: it would overwrite the commi
 - **AES-ECB, other uses.** The catalogue row "other uses permitted by NIST standards or guidance: acceptable" had
   been skipped (use `other-use`). It is a `note` condition on the ECB value now.
 - **NIST IR 8547 final (October 2026) read.** It still names "deprecated after 2030, disallowed after 2035" and
-  keeps the NSM-10 target; the catalogue cites it for the security categories and cites `IR 8547 Rev. 1` for the
-  transition tables. The documents now say that the draft and the final report of October 2026 are superseded.
+  keeps the NSM-10 target; the catalogue refers to it for the security categories (33 related-document
+  references) and refers ten times to an `IR 8547 Rev. 1` (Table 4), a source it lists without date or link. All 269
+  status rows cite SP 800-131A Rev. 3. The documents now say that the draft and the final report of October 2026 are superseded.
   The security categories of its Tables 3, 5, 6 and 7 agree with the catalogue values now in the registry.
 - Status document: the XMSS rows say that NIST approves the SP 800-208 parameter sets only.
 - Header comment of `cr-ecc-curves.yaml` corrected.
@@ -940,6 +941,15 @@ values they cover (`SHA-1`, `HMAC-SHA-1`, …), with the same statuses as before
 
 ## 5. Open Questions
 
-- SP 800-131A Rev 3 and IR 8547 Rev 1 are cited by the catalogue as final but carry no publication date there. Are
-  the final PDFs available for `.downloads/`?
-- The joint statement of 2026-12-02 is still unread (optional, for the governance document).
+- Closed 2027-01-01: the joint statement of 2026-12-02 (ONCD, NSA, CISA; `.downloads/`) is read. It names no
+  algorithm and no date, so it changes nothing in the registry; the governance document summarizes it.
+- NIST IR 8214C (`.downloads/`, January 2026) was checked for a planned update of the schedule (2027-01-01). It is
+  the "NIST First Call for Multi-Party Threshold Schemes". Its only statement on the transition is section 3.2: the
+  planned disallowance of quantum-vulnerable signatures and public-key encryption "by 2035", with the IR 8547
+  draft of November 2024 as reference, and that hybrid schemes stay possible. It predates the schedule of
+  2026-12-30 and announces no revision of IR 8547. The two documents had cited it as a source for Triple DES,
+  which it does not mention; that citation is removed.
+- SP 800-131A Rev 3 and IR 8547 Rev 1 are not published yet (user, 2027-01-01): the catalogue lists both as final,
+  without date or link. `.downloads/NIST.IR.8547.pdf` (October 2026) is the most recent IR 8547. Until the two
+  documents appear, the registry relies on the quotes and locators the catalogue gives from them; when they appear,
+  read them against the catalogue (currency sweep).

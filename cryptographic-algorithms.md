@@ -113,7 +113,7 @@ Cryptographic Algorithms
 |:---|:---|:---|:---|:---|:---|
 | `aes` | AES (Advanced Encryption Standard) · Rijndael | Symmetric block cipher | `2.16.840.1.101.3.4.1` (arc) | `AES-[128\|192\|256]-*` | FIPS 197; SP 800-38 series; SP 800-57 |
 | `2tdea` | 2TDEA (Two-Key Triple DES) | Symmetric block cipher (disallowed) | — | `2TDEA` | SP 800-57 Table 2 (≤80-bit security); SP 800-131A (disallowed for applying protection) |
-| `3des` | Triple DES · 3DES · 3TDEA · TDEA | Symmetric block cipher (legacy) | `1.2.840.113549.3.7` | `3DES-*` | SP 800-131A Rev 2 (disallowed for enc after 2023); NIST IR 8214C |
+| `3des` | Triple DES · 3DES · 3TDEA · TDEA | Symmetric block cipher (legacy) | `1.2.840.113549.3.7` | `3DES-*` | SP 800-131A Rev 2 (disallowed for enc after 2023) |
 | `des` | DES (Data Encryption Standard) | Symmetric block cipher (broken) | `1.3.14.3.2.7` | `DES-*` | FIPS 46-3 (withdrawn); SP 800-131A (disallowed) |
 | `camellia` | Camellia | Symmetric block cipher | `1.2.392.200011.61.1.1.1` (arc) | `CAMELLIA-[128\|256]-*` | ISO/IEC 18033-3; BSI TR-02102-1 |
 | `aria` | ARIA | Symmetric block cipher | `1.2.410.200004.1.1.1` (arc) | `ARIA-[128\|192\|256]-*` | Korean standard KS X 1213; RFC 5794 |
