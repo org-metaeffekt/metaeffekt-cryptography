@@ -2,7 +2,7 @@
 
 Test statistics for the `ae-pattern-validator` module (Java 17, JUnit 6.1.0-M1,
 Spring Boot 4.1.0-M4). Generated from the test suite against the YAML validation
-registry (17 files, 579 algorithm entries + 370 composite entries, 755 unique OIDs indexed).
+registry (17 files, 580 algorithm entries + 370 composite entries, 755 unique OIDs indexed).
 The composite YAMLs encode authority overlays per entry: cr-tls.yaml (NIST SP 800-52 Rev 2
 + BSI TR-02102-2 v2026-01), cr-ssh.yaml (RFC 9142/8332/8709/etc. + NIST SP 800-131A Rev 2
 + BSI TR-02102-4 v2026-01), cr-ipsec.yaml (RFC 8221/8247 + NIST SP 800-131A Rev 2 +
@@ -22,7 +22,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 |------------|------:|-------|
 | `InstanceValidationSymmetricTest` | 101 | All 90 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3, Magma, SM1, SSF33 and the eight generic mode entries CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB) |
 | `InstanceValidationHashMacTest` | 78 | All 67 hash + MAC entries (incl. HAS-160, HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
-| `InstanceValidationAsymmetricTest` | 68 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
+| `InstanceValidationAsymmetricTest` | 84 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
 | `InstanceValidationPqcTest` | 65 | All 49 PQC entries (incl. ALTEQ, AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
 | `InstanceValidationKdfTest` | 33 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
 | `InstanceValidationRngTest` | 36 | All 30 RNG families (incl. OS entropy APIs) |
@@ -38,7 +38,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `DocumentedExamplesTest` | 44 | Golden-output test of the documented CLI examples: every command of the module README against the output printed below it, every command of `management/registry-demo.md` against its stated expectation |
 | `AlgorithmRegistryTest` | 29 | Registry loading (incl. the extended assessment and identity fields; the source register is not an entry file), duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1496** | |
+| **Total** | **1512** | |
 
 ---
 
@@ -54,31 +54,31 @@ Algorithm files:
 | `cr-symmetric-ciphers.yaml` | 90 | 37 | 18 | 35 |
 | `cr-hash-functions.yaml` | 50 | 20 | 28 | 2 |
 | `cr-macs.yaml` | 17 | 9 | 6 | 2 |
-| `cr-asymmetric.yaml` | 40 | 32 | 5 | 3 |
+| `cr-asymmetric.yaml` | 41 | 33 | 5 | 3 |
 | `cr-ecc-curves.yaml` | 202 | 4 | 198 | 0 |
 | `cr-pqc.yaml` | 49 | 24 | 5 | 20 |
 | `cr-kdfs.yaml` | 27 | 22 | 1 | 4 |
 | `cr-rngs.yaml` | 30 | 8 | 20 | 2 |
 | `cr-cdx.yaml` | 36 | 22 | 14 | 0 |
 | `cr-spdx.yaml` | 38 | 8 | 30 | 0 |
-| **Total** | **579** | **186** | **325** | **68** |
+| **Total** | **580** | **187** | **325** | **68** |
 
 Composite files (370 entries, fixed composite identifiers without a `parameters` field): `cr-tls.yaml` 197,
 `cr-spdm.yaml` 49, `cr-ssh.yaml` 43, `cr-ipsec.yaml` 36, `cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13.
 
 ### Entry Validation Modes
 
-Algorithm entries only (579):
+Algorithm entries only (580):
 
 | Mode | Count | Behaviour |
 |------|:-----:|-----------|
-| Parameters defined | 186 | Parameters validated against controlled vocabulary + constraints |
+| Parameters defined | 187 | Parameters validated against controlled vocabulary + constraints |
 | Fixed identifiers (`parameters: []`) | 325 | Trailing parameters rejected (`EXTRA_SEGMENT`) |
 | Wildcard (no `parameters` field) | 68 | Any trailing parameters accepted |
 
 ### Status Distribution
 
-Entry-level NIST posture (`authorities.nist.status`) across the 579 algorithm entries. Postures on
+Entry-level NIST posture (`authorities.nist.status`) across the 580 algorithm entries. Postures on
 individual parameter values (e.g. key lengths, hash functions) are not counted here.
 
 | Status | Count | Examples |
@@ -86,7 +86,7 @@ individual parameter values (e.g. key lengths, hash functions) are not counted h
 | `recommended` | 3 | Curve25519, Curve448, TLS13-HKDF |
 | `approved` | 93 | RSAES-OAEP, KAS1, KAS2, RSASSA-PSS, RSASSA-PKCS1, ECDSA |
 | `conditional` | 12 | brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256k1, brainpoolP224r1, brainpoolP320r1 |
-| `non-approved` | 298 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
+| `non-approved` | 299 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
 | `deprecated` | 21 | Ed25519, cdx:Ed25519ph, cdx:Ed25519ctx, cdx:TLS1-PRF, Edwards25519, MD6 |
 | `disallowed` | 64 | RSAES-PKCS1, DSA, cdx:RSA-X931, brainpoolP160r1, brainpoolP192r1, brainpoolP160t1 |
 | `broken` | 12 | MD5, MD4, MD2, SIKE, Rainbow, GeMSS |
@@ -130,7 +130,7 @@ still resolved. The patterns of `SpdxCoverageTest` and `CycloneDxCurveCoverageTe
 sections and not repeated here.
 
 <!-- AUTOGEN:BEGIN tested-instance-patterns -->
-377 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
+390 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
 
 ### Symmetric Ciphers (108 patterns)
 
@@ -333,7 +333,7 @@ sections and not repeated here.
 | `Poly1305-AES` | `Poly1305` |
 | `UMAC-128` | `UMAC` |
 
-### Asymmetric Cryptography (55 patterns)
+### Asymmetric Cryptography (68 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -341,6 +341,7 @@ sections and not repeated here.
 | `BlumGoldwasser` | `BlumGoldwasser` |
 | `DLIES-2048-SHA-256` | `DLIES` |
 | `DSA-2048-test` | `DSA` |
+| `ECDAA-BN-P256` | `ECDAA` |
 | `ECDH-Curve25519` | `ECDH` |
 | `ECDH-P-256` | `ECDH` |
 | `ECDSA-NoSuchCurve-SHA-256` | `ECDSA` |
@@ -364,6 +365,10 @@ sections and not repeated here.
 | `KAS1` | `KAS1` |
 | `KAS2` | `KAS2` |
 | `LMOTS-test` | `LMOTS` |
+| `LMS-SHA-256` | `LMS` |
+| `LMS-SHA-256/192` | `LMS` |
+| `LMS-SHAKE256` | `LMS` |
+| `LMS-SHAKE256/192` | `LMS` |
 | `LMS-test` | `LMS` |
 | `LUC-2048` | `LUC` |
 | `MLS` | `MLS` |
@@ -388,8 +393,16 @@ sections and not repeated here.
 | `SRP-6a-test` | `SRP` |
 | `SRTP` | `SRTP` |
 | `X25519` | `ECDH` |
+| `XMSS-SHA-256` | `XMSS` |
+| `XMSS-SHA-256/192` | `XMSS` |
+| `XMSS-SHAKE256` | `XMSS` |
+| `XMSS-SHAKE256/192` | `XMSS` |
 | `XMSS-test` | `XMSS` |
+| `XMSSMT-SHA-256` | `XMSSMT` |
+| `XMSSMT-SHA-256/192` | `XMSSMT` |
 | `XMSSMT-SHA2-20/2-256` | `XMSSMT` |
+| `XMSSMT-SHAKE256` | `XMSSMT` |
+| `XMSSMT-SHAKE256/192` | `XMSSMT` |
 | `XMSSMT-test` | `XMSSMT` |
 | `XTR` | `XTR` |
 

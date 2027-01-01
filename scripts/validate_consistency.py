@@ -495,6 +495,7 @@ STATUS_TIER = {
     "◯": 2,   # MAY (IETF "permitted but no preference")
     "🔜": 3,  # Transitional
     "❌": 4,  # Deprecated / SHOULD NOT / NOT RECOMMENDED
+    "⊘": 4,   # Not approved (not on the authority's lists; weaker than disallowed)
     "🚫": 5,  # Disallowed / MUST NOT
 }
 
@@ -503,6 +504,7 @@ STATUS_WORD_TIER = {
     "must not":         5,  # check before "must" so longer prefix wins
     "should not":       4,
     "not recommended":  4,
+    "not approved":     4,
     "must":             0,
     "should":           1,
     "may":              2,
@@ -1755,15 +1757,20 @@ def check_heading_counts(base: Path) -> bool:
 
 
 def check_readme_index(base: Path) -> bool:
-    """Check 24: the top-level README links every document, script and inventory file."""
+    """Check 24: the top-level README links every document, script and inventory file. Documents listed by
+    path in `.gitignore` are local working files and are not expected in the README."""
     readme = base / "README.md"
     text = readme.read_text()
+    gitignore = base / ".gitignore"
+    ignored = {line.strip().lstrip("/") for line in gitignore.read_text().splitlines()
+               if line.strip().startswith("/")} if gitignore.exists() else set()
     module = base / "ae-pattern-validator"
     expected = [p for p in sorted(base.glob("*.md")) if p.name != "README.md"]
     expected += sorted((base / "management").glob("*.md"))
     expected += [p for p in sorted((base / "scripts").iterdir()) if p.suffix in (".py", ".sh")]
     expected += [p for p in sorted((base / "inventory").iterdir()) if p.suffix in (".md", ".xlsx")]
     expected += [module / "src" / "main" / "resources" / "registry" / "README.md"]
+    expected = [p for p in expected if p.relative_to(base).as_posix() not in ignored]
     missing = [p.relative_to(base).as_posix() for p in expected
                if p.exists() and f"]({p.relative_to(base).as_posix()})" not in text]
     if missing:

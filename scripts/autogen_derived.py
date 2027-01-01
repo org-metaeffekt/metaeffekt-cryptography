@@ -479,6 +479,8 @@ DIVERGENCE_PATTERNS = [
      "NIST/BSI override in regulated environments"),
     ("D", "BSI more permissive than the other Authorities", "BSI more permissive",
      "Plan on the stricter posture; verify against the BSI text"),
+    ("E", "NIST stricter than the other Authorities", "NIST stricter",
+     "Plan on the NIST schedule where FIPS validation or US federal use applies"),
     ("other", "Other MAJOR Divergences", "mixed", "Review case by case"),
 ]
 _STATUS_DOCUMENTS = {"algo": ("cryptographic-algorithm-status.md", "Algorithm status"),
@@ -521,6 +523,8 @@ def _divergence_pattern(row: dict) -> str:
         return "C"
     if row["permissive"] == {"BSI"}:
         return "D"
+    if row["strict"] == {"NIST"}:
+        return "E"
     return "other"
 
 

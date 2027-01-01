@@ -66,10 +66,13 @@ decides; the vocabulary columns show how the authorities' own terms map onto the
 | 1 | ✓ | Approved | Acceptable | — | — | — | SHOULD |
 | 2 | ⚠ / ◯ | Conditional | Acceptable (restricted) | — | — | — | MAY, MUST- |
 | 3 | 🔜 | Transitional | Deprecated (with date) | Until \<year\> | Transitional | Recommended=D | — |
-| 4 | ❌ | Deprecated | Deprecated | Legacy | — | — | SHOULD NOT |
-| 5 | 🚫 | Disallowed / Broken | Disallowed | Not recommended | Not listed | Recommended=N | MUST NOT |
+| 4 | ❌ / ⊘ | Deprecated / Not approved | Deprecated; not in the status catalogue | Legacy | Not in CNSA 2.0 | — | SHOULD NOT |
+| 5 | 🚫 | Disallowed / Broken | Disallowed | Not recommended | Disallowed | Recommended=N | MUST NOT |
 
-Cells without a posture (`—`, including "— Not in CNSA 2.0") are not compared.
+Cells without a posture (`—`) are not compared. `⊘ Not approved` means that the authority does not list the
+algorithm among its approved ones (NIST: not in the status catalogue; CNSA: not in CNSA 2.0, for the functions the
+suite names algorithms for). It is a posture of tier 4: weaker than an explicit disallowance, but the algorithm
+cannot be used where the authority's approval is required.
 
 ### Divergence Classification
 
@@ -104,20 +107,20 @@ The figures below are generated from the two status documents by
 `scripts/validate_consistency.py`).
 
 <!-- AUTOGEN:BEGIN authority-divergence-summary -->
-Total comparable rows across both files: **205**
+Total comparable rows across both files: **219**
 
 | Category | Count | Share |
 |:---|---:|---:|
-| All authorities agree | 32 | 16 % |
-| Diverging guidance | 173 | 84 % |
-| ↳ MAJOR (tier diff ≥ 3) | 59 | 29 % |
+| All authorities agree | 33 | 15 % |
+| Diverging guidance | 186 | 85 % |
+| ↳ MAJOR (tier diff ≥ 3) | 75 | 34 % |
 | ↳ MEDIUM (tier diff = 2) | 9 | 4 % |
-| ↳ minor (tier diff = 1) | 105 | 51 % |
+| ↳ minor (tier diff = 1) | 102 | 47 % |
 <!-- AUTOGEN:END authority-divergence-summary -->
 
 A large share of the MAJOR rows is **driven by CNSA 2.0's restrictive scope** (pattern A below) —
 CNSA mandates only AES-256, SHA-384, ML-KEM-1024, ML-DSA-87, and the SP 800-208
-stateful HBS algorithms. Anything outside this list is disallowed for US National
+stateful HBS algorithms. Anything outside this list is not approved for US National
 Security Systems, even though NIST and BSI may approve it.
 
 ---
@@ -125,17 +128,19 @@ Security Systems, even though NIST and BSI may approve it.
 ## MAJOR Divergence Patterns
 
 Every MAJOR row is assigned to exactly one pattern by the authority that stands apart: the single strictest
-authority (A, B) or the single most permissive one (C, D). The tables list all rows; the Notes column of the row in
+authority (A, B, E) or the single most permissive one (C, D). The patterns are tested in this order, so a
+row where NIST is strictest and BSI alone is most permissive is listed under D. The tables list all rows; the Notes column of the row in
 the source document explains the individual case.
 
 <!-- AUTOGEN:BEGIN authority-divergence-patterns -->
 | Pattern | Direction | MAJOR Rows | Reconciliation |
 |:---|:---|:---:|:---|
-| **A: CNSA stricter than the other Authorities** | CNSA stricter | 23 | Use the CNSA suite for NSS; NIST/BSI for civilian systems |
+| **A: CNSA stricter than the other Authorities** | CNSA stricter | 32 | Use the CNSA suite for NSS; NIST/BSI for civilian systems |
 | **B: BSI stricter than the other Authorities** | BSI stricter | 11 | Follow BSI where TR-02102 compliance is required |
 | **C: IETF retains for Protocol Interoperability** | IETF more permissive | 6 | NIST/BSI override in regulated environments |
-| **D: BSI more permissive than the other Authorities** | BSI more permissive | 12 | Plan on the stricter posture; verify against the BSI text |
-| **Other MAJOR Divergences** | mixed | 7 | Review case by case |
+| **D: BSI more permissive than the other Authorities** | BSI more permissive | 19 | Plan on the stricter posture; verify against the BSI text |
+| **E: NIST stricter than the other Authorities** | NIST stricter | 3 | Plan on the NIST schedule where FIPS validation or US federal use applies |
+| **Other MAJOR Divergences** | mixed | 4 | Review case by case |
 <!-- AUTOGEN:END authority-divergence-patterns -->
 
 ### Pattern A: CNSA stricter than the other Authorities
@@ -154,6 +159,9 @@ post-quantum parameter sets. Algorithms that NIST and BSI approve but CNSA exclu
 | Algorithm status §1.1 | `AES-[128\|192]-*` | ✓ Approved | ✅ Recommended (TR-02102-1 Table 3.1) | 🚫 Disallowed |
 | Algorithm status §2 | `SHA-256` | ✓ Approved (FIPS 180-4) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed |
 | Algorithm status §2 | `SHA-512/256` | ✓ Approved (FIPS 180-4) | ✅ Recommended (TR-02102-1 Table 4.1) | 🚫 Disallowed |
+| Algorithm status §2 | `SHA3-[256\|384\|512]` | ✓ Approved | ✅ Recommended (TR-02102-1 Table 4.1) | ⊘ Not approved |
+| Algorithm status §2 | `SHAKE128` | ✓ Approved | — | ⊘ Not approved |
+| Algorithm status §2 | `SHAKE256` | ✓ Approved | — | ⊘ Not approved |
 | Algorithm status §4 | `RSAES-OAEP-[3072\|4096]-SHA-384-MGF1` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §4 | `RSAES-OAEP-[3072\|4096]-[SHA-256\|SHA-512]-MGF1` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §4 | `RSAES-OAEP-2048-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
@@ -161,19 +169,25 @@ post-quantum parameter sets. Algorithms that NIST and BSI approve but CNSA exclu
 | Algorithm status §5 | `ECDH-P-384` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
 | Algorithm status §5 | `ECDH-P-256` | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) |
 | Algorithm status §5 | `ECDH-P-521` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) |
-| Algorithm status §5 | `ECDH-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
-| Algorithm status §5 | `ECDH-[Curve25519\|X25519]` | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
-| Algorithm status §5 | `ECDH-[Curve448\|X448]` | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
+| Algorithm status §5 | `ECDH-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved |
+| Algorithm status §5 | `FFDH-[ffdhe3072\|ffdhe4096\|ffdhe6144\|ffdhe8192]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✓ Approved (TR-02102-1 §2.3.5) | ⊘ Not approved |
+| Algorithm status §5 | `FFDH-ffdhe2048` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✓ Approved (TR-02102-1 §2.3.5) | ⊘ Not approved |
 | Algorithm status §5 | `ECDH-secp256k1` | ⚠ Conditional (SP 800-186 App. H.2: blockchain applications) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
 | Algorithm status §6.1 | `ECDSA-P-384-SHA-384` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
 | Algorithm status §6.1 | `ECDSA-P-256-[SHA-256\|SHA-384\|SHA-512]` | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) |
 | Algorithm status §6.1 | `ECDSA-P-521-[SHA-256\|SHA-384\|SHA-512]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) |
 | Algorithm status §6.1 | `ECDSA-P-384-[SHA-256\|SHA-512]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
-| Algorithm status §6.1 | `ECDSA-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]-*` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
+| Algorithm status §6.1 | `ECDSA-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]-*` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved |
+| Algorithm status §6.1 | `EdDSA-Ed448` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | — | ⊘ Not approved |
 | Algorithm status §6.1 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-SHA-384-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §6.1 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-[SHA-256\|SHA-512]-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §6.1 | `RSASSA-PSS-2048-[SHA-256\|SHA-384\|SHA-512]-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §6.2 | `ML-DSA-65` | ✓ Approved (FIPS 204) | ✅ Recommended (TR-02102-1 Table 5.7) | 🚫 Disallowed |
+| Algorithm status §6.3 | `SLH-DSA-SHA2-128s` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.4.1) | ⊘ Not approved |
+| Algorithm status §6.3 | `SLH-DSA-SHA2-128f` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.4.1) | ⊘ Not approved |
+| Algorithm status §6.3 | `SLH-DSA-SHA2-[192s\|192f]` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.4.1) | ⊘ Not approved |
+| Algorithm status §6.3 | `SLH-DSA-SHA2-[256s\|256f]` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.4.1) | ⊘ Not approved |
+| Algorithm status §6.3 | `SLH-DSA-SHAKE-[128s\|128f\|192s\|192f\|256s\|256f]` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.4.1) | ⊘ Not approved |
 <!-- AUTOGEN:END authority-divergence-major-a -->
 
 **Action:** For US National Security Systems (NSS), only the CNSA 2.0 algorithm
@@ -190,8 +204,8 @@ still approves:
 |:---|:---|:---|:---|:---|:---|
 | Algorithm status §1.2 | `AES-[128\|192\|256]-CFB[128]` | — | ✓ Approved | 🚫 Disallowed (Not in TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) |
 | Algorithm status §1.2 | `AES-[128\|192\|256]-OFB` | — | ✓ Approved | 🚫 Disallowed (Not in TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) |
-| Algorithm status §6.1 | `RSASSA-PKCS1-[3072\|4096]-[SHA-256\|SHA-384\|SHA-512]` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🚫 Disallowed (TR-02102-1 §1.5) | — |
-| Algorithm status §6.1 | `RSASSA-PKCS1-2048-*` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🚫 Disallowed (TR-02102-1 §1.5) | — |
+| Algorithm status §6.1 | `RSASSA-PKCS1-[3072\|4096]-[SHA-256\|SHA-384\|SHA-512]` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🚫 Disallowed (TR-02102-1 §1.5) | ⊘ Not approved |
+| Algorithm status §6.1 | `RSASSA-PKCS1-2048-*` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🚫 Disallowed (TR-02102-1 §1.5) | ⊘ Not approved |
 | Algorithm status §6.2 | `ML-DSA-[44\|65\|87]-(deterministic)` | — | ✓ Approved | 🚫 Disallowed | ✓ Approved (ML-DSA-87 only) |
 | Protocol status §1.1 | `diffie-hellman-group14-sha256` | ✅ MUST (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional (use up to 2030) | — |
 | Protocol status §1.3 | `aes256-cbc` | ◯ MAY (RFC 4253) | ✓ Approved | ❌ Deprecated | — |
@@ -238,12 +252,19 @@ individual variant. They warrant cross-checking against the actual BSI text.
 <!-- AUTOGEN:BEGIN authority-divergence-major-d -->
 | Source | Pattern | IETF | NIST | BSI | CNSA |
 |:---|:---|:---|:---|:---|:---|
+| Algorithm status §1.1 | `CAMELLIA-[128\|256]-*` | — | ⊘ Not approved | — Not in TR-02102-1 Table 3.1; recommended via TR-02102-2 for TLS | ⊘ Not approved |
+| Algorithm status §1.2 | `AES-[128\|192\|256]-GCM-SIV` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) |
+| Algorithm status §1.2 | `ChaCha20-Poly1305` | — | ⊘ Not approved | — Not in TR-02102-1; no dedicated stream ciphers recommended | ⊘ Not approved |
 | Algorithm status §3 | `HMAC-SHA-1` | — | ❌ Deprecated (deprecated through 2030, disallowed from 2031) | ✅ Recommended (TR-02102-1 Table 5.1) | ✓ Approved (HMAC-SHA-384/512 only) |
 | Algorithm status §3 | `HMAC-MD5` | — | 🚫 Broken | ✅ Recommended (TR-02102-1 Table 5.1) | ✓ Approved (HMAC-SHA-384/512 only) |
-| Algorithm status §5 | `FFDH-[1024\|1536]` | — | 🚫 Disallowed | ✓ Approved (TR-02102-1 §2.3.5) | — |
-| Algorithm status §6.1 | `DSA-[2048\|3072]-[SHA-256\|SHA-384\|SHA-512]` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | — |
-| Algorithm status §6.1 | `ECDSA-[P-192\|secp192r1]` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
-| Algorithm status §6.1 | `DSA-1024-*` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | — |
+| Algorithm status §4 | `ECIES-[P-256\|P-384\|P-521]-*` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.4) | ⊘ Not approved |
+| Algorithm status §5 | `ECDH-[Curve25519\|X25519]` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved |
+| Algorithm status §5 | `ECDH-[Curve448\|X448]` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved |
+| Algorithm status §5 | `FFDH-[1024\|1536]` | — | 🚫 Disallowed | ✓ Approved (TR-02102-1 §2.3.5) | ⊘ Not approved |
+| Algorithm status §6.1 | `DSA-[2048\|3072]-[SHA-256\|SHA-384\|SHA-512]` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | ⊘ Not approved |
+| Algorithm status §6.1 | `ECDSA-[P-192\|secp192r1]` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved |
+| Algorithm status §6.1 | `DSA-1024-*` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | ⊘ Not approved |
+| Algorithm status §9 | `Argon2id-*-[19456\|65536\|262144\|1048576]-[2\|3]-1` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 §B.1.2) | — |
 | Protocol status §1.2 | `ssh-ed25519` | ◯ MAY (RFC 8709) | ❌ Deprecated | ✅ Recommended | — |
 | Protocol status §1.2 | `ecdsa-sha2-nistp256` | ◯ MAY (RFC 5656) | ❌ Deprecated | ✓ Approved | — |
 | Protocol status §7 | Encryption | ◯ MAY (RFC 3962) | ❌ Deprecated | ✓ Approved | — |
@@ -255,11 +276,28 @@ individual variant. They warrant cross-checking against the actual BSI text.
 **Action:** Plan migration on the **earlier** deadline (usually NIST's) for safety margin, and verify apparent BSI
 approvals of weak variants against TR-02102-1 before relying on them.
 
+### Pattern E: NIST stricter than the other Authorities
+
+Rows where NIST is the single strictest authority and no single authority is the most permissive one. The pattern
+exists since the NIST transition schedule of 2026-12-30: it deprecates ECDSA and ECDH on P-256 (disallowed from
+2028), which the IETF requirement levels and BSI TR-02102 still recommend or require. Further rows of the same
+cause are listed under pattern D, where BSI alone is the most permissive authority.
+
+<!-- AUTOGEN:BEGIN authority-divergence-major-e -->
+| Source | Pattern | IETF | NIST | BSI |
+|:---|:---|:---|:---|:---|
+| Protocol status §1.1 | `ecdh-sha2-nistp256` | ✓ SHOULD (RFC 9142 §3.1.3) | ❌ Deprecated | ✓ Approved |
+| Protocol status §2.1 | `ipsec-dh:group19` | ✓ SHOULD (RFC 8247 §2.4) | ❌ Deprecated | ✓ Approved |
+| Protocol status §8.1 | `dnssec:ECDSAP256SHA256` | ✅ MUST (RFC 8624 §3.1) | ❌ Deprecated | ✅ Recommended |
+<!-- AUTOGEN:END authority-divergence-major-e -->
+
+**Action:** Where FIPS validation or US federal use applies, plan on the NIST schedule; protocol profiles need a
+replacement for the P-256 mechanisms (P-384, or ML-KEM and ML-DSA) before 2028, even where the RFC still says
+MUST or SHOULD.
+
 ### Other MAJOR Divergences
 
-Rows without a single authority standing apart. Since the NIST transition schedule of 2026-12-30 this group
-holds the P-256 protocol rows, where NIST (deprecated, disallowed from 2028) is stricter than both the IETF
-requirement level and BSI:
+Rows without a single authority standing apart:
 
 <!-- AUTOGEN:BEGIN authority-divergence-major-other -->
 | Source | Pattern | IETF | NIST | BSI | CNSA |
@@ -267,10 +305,7 @@ requirement level and BSI:
 | Algorithm status §1.2 | `AES-[128\|192\|256]-ECB` | — | 🚫 Disallowed | 🚫 Disallowed (Not in TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) |
 | Algorithm status §4.1 | `ML-KEM-512` | — | ✓ Approved (FIPS 203) | 🚫 Disallowed (TR-02102-1) | 🚫 Disallowed |
 | Algorithm status §6.2 | `ML-DSA-44` | — | ✓ Approved (FIPS 204) | 🚫 Disallowed (TR-02102-1) | 🚫 Disallowed |
-| Protocol status §1.1 | `ecdh-sha2-nistp256` | ✓ SHOULD (RFC 9142 §3.1.3) | ❌ Deprecated | ✓ Approved | — |
-| Protocol status §2.1 | `ipsec-dh:group19` | ✓ SHOULD (RFC 8247 §2.4) | ❌ Deprecated | ✓ Approved | — |
 | Protocol status §8.1 | `dnssec:RSASHA512` | ❌ SHOULD NOT (RFC 8624 §3.1) | ✓ Approved | ✓ Approved | — |
-| Protocol status §8.1 | `dnssec:ECDSAP256SHA256` | ✅ MUST (RFC 8624 §3.1) | ❌ Deprecated | ✅ Recommended | — |
 <!-- AUTOGEN:END authority-divergence-major-other -->
 
 ---
@@ -313,17 +348,19 @@ practical impact on security posture. Rows by direction:
 <!-- AUTOGEN:BEGIN authority-divergence-minor -->
 | More permissive | Stricter by one Tier | Rows |
 |:---|:---|---:|
-| BSI | NIST | 28 |
-| BSI | CNSA + NIST | 19 |
+| BSI | CNSA + NIST | 18 |
+| BSI | NIST | 18 |
 | IETF | BSI + NIST | 15 |
 | BSI + CNSA | NIST | 10 |
 | BSI | IETF + NIST | 6 |
 | BSI + NIST | IETF | 6 |
+| CNSA | NIST | 6 |
 | IETF + NIST | BSI | 5 |
 | NIST | BSI | 5 |
 | NIST | IETF | 4 |
 | BSI + IETF | NIST | 3 |
 | BSI + NIST | CABF | 2 |
+| CNSA | BSI + NIST | 2 |
 | NIST | BSI + CNSA | 2 |
 <!-- AUTOGEN:END authority-divergence-minor -->
 

@@ -408,7 +408,7 @@ The BSI defines explicit end-dates for the sole use of classical asymmetric mech
 
 ### 4.7 NIST Transition Schedule of 2026-12-30
 
-> **Source:** NIST Cryptographic Algorithm Transitions (<https://csrc.nist.gov/projects/crypto-transitions>), schedule and status catalogue of 2026-12-30 (dataset 0.1.0, citing SP 800-131A Rev 3). The schedule supersedes the transition guidelines of SP 800-131A Rev 2 and of NIST IR 8547, whose draft named 2030 and 2035 as the Deadlines. A snapshot of the catalogue is kept in `sources/nist/`.
+> **Source:** NIST Cryptographic Algorithm Transitions (<https://csrc.nist.gov/projects/crypto-transitions>), schedule and status catalogue of 2026-12-30 (dataset 0.1.0, citing SP 800-131A Rev 3). The schedule supersedes the transition guidelines of SP 800-131A Rev 2 and of NIST IR 8547, which named 2030 and 2035 as the Deadlines in its draft of November 2024 and in its final report of October 2026. A snapshot of the catalogue is kept in `sources/nist/`.
 
 The Schedule gives one Status per Algorithm, Parameter and Use. The Table states the Status for new Protection (sign, encrypt, establish Keys); Processing of already protected Data (verify, decrypt) becomes *legacy use* when new Protection is disallowed.
 

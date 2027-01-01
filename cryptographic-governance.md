@@ -93,7 +93,8 @@ their exposure only when these deadlines arrive will face an impossible remediat
 ### The Schedule was pulled forward in December 2026
 
 On 2026-12-30 NIST replaced its transition schedule. The new schedule supersedes the transition
-guidelines of SP 800-131A Rev 2 and of NIST IR 8547, whose draft had set later deadlines:
+guidelines of SP 800-131A Rev 2 and of NIST IR 8547, which had set later deadlines in its draft of November 2024 and in its final report of
+October 2026:
 
 - ECDSA, ECDH and EdDSA on P-256 and edwards25519 (Ed25519) are deprecated now and disallowed from
   2028.

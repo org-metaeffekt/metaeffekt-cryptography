@@ -17,3 +17,7 @@ scripts/__pycache__/
 # ignored for the time being
 /sources/nist/crypto-status.json
 /sources/nist/crypto-status.schema.json
+
+# ignored for the time being
+/management/nist-timelines-page-comparison.md
+/management/nist-timelines-page-outline.md

@@ -811,12 +811,100 @@ For review:
   the registry are untracked and belong to the commit; `.DS_Store` does not. In the outer repository `sources/`
   and this plan are untracked and belong to the commit.
 
+### 4.13 Review Round after the Commit (2027-01-01)
+
+`scripts/check.sh --tests` green (1509 tests), `scripts/check.sh` green (29 checks). Registry changes of this
+round were made in place by `review_fixes.py` (scratch tooling, idempotent). The rebuild pipeline of sections 4.5
+to 4.9 (`rebuild_all.sh`, from `orig/`) is retired: it would overwrite the committed registry.
+
+#### 4.13.1 Corrections
+
+- **LMS, XMSS, XMSSMT hash values (error of the revision).** `SHA-256` and `SHAKE256` had become `non-approved`,
+  because the catalogue scopes these records by hash output length and not by hash name. SP 800-208 approves
+  SHA-256, SHA-256/192, SHAKE256/256 and SHAKE256/192. The values are acceptable again; `SHA-256/192` and
+  `SHAKE256/192` are new values; `XMSS` with `SHA-512` stays `non-approved` with the SP 800-208 reason (§5,
+  footnote 5); `SHAKE256` on XMSS notes that only the SP 800-208 parameter sets are meant. 13 tests added.
+  `scope_downgrades.py` lists all values that went from an approving status to `non-approved`; among the entries
+  linked to a catalogue record no other case was found.
+- **Strengths and categories of the catalogue's parameter definitions** were not in the registry (only the 21
+  record-level ones were). Added `securityStrength` / `securityCategory` to the curve values (`P`, `K`, `B`,
+  `Edwards25519`, `Edwards448`), the RSA and DSA key lengths (SP 800-57 table of the catalogue), the ML-KEM,
+  ML-DSA and SLH-DSA parameter sets, the LMS / XMSS hash values and the AES key lengths. ML-DSA-44 carries the
+  note "category 1 with an RBG below 192 bits" (NIST IR 8547, Table 3, note 2).
+- **AES-ECB, other uses.** The catalogue row "other uses permitted by NIST standards or guidance: acceptable" had
+  been skipped (use `other-use`). It is a `note` condition on the ECB value now.
+- **NIST IR 8547 final (October 2026) read.** It still names "deprecated after 2030, disallowed after 2035" and
+  keeps the NSM-10 target; the catalogue cites it for the security categories and cites `IR 8547 Rev. 1` for the
+  transition tables. The documents now say that the draft and the final report of October 2026 are superseded.
+  The security categories of its Tables 3, 5, 6 and 7 agree with the catalogue values now in the registry.
+- Status document: the XMSS rows say that NIST approves the SP 800-208 parameter sets only.
+- Header comment of `cr-ecc-curves.yaml` corrected.
+
+#### 4.13.2 Items closed without Change
+
+- `W`, `E448` and the redirects `secp192r1`, `secp224r1`, `secp256r1` never had an authority block; the first two
+  are alternative representations, the redirects resolve through their targets.
+- Named finite-field groups (`ffdhe…`, `modp…`) get no `securityStrength`: the catalogue gives a threshold table
+  by prime length, SP 800-56A gives finer values per group; the status document keeps the SP 800-56A values.
+
+#### 4.13.3 Timelines Page against the Catalogue
+
+The page source of <https://csrc.nist.gov/projects/crypto-transitions/timelines> (`.downloads/`, data block built
+2026-12-29) was distilled into [`nist-timelines-page-outline.md`](nist-timelines-page-outline.md) and compared
+with `sources/nist/crypto-status.json` in [`nist-timelines-page-comparison.md`](nist-timelines-page-comparison.md)
+(scratch tooling `timelines_extract.py`, `timelines_compare.py`).
+
+- The page is a rendering of the catalogue: all 78 records, all 256 pairs of use and timeline with identical
+  parameter scope, all 416 identifiers with their names, all source, "specified in" and status-definition texts
+  agree. The period cells of all 133 page rows agree with their own timelines.
+- Differences, all omissions of the page: the `ecb` row for other uses is shown as a note, not as a row with its
+  condition; for eight records (`aes`, `ml-kem`, `ml-dsa`, `slh-dsa`, `lms`, `hss`, `xmss`, `xmss-mt`) the
+  per-parameter notes of the related IR 8547 tables are collapsed into one line.
+- Only on the page: the three "upcoming transition" groups with titles and descriptions (`g0` 4 records, `g1`
+  10, `g2` 12; derivable from the timelines), short use labels, strength hints in the Parameters column, the
+  build date.
+- Only in the JSON: the 269 source quotes, condition types, source titles, OIDs of parameter values (curves),
+  `quantum_vulnerable`, `function`, dataset and schema version.
+- Consequence for the registry: the comparison is how the missing ECB row was found; nothing else is missing.
+
+### 4.14 Decisions of 2027-01-01
+
+`scripts/check.sh --tests` green (1512 tests, 29 checks); registry 950 entries (580 algorithm + 370 composite).
+Scratch tooling: `decision_ike_groups.py`, `decision_ecdaa.py`, `decision_cnsa.py`, `decision_docs.py`.
+
+- **Divergence pattern E, "NIST stricter than the other Authorities".** Rows where NIST is the single strictest
+  authority and no single authority is the most permissive (tested after A to D). It holds the three P-256
+  protocol rows (`ecdh-sha2-nistp256`, `ipsec-dh:group19`, `dnssec:ECDSAP256SHA256`).
+- **CNSA convention.** An algorithm that CNSA 2.0 does not list is `non-approved` with `basis: scope`, as for NIST
+  (D11): 197 status-less blocks got the status, 51 curve and hash values of ECDSA, ECDH and SHA that had no
+  block got one. The note "Not in CNSA 2.0" is kept. **Limit chosen during the work:** only for the functions the
+  suite names algorithms for (encryption, key establishment, signatures, hashing). The 69 blocks on key
+  derivation, MAC, random bit generation, key wrapping, format-preserving modes and composite signatures stay
+  without a status, because CNSA 2.0 names no algorithm for these functions and "not approved" would read as a
+  verdict it does not give. The status document shows `⊘ Not approved` in 39 CNSA cells; brainpool, X25519,
+  X448, secp256k1 and P-192 no longer show "Until 2030 / 2035".
+- **Tier of `⊘ Not approved` (error found on the way).** The divergence computation had no tier for the symbol
+  and read the cell through the word "approved" as tier 1. This also affected the NIST cells since step 7. The
+  symbol is tier 4 now (with Deprecated: weaker than an explicit disallowance). Divergence figures: 219 rows, 33
+  agree, 75 MAJOR, 9 MEDIUM, 102 minor; patterns A 32, B 11, C 6, D 19, E 3, other 4.
+- **Joint statement.** Ed448 stays tagged for quick transition. IKE groups 1, 2 and 5 (`modp768`, `modp1024`,
+  `modp1536` of FFDH and the three IPsec identifiers) carry the "most vulnerable" recommendation; the condition
+  text says that the statement names groups 22 to 24 as examples and that the tag is a decision of 2027-01-01.
+- **ECDAA.** New entry in `cr-asymmetric.yaml` (TCG `TPM_ALG_ECDAA`, 0x001A; pairing curves only, values
+  `BN-P256` and `BN-P638`; NIST `non-approved` with the pairing recommendation of the joint statement; TCG
+  approved). Catalogue row, glossary entry and three tests added.
+- Check 24 no longer expects README links for documents listed by path in `.gitignore` (the two timelines
+  documents are local working files for the time being).
+
+#### 4.14.1 Carried further, no Decision yet
+
+- Naming choices of sections 4.7 and 4.8; D10; the two records of D16.
+- Check 28 compares value-level blocks "against any record"; an exact check needs the record link on every value.
+
 ## 5. Open Questions
 
 - D10: fold the IETF `level` (103 blocks) into `term`, so that one field holds the authority's word for all
   authorities, or leave `level` as it is.
 - SP 800-131A Rev 3 and IR 8547 Rev 1 are cited by the catalogue as final but carry no publication date there. Are
   the final PDFs available for `.downloads/`?
-- NIST IR 8547 (final, `.downloads/NIST.IR.8547.pdf`) is not yet read; it is needed in step 3 for the security
-  categories and strength notes the catalogue cites from it.
 - The joint statement of 2026-12-02 is still unread (optional, for the governance document).

@@ -431,6 +431,9 @@ The primitive underlying ECDH key establishment, as defined in NIST SP 800-56A R
 **ECDH — Elliptic Curve Diffie-Hellman**
 A key-exchange algorithm performing Diffie-Hellman key agreement using elliptic curves rather than large integers. Achieves the same security as classical DH with much smaller keys (256 bits of ECDH ≈ 3072 bits of DH).
 
+**ECDAA — Elliptic Curve Direct Anonymous Attestation**
+A pairing-based anonymous signature scheme of the TPM 2.0 library specification (`TPM_ALG_ECDAA`, ISO/IEC 11889), also used for FIDO attestation. A device proves that it holds a credential of an issuer without revealing which device it is. It runs on the Barreto-Naehrig curves BN-P256 and BN-P638. It is not a NIST algorithm, and the USG joint statement of 2026-12-30 names pairing-based elliptic curve cryptography among the most vulnerable algorithms.
+
 **ECDSA — Elliptic Curve Digital Signature Algorithm**
 A widely used signature algorithm based on elliptic curves. Defined in FIPS 186-5. Requires a random nonce per signature — if the nonce is ever reused or weak, the private key can be recovered (PlayStation 3 vulnerability).
 
@@ -966,7 +969,7 @@ The public-facing portal where NIST publishes cryptographic standards (FIPS), sp
 The NIST project page (<https://csrc.nist.gov/projects/crypto-transitions>) that carries the transition schedule for cryptographic algorithms and a machine-readable status catalogue (`crypto-status.json`). The schedule of 2026-12-30 supersedes the transition guidelines of SP 800-131A Rev 2 and of NIST IR 8547. A snapshot of the catalogue is kept in `sources/nist/`; the NIST assessments of the registry are checked against it.
 
 **NIST IR — NIST Internal/Interagency Report**
-A series of NIST publications providing technical analysis and status reports. In the PQC programme: **NIST IR 8545** (March 2025) is the fourth-round KEM status report that selected HQC; **NIST IR 8528** (2024) reported the first round of the additional digital-signature on-ramp (advancing 14 candidates to Round 2); and **NIST IR 8610** (14 May 2026) advanced nine signature candidates to Round 3. See **Additional Digital Signature Schemes**.
+A series of NIST publications providing technical analysis and status reports. In the PQC programme: **NIST IR 8545** (March 2025) is the fourth-round KEM status report that selected HQC; **NIST IR 8528** (2024) reported the first round of the additional digital-signature on-ramp (advancing 14 candidates to Round 2); and **NIST IR 8610** (14 May 2026) advanced nine signature candidates to Round 3. **NIST IR 8547** (October 2026) is the report on the transition to post-quantum cryptography; it defines the security categories used for the PQC parameter sets, and its transition timeline was superseded by the NIST schedule of 2026-12-30. See **Additional Digital Signature Schemes**.
 
 **NIAP — National Information Assurance Partnership**
 The US government body overseeing Common Criteria evaluations for IT products under the CCEVS programme. Products providing cryptographic services for National Security Systems require NIAP or NSA validation in addition to FIPS 140.

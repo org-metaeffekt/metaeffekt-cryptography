@@ -365,6 +365,7 @@ Cryptographic Algorithms
 | `dhkem-x448-hkdf-sha512` | DHKEM(X448, HKDF-SHA512) | HPKE KEM | KEM ID 0x0021 | `DHKEM(X448,HKDF-SHA512)` | RFC 9180 §7.1; Nsecret=64B, Nenc=56B, Npk=56B |
 | `mqv` | MQV (Menezes-Qu-Vanstone) | Authenticated key agreement | — | `MQV-{ellipticCurve}` | SP 800-56A Rev 3 |
 | `bls` | BLS (Boneh-Lynn-Shacham) pairing | Key agreement / signature | — | `BLS-{ellipticCurve}` | IETF draft-irtf-cfrg-bls-signature |
+| `ecdaa` | ECDAA (Elliptic Curve Direct Anonymous Attestation) | Anonymous signature, pairing-based | — | `ECDAA[-{ellipticCurve}]` | TCG TPM 2.0 library specification (TPM_ALG_ECDAA, 0x001A); ISO/IEC 11889; curves BN-P256, BN-P638 |
 | `spake2` | SPAKE2 | Password-authenticated key exchange | — | `SPAKE2[-{group}][-{hashAlgorithm}][-{kdf}][-{mac}]` | RFC 9382 (SPAKE2+); Abdalla & Pointcheval 2005; augmented variant: SPAKE2+ |
 | `spake2plus` | SPAKE2+ | Password-authenticated key exchange (augmented) | — | `SPAKE2+[-{group}][-{hashAlgorithm}][-{kdf}][-{mac}]` | RFC 9382; server stores verifier, not password; used in Apple Homekit pairing |
 | `opaque-3dh` | OPAQUE-3DH | Password-authenticated key exchange (asymmetric PAKE) | — | `OPAQUE-3DH[-{group}][-{hashAlgorithm}][-{ksf}][-{kdf}][-{mac}]` | IETF draft-irtf-cfrg-opaque; Jarecki et al. 2018; strong security against pre-computation attacks |
@@ -956,7 +957,7 @@ Each composite algorithm combines ML-DSA with a traditional signature algorithm,
 | HPKE ciphersuites (DHKEM variants) | 5 |
 | Digital Signatures, stateless (incl. SM9, GOSTR3410) | 14 |
 | Digital Signatures, stateful | 4 |
-| Key agreement algorithms (incl. SPAKE2+, OPAQUE-3DH, MLS, SRTP) | 12 |
+| Key agreement algorithms (incl. SPAKE2+, OPAQUE-3DH, MLS, SRTP) | 13 |
 | Named elliptic curves and groups | 133 |
 | Key derivation functions (incl. CatKDF, KeyCombine) | 13 |
 | Password hashing (incl. Windows) | 10 |
@@ -971,7 +972,7 @@ Each composite algorithm combines ML-DSA with a traditional signature algorithm,
 | Additional random number generators (ISAAC, ANSI X9.31) | 2 |
 | Padding / encoding schemes | 5 |
 | Composite / hybrid constructs (incl. Composite ML-DSA) | 22 |
-| **Total** | **541** |
+| **Total** | **542** |
 <!-- AUTOGEN:END summary-counts -->
 
 ### Post-quantum Algorithm Counts by Lifecycle
@@ -1025,7 +1026,7 @@ The `Pattern` column in this table directly uses CycloneDX pattern notation. Eve
 <!-- AUTOGEN:BEGIN pattern-type-counts -->
 | Pattern type | Count | Example |
 |:---|:---|:---|
-| Parameterised (`{placeholder}`) | 87 | `AES-{keyLength}-{mode}`, `ECDSA-{ellipticCurve}-{hashAlgorithm}` |
+| Parameterised (`{placeholder}`) | 88 | `AES-{keyLength}-{mode}`, `ECDSA-{ellipticCurve}-{hashAlgorithm}` |
 | Fixed name / wildcard (`*`) | 411 | `SHA-256`, `ML-KEM-768`, `FAEST-128s` |
 | No pattern defined | 43 | `ristretto255`, `decaf448`, `pkcs7`, `pkcs12`, `x509`, `cms`, `asn1` |
 <!-- AUTOGEN:END pattern-type-counts -->
