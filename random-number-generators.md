@@ -501,7 +501,7 @@ CycloneDX `{placeholder}` convention.
 | **Description** | Selects the hash function used as the DRBG's core one-way function. Determines the security strength and seed/state lengths. |
 | **Type** | algorithm reference |
 | **Canonical values** | `SHA-1` `SHA-224` `SHA-256` `SHA-384` `SHA-512` `SHA-512/256` |
-| **Implementation note** | SHA-1 Hash_DRBG supports up to 128-bit security per SP 800-90A Rev 1 Table 2. However, SP 800-131A Rev 2 treats SHA-1-based DRBGs as transitional through 2030; use SHA-256 or higher for new deployments. |
+| **Implementation note** | SHA-1 Hash_DRBG supports up to 128-bit security per SP 800-90A Rev 1 Table 2. However, the NIST transition schedule of 2026-12-30 has SHA-1-based DRBGs deprecated through 2030 and disallowed from 2031; use SHA-256 or higher for new deployments. |
 | **Used in** | Hash_DRBG, HMAC_DRBG, Fortuna (accumulator), Yarrow (accumulator), Hash_df (derivation function in CTR_DRBG) |
 
 **Values and corresponding security strengths:**

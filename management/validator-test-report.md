@@ -2,7 +2,7 @@
 
 Test statistics for the `ae-pattern-validator` module (Java 17, JUnit 6.1.0-M1,
 Spring Boot 4.1.0-M4). Generated from the test suite against the YAML validation
-registry (17 files, 570 algorithm entries + 370 composite entries, 751 unique OIDs indexed).
+registry (17 files, 579 algorithm entries + 370 composite entries, 755 unique OIDs indexed).
 The composite YAMLs encode authority overlays per entry: cr-tls.yaml (NIST SP 800-52 Rev 2
 + BSI TR-02102-2 v2026-01), cr-ssh.yaml (RFC 9142/8332/8709/etc. + NIST SP 800-131A Rev 2
 + BSI TR-02102-4 v2026-01), cr-ipsec.yaml (RFC 8221/8247 + NIST SP 800-131A Rev 2 +
@@ -20,12 +20,12 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 
 | Test class | Tests | Scope |
 |------------|------:|-------|
-| `InstanceValidationSymmetricTest` | 99 | All 89 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3, Magma, SM1, SSF33 and the eight generic mode entries CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB) |
-| `InstanceValidationHashMacTest` | 75 | All 67 hash + MAC entries (incl. HAS-160, HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
-| `InstanceValidationAsymmetricTest` | 61 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
+| `InstanceValidationSymmetricTest` | 101 | All 90 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3, Magma, SM1, SSF33 and the eight generic mode entries CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB) |
+| `InstanceValidationHashMacTest` | 78 | All 67 hash + MAC entries (incl. HAS-160, HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
+| `InstanceValidationAsymmetricTest` | 68 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
 | `InstanceValidationPqcTest` | 65 | All 49 PQC entries (incl. ALTEQ, AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
-| `InstanceValidationKdfTest` | 27 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
-| `InstanceValidationRngTest` | 31 | All 25 RNG families (incl. OS entropy APIs) |
+| `InstanceValidationKdfTest` | 33 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
+| `InstanceValidationRngTest` | 36 | All 30 RNG families (incl. OS entropy APIs) |
 | `TemplateValidationTest` | 33 | Templates, constraints, normalisation, choice groups, fixed identifiers, `preferredPattern`, aliases, implicit parameters |
 | `CycloneDxCurveCoverageTest` | 552 | Every CycloneDX `ellipticCurves` name (229 representable of 246) resolves to a `curve/*` entry (three algorithm-named exceptions documented: SM2, Ed25519, Ed448) and validates; every upstream curve OID (92) is indexed; SECG/X9.62 redirects |
 | `CycloneDxRegistryCoverageTest` | 224 | Full CycloneDX cryptography-defs.json coverage (as of upstream commit 2026-08-15) + all 36 cdx families + alternative pattern variants |
@@ -36,9 +36,9 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `CBomGeneratorTest` | 4 | CBOM JSON generation from cert/CMS analysis |
 | `MainTest` | 28 | CLI integration (all modes incl. cert, cms, cbom, table/verbose) |
 | `DocumentedExamplesTest` | 44 | Golden-output test of the documented CLI examples: every command of the module README against the output printed below it, every command of `management/registry-demo.md` against its stated expectation |
-| `AlgorithmRegistryTest` | 27 | Registry loading, duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
+| `AlgorithmRegistryTest` | 29 | Registry loading (incl. the extended assessment and identity fields; the source register is not an entry file), duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1471** | |
+| **Total** | **1496** | |
 
 ---
 
@@ -51,46 +51,46 @@ Algorithm files:
 
 | Registry file | Entries | Parameters defined | Fixed identifiers | Wildcard |
 |---------------|:-------:|:------------------:|:-----------------:|:--------:|
-| `cr-symmetric-ciphers.yaml` | 89 | 36 | 18 | 35 |
+| `cr-symmetric-ciphers.yaml` | 90 | 37 | 18 | 35 |
 | `cr-hash-functions.yaml` | 50 | 20 | 28 | 2 |
 | `cr-macs.yaml` | 17 | 9 | 6 | 2 |
-| `cr-asymmetric.yaml` | 37 | 32 | 2 | 3 |
+| `cr-asymmetric.yaml` | 40 | 32 | 5 | 3 |
 | `cr-ecc-curves.yaml` | 202 | 4 | 198 | 0 |
 | `cr-pqc.yaml` | 49 | 24 | 5 | 20 |
 | `cr-kdfs.yaml` | 27 | 22 | 1 | 4 |
-| `cr-rngs.yaml` | 25 | 8 | 15 | 2 |
-| `cr-cdx.yaml` | 36 | 21 | 15 | 0 |
+| `cr-rngs.yaml` | 30 | 8 | 20 | 2 |
+| `cr-cdx.yaml` | 36 | 22 | 14 | 0 |
 | `cr-spdx.yaml` | 38 | 8 | 30 | 0 |
-| **Total** | **570** | **184** | **318** | **68** |
+| **Total** | **579** | **186** | **325** | **68** |
 
 Composite files (370 entries, fixed composite identifiers without a `parameters` field): `cr-tls.yaml` 197,
 `cr-spdm.yaml` 49, `cr-ssh.yaml` 43, `cr-ipsec.yaml` 36, `cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13.
 
 ### Entry Validation Modes
 
-Algorithm entries only (570):
+Algorithm entries only (579):
 
 | Mode | Count | Behaviour |
 |------|:-----:|-----------|
-| Parameters defined | 184 | Parameters validated against controlled vocabulary + constraints |
-| Fixed identifiers (`parameters: []`) | 318 | Trailing parameters rejected (`EXTRA_SEGMENT`) |
+| Parameters defined | 186 | Parameters validated against controlled vocabulary + constraints |
+| Fixed identifiers (`parameters: []`) | 325 | Trailing parameters rejected (`EXTRA_SEGMENT`) |
 | Wildcard (no `parameters` field) | 68 | Any trailing parameters accepted |
 
 ### Status Distribution
 
-Entry-level NIST posture (`authorities.nist.status`) across the 570 algorithm entries. Postures on
+Entry-level NIST posture (`authorities.nist.status`) across the 579 algorithm entries. Postures on
 individual parameter values (e.g. key lengths, hash functions) are not counted here.
 
 | Status | Count | Examples |
 |--------|:-----:|---------|
-| `recommended` | 25 | RSAES-OAEP, RSASSA-PSS, ECDSA, EdDSA, Ed25519, Ed448 |
-| `approved` | 240 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
+| `recommended` | 3 | Curve25519, Curve448, TLS13-HKDF |
+| `approved` | 93 | RSAES-OAEP, KAS1, KAS2, RSASSA-PSS, RSASSA-PKCS1, ECDSA |
 | `conditional` | 12 | brainpoolP256r1, brainpoolP384r1, brainpoolP512r1, secp256k1, brainpoolP224r1, brainpoolP320r1 |
-| `non-approved` | 128 | BN-P256, BN-P638, SM2-P256, ristretto255, decaf448, BLS12-381 |
-| `deprecated` | 19 | RSASSA-PKCS1, DSA, cdx:TLS1-PRF, MD6, CBC-MAC, CRYSTALS-Kyber |
-| `disallowed` | 62 | RSAES-PKCS1, cdx:RSA-X931, brainpoolP160r1, brainpoolP192r1, brainpoolP160t1, brainpoolP192t1 |
+| `non-approved` | 298 | DLIES, ECIES, SM2, SM9, GOSTR3410, GOSTR3410-2012 |
+| `deprecated` | 21 | Ed25519, cdx:Ed25519ph, cdx:Ed25519ctx, cdx:TLS1-PRF, Edwards25519, MD6 |
+| `disallowed` | 64 | RSAES-PKCS1, DSA, cdx:RSA-X931, brainpoolP160r1, brainpoolP192r1, brainpoolP160t1 |
 | `broken` | 12 | MD5, MD4, MD2, SIKE, Rainbow, GeMSS |
-| no entry-level status | 72 | cdx:PBMAC1, cdx:X3DH, cdx:J-PAKE, cdx:WOTSP, cdx:IKE_PRF_DERIVE, cdx:IKE1_PRF_DERIVE |
+| no entry-level status | 76 | cdx:PBMAC1, cdx:X3DH, cdx:J-PAKE, cdx:WOTSP, cdx:IKE_PRF_DERIVE, cdx:IKE1_PRF_DERIVE |
 
 In addition, 94 naming-alternative entries (`cdx:`, `spdx:`, no-dash and SECG/X9.62 spellings) carry
 `patternStatus: deprecated` (pattern canonicity — separate from security posture).
@@ -130,9 +130,9 @@ still resolved. The patterns of `SpdxCoverageTest` and `CycloneDxCurveCoverageTe
 sections and not repeated here.
 
 <!-- AUTOGEN:BEGIN tested-instance-patterns -->
-354 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
+377 patterns, extracted from the test sources by `scripts/autogen_derived.py`.
 
-### Symmetric Ciphers (106 patterns)
+### Symmetric Ciphers (108 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -146,6 +146,7 @@ sections and not repeated here.
 | `3GPP-XOR` | `3GPP-XOR` |
 | `3Way` | `3Way` |
 | `AES-128-CBC` | `AES` |
+| `AES-128-CBC-CS1` | `AES` |
 | `AES-128-GCM` | `AES` |
 | `AES-128-GMAC` | `AES` |
 | `AES-256-ECB` | `AES` |
@@ -153,6 +154,7 @@ sections and not repeated here.
 | `AES-256-GCM-SIV` | `AES` |
 | `AES-999-GCM` | `AES` |
 | `AES-FF1-10` | `AES-FF1` |
+| `AES-FF3` | `AES-FF3` |
 | `AES-FF3-1-10` | `AES-FF3-1` |
 | `AES-KW-128` | `AES-KW` |
 | `AES-KWP-128` | `AES-KWP` |
@@ -243,7 +245,7 @@ sections and not repeated here.
 | `ZipCrypt` | `ZipCrypt` |
 | `f8` | `f8` |
 
-### Hash Functions and Checksums (53 patterns)
+### Hash Functions and Checksums (55 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -275,6 +277,8 @@ sections and not repeated here.
 | `RIPEMD-160` | `RIPEMD` |
 | `SHA-1` | `SHA` |
 | `SHA-224` | `SHA` |
+| `SHA-512/224` | `SHA` |
+| `SHA-512/256` | `SHA` |
 | `SHA1` | `SHA1` |
 | `SHA224` | `SHA224` |
 | `SHA256` | `SHA256` |
@@ -301,7 +305,7 @@ sections and not repeated here.
 | `cSHAKE128-256` | `cSHAKE128` |
 | `cSHAKE256-256` | `cSHAKE256` |
 
-### Message Authentication Codes (22 patterns)
+### Message Authentication Codes (23 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -316,6 +320,7 @@ sections and not repeated here.
 | `HMAC-MD5` | `HMAC` |
 | `HMAC-SHA-224` | `HMAC` |
 | `HMAC-SHA-256` | `HMAC` |
+| `HMAC-SHA-512/224` | `HMAC` |
 | `HMACSHA1` | `HMACSHA1` |
 | `HMACSHA256` | `HMACSHA256` |
 | `HMACSHA384` | `HMACSHA384` |
@@ -328,7 +333,7 @@ sections and not repeated here.
 | `Poly1305-AES` | `Poly1305` |
 | `UMAC-128` | `UMAC` |
 
-### Asymmetric Cryptography (48 patterns)
+### Asymmetric Cryptography (55 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -347,11 +352,17 @@ sections and not repeated here.
 | `EdDSA-Ed25519` | `EdDSA` |
 | `ElGamal-2048` | `ElGamal` |
 | `FFDH-ffdhe3072` | `FFDH` |
+| `FFDH-modp1024` | `FFDH` |
+| `FFDH-modp2048` | `FFDH` |
+| `FFDH-modp2048s256` | `FFDH` |
 | `GOSTR3410` | `GOSTR3410` |
 | `GOSTR3410-2012` | `GOSTR3410-2012` |
 | `GOSTR3410-2012-256` | `GOSTR3410-2012` |
 | `GOSTR3410-2012-512` | `GOSTR3410-2012` |
 | `HPKE-test-test-test` | `HPKE` |
+| `HSS` | `HSS` |
+| `KAS1` | `KAS1` |
+| `KAS2` | `KAS2` |
 | `LMOTS-test` | `LMOTS` |
 | `LMS-test` | `LMS` |
 | `LUC-2048` | `LUC` |
@@ -361,6 +372,7 @@ sections and not repeated here.
 | `NTRUEncrypt-test` | `NTRUEncrypt` |
 | `OPAQUE-3DH` | `OPAQUE-3DH` |
 | `RSA-OAEP-3072` | `RSAES-OAEP` |
+| `RSA-PKCS1-1.5` | `RSAES-PKCS1` |
 | `RSA-PSS-2048` | `RSASSA-PSS` |
 | `RSAES-OAEP-3072` | `RSAES-OAEP` |
 | `RSAES-PKCS1-2048` | `RSAES-PKCS1` |
@@ -444,7 +456,7 @@ sections and not repeated here.
 | `qTESLA` | `qTESLA` |
 | `sntrup761` | `sntrup761` |
 
-### Key Derivation and Password Hashing (32 patterns)
+### Key Derivation and Password Hashing (38 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -455,6 +467,7 @@ sections and not repeated here.
 | `Argon2id` | `Argon2id` |
 | `Argon2id-19456-2-1-16-0-0-32` | `Argon2id` |
 | `CatKDF-KMAC` | `CatKDF` |
+| `HKDF-SHA-1` | `HKDF` |
 | `HKDF-SHA-256` | `HKDF` |
 | `IKEv2-PRF-SHA-256` | `IKEv2-PRF` |
 | `KeyCombine` | `KeyCombine` |
@@ -466,9 +479,14 @@ sections and not repeated here.
 | `PBES2-PBKDF2-AES` | `PBES2` |
 | `PBKDF1-SHA-256` | `PBKDF1` |
 | `PBKDF2-SHA-256` | `PBKDF2` |
+| `PBKDF2-SHA3-256` | `PBKDF2` |
+| `SP800-108-Counter-CMAC-3DES` | `SP800-108` |
+| `SP800-108-Counter-HMAC-SHA-256` | `SP800-108` |
 | `SP800-108-CounterKDF-HMAC` | `SP800-108` |
 | `SP800-108-CounterKDF-HMAC-SHA-256-256` | `SP800-108` |
+| `SP800-56C-OneStep-KMAC128` | `SP800-56C` |
 | `SP800-56C-OneStep-SHA-256` | `SP800-56C` |
+| `SP800-56C-TwoStep-CMAC-AES` | `SP800-56C` |
 | `SP800-56C-TwoStep-CounterKDF-HMAC-SHA-256-256` | `SP800-56C` |
 | `SP800_108_Counter` | `SP800-108` |
 | `SSH-KDF-SHA-256` | `SSH-KDF` |
@@ -481,7 +499,7 @@ sections and not repeated here.
 | `yescrypt` | `yescrypt` |
 | `yescrypt-14-8-1-0` | `yescrypt` |
 
-### Random Number Generators (27 patterns)
+### Random Number Generators (32 patterns)
 
 | Pattern | Entry |
 |---------|-------|
@@ -500,9 +518,14 @@ sections and not repeated here.
 | `LCG` | `LCG` |
 | `MT19937` | `MT19937` |
 | `PCG` | `PCG` |
+| `RBG1` | `RBG1` |
+| `RBG2` | `RBG2` |
+| `RBG3` | `RBG3` |
+| `RBGC` | `RBGC` |
 | `RC4-PRNG` | `RC4-PRNG` |
 | `RDRAND` | `RDRAND` |
 | `RDSEED` | `RDSEED` |
+| `SP800-90B` | `SP800-90B` |
 | `SplitMix64` | `SplitMix64` |
 | `TPM_RNG` | `TPM_RNG` |
 | `Xoroshiro` | `Xoroshiro` |

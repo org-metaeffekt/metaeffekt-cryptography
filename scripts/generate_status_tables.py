@@ -115,6 +115,9 @@ def normalise_md_status(text: str) -> dict:
     # Transitional
     elif "🔜" in text:
         result["status"] = "transitional"
+    # Not approved (no status assigned in the catalogue of the authority)
+    elif text.startswith("⊘"):
+        result["status"] = "non-approved"
     # Deprecated (various forms)
     elif "❌" in text:
         result["status"] = "deprecated"
@@ -263,10 +266,11 @@ def get_yaml_authority_status(entry: dict, authority: str) -> dict:
     """Extract authority status from a YAML entry at the top level.
     Returns dict with: status, source, until, note
     """
-    result = {"status": None, "source": None, "until": None, "note": None}
+    result = {"status": None, "source": None, "until": None, "note": None, "term": None}
     auths = entry.get("authorities", {})
     if auths and authority in auths:
         auth_data = auths[authority]
+        result["term"] = auth_data.get("term")
         result["status"] = auth_data.get("status")
         result["source"] = auth_data.get("source")
         result["until"] = str(auth_data.get("until", "")) if auth_data.get("until") else None
@@ -287,10 +291,11 @@ def get_yaml_param_status(entry: dict, authority: str, param_value: str,
         if param_name and param.get("name") != param_name:
             continue
         for val in param.get("values", []):
-            if val.get("value") == param_value:
+            if str(val.get("value")) == str(param_value):
                 auths = val.get("authorities", {})
                 if authority in auths:
                     auth_data = auths[authority]
+                    result["term"] = auth_data.get("term")
                     result["status"] = auth_data.get("status")
                     result["source"] = auth_data.get("source")
                     result["until"] = str(auth_data.get("until", "")) if auth_data.get("until") else None
@@ -308,6 +313,39 @@ def get_yaml_param_status(entry: dict, authority: str, param_value: str,
                 return result
 
     return result
+
+
+def get_curve_status(yaml_entries: dict, authority: str, curve: str) -> dict:
+    """Extract authority status of a named curve from the curve registry (cr-ecc-curves.yaml): the curve entry
+    itself, the target of a redirect entry (preferredPattern), or the value of a curve family (P-256 is the
+    value 256 of the entry P).
+    Returns dict with: status, source, until, note (or all-None if not found).
+    """
+    result = {"status": None, "source": None, "until": None, "note": None, "term": None}
+    entry = yaml_entries.get(curve)
+    if entry is not None and str(entry.get("category", "")).startswith("curve/"):
+        own = get_yaml_authority_status(entry, authority)
+        if own["status"] is not None or own["note"]:
+            return own
+        target = entry.get("preferredPattern")
+        if target and target != curve:
+            return get_curve_status(yaml_entries, authority, target)
+        return result
+    family, _, value = curve.rpartition("-")
+    entry = yaml_entries.get(family)
+    if entry is not None and str(entry.get("category", "")).startswith("curve/"):
+        return get_yaml_param_status(entry, authority, value)
+    return result
+
+
+def _is_curve_param(entry: dict, param_name: str) -> bool:
+    """True if the named parameter of the entry is curve-typed (resolved through the curve registry)."""
+    return any(p.get("name") == param_name and p.get("type") == "curve" for p in entry.get("parameters", []))
+
+
+# Context key: the row stands for several entries (e.g. EdDSA-[Ed25519|Ed448]); their entry-level postures
+# replace the posture of the family entry.
+ENTRIES_KEY = "__entries__"
 
 
 # ---------------------------------------------------------------------------
@@ -374,27 +412,30 @@ PATTERN_MAP = {
     "RSAES-OAEP-[3072\\|4096]-[SHA-256\\|SHA-512]-MGF1": ("RSAES-OAEP", {"keyLength": "3072"}),
     "RSAES-OAEP-2048-*": ("RSAES-OAEP", {"keyLength": "2048"}),
     "RSAES-PKCS1-[2048\\|3072\\|4096]": ("RSAES-PKCS1", None),
-    "ECIES-[P-256\\|P-384\\|P-521]-*": ("ECIES", None),
+    "ECIES-[P-256\\|P-384\\|P-521]-*": ("ECIES", {"ellipticCurve": ["P-256", "P-384", "P-521"]}),
     # ML-KEM
     "ML-KEM-512": ("ML-KEM", {"parameterSet": "512"}),
     "ML-KEM-768": ("ML-KEM", {"parameterSet": "768"}),
     "ML-KEM-1024": ("ML-KEM", {"parameterSet": "1024"}),
     # Section 5: Key Agreement
     "ECDH-P-384": ("ECDH", {"ellipticCurve": "P-384"}),
-    "ECDH-[P-256\\|P-521]": ("ECDH", {"ellipticCurve": "P-256"}),
-    "ECDH-[brainpoolP256r1\\|brainpoolP384r1\\|brainpoolP512r1]": ("ECDH", {"ellipticCurve": "brainpoolP256r1"}),
-    "ECDH-[Curve25519\\|X25519]": ("ECDH", {"ellipticCurve": "Curve25519"}),
-    "ECDH-[Curve448\\|X448]": ("ECDH", {"ellipticCurve": "Curve448"}),
+    "ECDH-P-256": ("ECDH", {"ellipticCurve": "P-256"}),
+    "ECDH-P-521": ("ECDH", {"ellipticCurve": "P-521"}),
+    "ECDH-[brainpoolP256r1\\|brainpoolP384r1\\|brainpoolP512r1]": ("ECDH", {"ellipticCurve": ["brainpoolP256r1", "brainpoolP384r1", "brainpoolP512r1"]}),
+    "ECDH-[Curve25519\\|X25519]": ("ECDH", {"ellipticCurve": ["Curve25519", "X25519"]}),
+    "ECDH-[Curve448\\|X448]": ("ECDH", {"ellipticCurve": ["Curve448", "X448"]}),
     "FFDH-[ffdhe3072\\|ffdhe4096\\|ffdhe6144\\|ffdhe8192]": ("FFDH", {"group": "ffdhe3072"}),
     "FFDH-ffdhe2048": ("FFDH", {"group": "ffdhe2048"}),
-    "FFDH-[1024\\|1536]": ("FFDH", None),
-    "ECDH-secp256k1": ("ECDH", None),
+    "FFDH-[1024\\|1536]": ("FFDH", {"group": ["modp1024", "modp1536"]}),
+    "ECDH-secp256k1": ("ECDH", {"ellipticCurve": "secp256k1"}),
     # Section 6: Signatures
     "ECDSA-P-384-SHA-384": ("ECDSA", {"ellipticCurve": "P-384", "hashAlgorithm": "SHA-384"}),
-    "ECDSA-[P-256\\|P-521]-[SHA-256\\|SHA-384\\|SHA-512]": ("ECDSA", {"ellipticCurve": "P-256"}),
+    "ECDSA-P-256-[SHA-256\\|SHA-384\\|SHA-512]": ("ECDSA", {"ellipticCurve": "P-256"}),
+    "ECDSA-P-521-[SHA-256\\|SHA-384\\|SHA-512]": ("ECDSA", {"ellipticCurve": "P-521"}),
     "ECDSA-P-384-[SHA-256\\|SHA-512]": ("ECDSA", {"ellipticCurve": "P-384"}),
-    "ECDSA-[brainpoolP256r1\\|brainpoolP384r1\\|brainpoolP512r1]-*": ("ECDSA", {"ellipticCurve": "brainpoolP256r1"}),
-    "EdDSA-[Ed25519\\|Ed448]": ("EdDSA", None),
+    "ECDSA-[brainpoolP256r1\\|brainpoolP384r1\\|brainpoolP512r1]-*": ("ECDSA", {"ellipticCurve": ["brainpoolP256r1", "brainpoolP384r1", "brainpoolP512r1"]}),
+    "EdDSA-Ed25519": ("EdDSA", {ENTRIES_KEY: ["Ed25519"]}),
+    "EdDSA-Ed448": ("EdDSA", {ENTRIES_KEY: ["Ed448"]}),
     "RSASSA-PSS-[3072\\|4096\\|7680\\|15360]-SHA-384-*": ("RSASSA-PSS", {"keyLength": "3072"}),
     "RSASSA-PSS-[3072\\|4096\\|7680\\|15360]-[SHA-256\\|SHA-512]-*": ("RSASSA-PSS", {"keyLength": "3072"}),
     "RSASSA-PSS-2048-[SHA-256\\|SHA-384\\|SHA-512]-*": ("RSASSA-PSS", {"keyLength": "2048"}),
@@ -519,7 +560,8 @@ def match_pattern_to_yaml(pattern: str, yaml_entries: dict) -> tuple:
 # Get effective YAML status (entry-level + parameter-level)
 # ---------------------------------------------------------------------------
 
-def get_effective_yaml_status(entry: dict, authority: str, param_ctx: dict = None) -> dict:
+def get_effective_yaml_status(entry: dict, authority: str, param_ctx: dict = None,
+                              yaml_entries: dict = None) -> dict:
     """Get the effective status for an authority, considering both entry-level
     and parameter-level authorities.
 
@@ -537,8 +579,31 @@ def get_effective_yaml_status(entry: dict, authority: str, param_ctx: dict = Non
 
     # Check each parameter value; take the most restrictive
     effective = dict(entry_auth)
+    mixed = set()
     for param_name, param_value in param_ctx.items():
-        param_auth = get_yaml_param_status(entry, authority, param_value, param_name)
+        # A row may name several alternatives ([P-256|P-521]): the most restrictive one decides
+        alternatives = param_value if isinstance(param_value, list) else [param_value]
+        param_auth = {"status": None}
+        seen = set()
+        for alternative in alternatives:
+            if param_name == ENTRIES_KEY:
+                auth = get_yaml_authority_status(yaml_entries[alternative], authority)
+            else:
+                auth = get_yaml_param_status(entry, authority, alternative, param_name)
+                # Curve-typed parameter: an inline value overrides, otherwise the curve registry decides
+                if auth["status"] is None and yaml_entries is not None and _is_curve_param(entry, param_name):
+                    auth = get_curve_status(yaml_entries, authority, alternative)
+            if auth["status"] is None:
+                continue
+            seen.add(auth["status"])
+            if _more_restrictive(param_auth["status"], auth["status"]) != param_auth["status"]:
+                param_auth = auth
+        if len(seen) > 1:
+            mixed |= seen
+        if param_name == ENTRIES_KEY:
+            if param_auth["status"] is not None:
+                effective = dict(param_auth)
+            continue
         if param_auth["status"] is not None:
             if effective["status"] is None:
                 effective = dict(param_auth)
@@ -549,6 +614,9 @@ def get_effective_yaml_status(entry: dict, authority: str, param_ctx: dict = Non
                     # Parameter is more restrictive — use its full record
                     effective = dict(param_auth)
 
+    if mixed:
+        # the alternatives of the row do not share one status; the row should be split
+        effective["mixed"] = sorted(mixed)
     return effective
 
 
@@ -643,9 +711,10 @@ _RESTRICTIVENESS = {
     "approved": 2,
     "conditional": 3,
     "transitional": 4,
-    "deprecated": 5,
-    "disallowed": 6,
-    "broken": 7,
+    "non-approved": 5,
+    "deprecated": 6,
+    "disallowed": 7,
+    "broken": 8,
 }
 
 
@@ -705,6 +774,7 @@ def format_authority_cell(auth_data: dict) -> str:
         "recommended": "✅",
         "conditional": "⚠",
         "transitional": "🔜",
+        "non-approved": "⊘",
         "deprecated": "❌",
         "disallowed": "🚫",
         "broken": "🚫",
@@ -715,10 +785,15 @@ def format_authority_cell(auth_data: dict) -> str:
         "recommended": "Recommended",
         "conditional": "Conditional",
         "transitional": "Transitional",
+        "non-approved": "Not approved",
         "deprecated": "Deprecated",
         "disallowed": "Disallowed",
         "broken": "Broken",
     }
+
+    if auth_data.get("term") or status == "non-approved":
+        schedule = re.search(r"NIST transition schedule of \d{4}-\d{2}-\d{2}: ([^.]+)\.", note)
+        note = schedule.group(1) if schedule else ""
 
     sym = symbols.get(status, "?")
     label = labels.get(status, status)
@@ -740,6 +815,23 @@ def format_authority_cell(auth_data: dict) -> str:
     return " ".join(parts)
 
 
+def patch_authority_cell(old_cell: str, auth_data: dict, authority: str) -> str:
+    """The cell for an authority record. A cell that already states the registry status is kept with its
+    hand-written qualifier, unless the record carries a transition schedule the cell does not show. When the
+    status changes to a positive one and the record has no qualifier, the source qualifier of the old cell
+    is kept."""
+    new_cell = format_authority_cell(auth_data)
+    schedule = "(" in new_cell and bool(auth_data.get("term"))
+    is_match, _ = compare_status(normalise_md_status(old_cell), auth_data, authority)
+    if is_match and not (schedule and new_cell.split("(", 1)[1] not in old_cell):
+        return old_cell
+    qualifier = re.search(r"\(([^()]*)\)\s*$", old_cell)
+    if qualifier and "(" not in new_cell and "131A Rev 2" not in qualifier.group(1) \
+            and auth_data.get("status") in ("mandatory", "recommended", "approved", "conditional"):
+        return f"{new_cell} ({qualifier.group(1)})"
+    return new_cell
+
+
 # ---------------------------------------------------------------------------
 # Resolve effective authority status for a pattern (entry + params)
 # ---------------------------------------------------------------------------
@@ -757,7 +849,7 @@ def resolve_authority_for_pattern(
     if yaml_entry is None:
         return {"status": None, "source": None, "until": None, "note": None}
 
-    return get_effective_yaml_status(yaml_entry, authority, param_ctx)
+    return get_effective_yaml_status(yaml_entry, authority, param_ctx, yaml_entries)
 
 
 # ---------------------------------------------------------------------------
@@ -883,11 +975,11 @@ def run_generate(md_path: Path, yaml_entries: dict) -> str:
             # Build new cells list (copy of original, then patch authority cols)
             new_cells = list(cells)
             if nist_col is not None and nist_col < len(new_cells):
-                new_cells[nist_col] = format_authority_cell(yaml_nist)
+                new_cells[nist_col] = patch_authority_cell(new_cells[nist_col], yaml_nist, "NIST")
             if bsi_col is not None and bsi_col < len(new_cells):
-                new_cells[bsi_col] = format_authority_cell(yaml_bsi)
+                new_cells[bsi_col] = patch_authority_cell(new_cells[bsi_col], yaml_bsi, "BSI")
             if cnsa_col is not None and cnsa_col < len(new_cells):
-                new_cells[cnsa_col] = format_authority_cell(yaml_cnsa)
+                new_cells[cnsa_col] = patch_authority_cell(new_cells[cnsa_col], yaml_cnsa, "CNSA")
 
             # Reconstruct the markdown row, keeping escaped pipes in cells
             new_line = "| " + " | ".join(new_cells) + " |"
@@ -952,6 +1044,7 @@ def run_check():
     not_found_in_yaml = []
     checked_yaml_ids = set()
     discrepancies = []
+    mixed_rows = []
 
     # Sections/subsections to skip (reference tables, not per-algorithm status)
     skip_sections = {
@@ -1005,9 +1098,12 @@ def run_check():
         checked_yaml_ids.add(yaml_id)
 
         # Get YAML authority data (entry + param level)
-        yaml_nist = get_effective_yaml_status(yaml_entry, "nist", param_ctx)
-        yaml_bsi = get_effective_yaml_status(yaml_entry, "bsi", param_ctx)
-        yaml_cnsa = get_effective_yaml_status(yaml_entry, "cnsa", param_ctx)
+        yaml_nist = get_effective_yaml_status(yaml_entry, "nist", param_ctx, yaml_entries)
+        yaml_bsi = get_effective_yaml_status(yaml_entry, "bsi", param_ctx, yaml_entries)
+        yaml_cnsa = get_effective_yaml_status(yaml_entry, "cnsa", param_ctx, yaml_entries)
+        for auth_name, yaml_auth in (("NIST", yaml_nist), ("BSI", yaml_bsi), ("CNSA", yaml_cnsa)):
+            if yaml_auth.get("mixed"):
+                mixed_rows.append((pattern, auth_name, yaml_auth["mixed"]))
 
         # Normalise markdown statuses
         md_nist = normalise_md_status(row.get("nist_raw", ""))
@@ -1125,6 +1221,14 @@ def run_check():
         print("-" * 72)
         for eid, src in sorted(unreferenced):
             print(f"  {eid:40s}  [{src}]")
+        print()
+
+    if mixed_rows:
+        print("-" * 72)
+        print(f"ROWS WHOSE ALTERNATIVES DO NOT SHARE ONE STATUS ({len(mixed_rows)}); the most restrictive is used")
+        print("-" * 72)
+        for pattern, auth_name, statuses in mixed_rows:
+            print(f"  {pattern:60s}  {auth_name}: {', '.join(statuses)}")
         print()
 
     print("=" * 72)

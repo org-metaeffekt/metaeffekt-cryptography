@@ -13,3 +13,5 @@ scripts/.iana-cache/
 scripts/__pycache__/
 
 /.scratch/
+/sources/nist/crypto-status.json
+/sources/nist/crypto-status.schema.json

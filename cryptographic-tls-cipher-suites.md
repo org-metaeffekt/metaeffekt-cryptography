@@ -741,16 +741,6 @@ For TLS key/signature generation, an RNG of class **DRG.3, DRG.4, DRT.1, PTG.3, 
 <!-- AUTOGEN:BEGIN tls-nist-13-2-1 -->
 | Cipher suite | IANA | Spec | Available in |
 |:---|:---|:---|:---|
-| `TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA` | `0xC0,0x09` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA` | `0xC0,0x0A` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256` | `0xC0,0x23` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384` | `0xC0,0x24` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256` | `0xC0,0x2B` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384` | `0xC0,0x2C` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_128_CCM` | `0xC0,0xAC` | RFC 7251 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_256_CCM` | `0xC0,0xAD` | RFC 7251 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8` | `0xC0,0xAE` | RFC 7251 | TLS 1.2 |
-| `TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8` | `0xC0,0xAF` | RFC 7251 | TLS 1.2 |
 <!-- AUTOGEN:END tls-nist-13-2-1 -->
 
 #### 13.2.2 RSA Server Certificate
@@ -758,22 +748,6 @@ For TLS key/signature generation, an RNG of class **DRG.3, DRG.4, DRT.1, PTG.3, 
 <!-- AUTOGEN:BEGIN tls-nist-13-2-2 -->
 | Cipher suite | IANA | Spec | Available in |
 |:---|:---|:---|:---|
-| `TLS_DHE_RSA_WITH_AES_128_CBC_SHA` | `0x00,0x33` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DHE_RSA_WITH_AES_256_CBC_SHA` | `0x00,0x39` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DHE_RSA_WITH_AES_128_CBC_SHA256` | `0x00,0x67` | RFC 5246 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_256_CBC_SHA256` | `0x00,0x6B` | RFC 5246 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_128_GCM_SHA256` | `0x00,0x9E` | RFC 5288 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_256_GCM_SHA384` | `0x00,0x9F` | RFC 5288 | TLS 1.2 |
-| `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA` | `0xC0,0x13` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA` | `0xC0,0x14` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256` | `0xC0,0x27` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384` | `0xC0,0x28` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256` | `0xC0,0x2F` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384` | `0xC0,0x30` | RFC 5289 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_128_CCM` | `0xC0,0x9E` | RFC 6655 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_256_CCM` | `0xC0,0x9F` | RFC 6655 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_128_CCM_8` | `0xC0,0xA2` | RFC 6655 | TLS 1.2 |
-| `TLS_DHE_RSA_WITH_AES_256_CCM_8` | `0xC0,0xA3` | RFC 6655 | TLS 1.2 |
 <!-- AUTOGEN:END tls-nist-13-2-2 -->
 
 #### 13.2.3 DSA Server Certificate
@@ -781,12 +755,6 @@ For TLS key/signature generation, an RNG of class **DRG.3, DRG.4, DRT.1, PTG.3, 
 <!-- AUTOGEN:BEGIN tls-nist-13-2-3 -->
 | Cipher suite | IANA | Spec | Available in |
 |:---|:---|:---|:---|
-| `TLS_DHE_DSS_WITH_AES_128_CBC_SHA` | `0x00,0x32` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DHE_DSS_WITH_AES_256_CBC_SHA` | `0x00,0x38` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DHE_DSS_WITH_AES_128_CBC_SHA256` | `0x00,0x40` | RFC 5246 | TLS 1.2 |
-| `TLS_DHE_DSS_WITH_AES_256_CBC_SHA256` | `0x00,0x6A` | RFC 5246 | TLS 1.2 |
-| `TLS_DHE_DSS_WITH_AES_128_GCM_SHA256` | `0x00,0xA2` | RFC 5288 | TLS 1.2 |
-| `TLS_DHE_DSS_WITH_AES_256_GCM_SHA384` | `0x00,0xA3` | RFC 5288 | TLS 1.2 |
 <!-- AUTOGEN:END tls-nist-13-2-3 -->
 
 #### 13.2.4 DH Server Certificate (DSA- or RSA-signed)
@@ -796,18 +764,6 @@ For TLS key/signature generation, an RNG of class **DRG.3, DRG.4, DRT.1, PTG.3, 
 <!-- AUTOGEN:BEGIN tls-nist-13-2-4 -->
 | Cipher suite | IANA | Spec | Available in |
 |:---|:---|:---|:---|
-| `TLS_DH_DSS_WITH_AES_128_CBC_SHA` | `0x00,0x30` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DH_RSA_WITH_AES_128_CBC_SHA` | `0x00,0x31` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DH_DSS_WITH_AES_256_CBC_SHA` | `0x00,0x36` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DH_RSA_WITH_AES_256_CBC_SHA` | `0x00,0x37` | RFC 5246 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_DH_DSS_WITH_AES_128_CBC_SHA256` | `0x00,0x3E` | RFC 5246 | TLS 1.2 |
-| `TLS_DH_RSA_WITH_AES_128_CBC_SHA256` | `0x00,0x3F` | RFC 5246 | TLS 1.2 |
-| `TLS_DH_DSS_WITH_AES_256_CBC_SHA256` | `0x00,0x68` | RFC 5246 | TLS 1.2 |
-| `TLS_DH_RSA_WITH_AES_256_CBC_SHA256` | `0x00,0x69` | RFC 5246 | TLS 1.2 |
-| `TLS_DH_RSA_WITH_AES_128_GCM_SHA256` | `0x00,0xA0` | RFC 5288 | TLS 1.2 |
-| `TLS_DH_RSA_WITH_AES_256_GCM_SHA384` | `0x00,0xA1` | RFC 5288 | TLS 1.2 |
-| `TLS_DH_DSS_WITH_AES_128_GCM_SHA256` | `0x00,0xA4` | RFC 5288 | TLS 1.2 |
-| `TLS_DH_DSS_WITH_AES_256_GCM_SHA384` | `0x00,0xA5` | RFC 5288 | TLS 1.2 |
 <!-- AUTOGEN:END tls-nist-13-2-4 -->
 
 #### 13.2.5 ECDH Server Certificate (ECDSA- or RSA-signed)
@@ -817,18 +773,6 @@ For TLS key/signature generation, an RNG of class **DRG.3, DRG.4, DRT.1, PTG.3, 
 <!-- AUTOGEN:BEGIN tls-nist-13-2-5 -->
 | Cipher suite | IANA | Spec | Available in |
 |:---|:---|:---|:---|
-| `TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA` | `0xC0,0x04` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA` | `0xC0,0x05` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDH_RSA_WITH_AES_128_CBC_SHA` | `0xC0,0x0E` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDH_RSA_WITH_AES_256_CBC_SHA` | `0xC0,0x0F` | RFC 8422 | TLS 1.0 / 1.1 / 1.2 (interop only) |
-| `TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256` | `0xC0,0x25` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384` | `0xC0,0x26` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256` | `0xC0,0x29` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384` | `0xC0,0x2A` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256` | `0xC0,0x2D` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384` | `0xC0,0x2E` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256` | `0xC0,0x31` | RFC 5289 | TLS 1.2 |
-| `TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384` | `0xC0,0x32` | RFC 5289 | TLS 1.2 |
 <!-- AUTOGEN:END tls-nist-13-2-5 -->
 
 ### 13.3 TLS 1.3 Cipher Suites (SP 800-52r2 §3.3.1.2)
@@ -836,10 +780,6 @@ For TLS key/signature generation, an RNG of class **DRG.3, DRG.4, DRT.1, PTG.3, 
 <!-- AUTOGEN:BEGIN tls-nist-13-3 -->
 | Cipher suite | IANA | Spec | Available in |
 |:---|:---|:---|:---|
-| `TLS_AES_128_GCM_SHA256` | `0x13,0x01` | RFC-ietf-tls-rfc8446bis-13 | TLS 1.3 |
-| `TLS_AES_256_GCM_SHA384` | `0x13,0x02` | RFC-ietf-tls-rfc8446bis-13 | TLS 1.3 |
-| `TLS_AES_128_CCM_SHA256` | `0x13,0x04` | RFC-ietf-tls-rfc8446bis-13 | TLS 1.3 |
-| `TLS_AES_128_CCM_8_SHA256` | `0x13,0x05` | RFC-ietf-tls-rfc8446bis-13 | TLS 1.3 |
 <!-- AUTOGEN:END tls-nist-13-3 -->
 
 > **Compatibility:** TLS 1.3 cipher suites work with RSA and ECDSA server certificates; DSA and DH certificates are **not supported** by TLS 1.3. They may also be used with pre-shared keys per Appendix C.
@@ -933,5 +873,5 @@ This section condenses the per-suite recommendations from §12 (BSI) and §13 (N
 
 | Document | Edition | Date | Status |
 |:---|:---|:---|:---|
-| NIST SP 800-52 Rev 2 | Rev 2 | August 2019 | Current — no Rev 3 announced. Pre-PQC; quantum-safe migration covered separately by NIST IR 8547. |
+| NIST SP 800-52 Rev 2 | Rev 2 | August 2019 | Current — no Rev 3 announced. Pre-PQC; the migration is covered separately by the NIST transition schedule of 2026-12-30. |
 | BSI TR-02102-2 | v2026-01 | 2026-01-27 | Current — annual revision cycle. Next expected v2027-01 (~Jan 2027). |

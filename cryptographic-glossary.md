@@ -19,6 +19,9 @@ The international standards body responsible for mobile telecommunications proto
 
 ## A
 
+**Acceptable (NIST)**
+The term of the NIST transition schedule for an algorithm, parameter or use that may be used without restriction in time. This repository shows it as the status *approved*. See also *Deprecated (NIST)*, *Disallowed (NIST)* and *Legacy Use (NIST)*.
+
 **ACVP — Automated Cryptographic Validation Protocol**
 A NIST testing service that automatically checks whether a cryptographic software implementation produces the correct outputs for a given set of inputs. Think of it as a standardised exam for crypto code.
 
@@ -223,7 +226,7 @@ A 2012 attack that exploits TLS-level compression to recover secrets such as ses
 The Linux kernel's term for its ChaCha20-based generator instances: a base CRNG is seeded from the kernel entropy pool and per-CPU CRNGs are reseeded from it. Functionally a CSPRNG.
 
 **CRQC — Cryptographically Relevant Quantum Computer**
-A quantum computer powerful enough to run Shor's algorithm against deployed public-key cryptographic parameters (e.g., factor 2048-bit RSA, compute discrete logarithms on P-256). No CRQC exists as of 2026. The "harvest now, decrypt later" threat assumes adversaries collect ciphertext today for future decryption once a CRQC becomes available. NIST IR 8547 uses this term to frame the PQC migration urgency.
+A quantum computer powerful enough to run Shor's algorithm against deployed public-key cryptographic parameters (e.g., factor 2048-bit RSA, compute discrete logarithms on P-256). No CRQC exists as of 2026. The "harvest now, decrypt later" threat assumes adversaries collect ciphertext today for future decryption once a CRQC becomes available. NIST's transition guidance uses this term to frame the PQC migration urgency; the USG joint statement of 2026-12-30 adds mathematical advances as a second risk to public-key cryptography.
 
 **CROSS — Codes and Restricted Objects Signature Scheme**
 A post-quantum digital signature scheme (a NIST additional-signatures on-ramp candidate; **did not advance to Round 3** — not among the nine selected in NIST IR 8610, May 2026) based on code equivalence problems.
@@ -343,6 +346,9 @@ The private (secret) component of a KEM key pair. The holder of the decapsulatio
 **Decryption**
 The process of turning ciphertext back into readable plaintext using the correct key.
 
+**Deprecated (NIST)**
+In the NIST transition schedule: may still be used, but the user accepts some risk, and a date for *disallowed* is usually set. Example: ECDSA on P-256 is deprecated through 2027 and disallowed from 2028.
+
 **DES — Data Encryption Standard**
 A 56-bit block cipher, once the US government standard. Its short key length makes it trivially brute-forceable with modern hardware. Disallowed for all new uses.
 
@@ -366,6 +372,9 @@ A variant of DH key exchange in which one or both parties generate a fresh ephem
 
 **DOOM — Decoding One Out of Many**
 A code-based cryptanalytic technique in which an attacker is given many syndrome decoding instances sharing the same code and only needs to solve **one** of them. Reduces the effective security of code-based cryptosystems when many ciphertexts are produced under the same public key. Drives parameter selection in Classic McEliece, BIKE, and HQC.
+
+**Disallowed (NIST)**
+In the NIST transition schedule: must no longer be used to apply cryptographic protection (sign, encrypt, establish keys). Processing already protected data may continue under *Legacy Use (NIST)*.
 
 **Digest**
 Another word for the output of a hash function — a fixed-length fingerprint of a message.
@@ -822,6 +831,9 @@ The simplest class of pseudorandom number generator, based on the formula Xₙ�
 **LFSR — Linear Feedback Shift Register**
 A bit-shift register whose next-state bit is a linear (XOR) combination of selected current-state bits. LFSRs produce maximum-length sequences efficiently in hardware and underlie many stream ciphers (A5/1, E0, SNOW, ZUC) as well as the Mersenne Twister. A pure LFSR is not cryptographically secure — its output is linearly predictable from a small number of consecutive bits — so cryptographic constructions combine LFSRs with non-linear filters or feedback.
 
+**Legacy Use (NIST)**
+In the NIST transition schedule: an algorithm may be used only to process data that is already protected (verify a signature, decrypt, recompute a key), not to protect new data. It applies once applying protection is *disallowed*. The registry records it in the `processing` part of a NIST assessment, with the status *conditional*.
+
 **LESS — Linear Equivalence Signature Scheme**
 A post-quantum digital signature scheme (a NIST additional-signatures on-ramp candidate; **did not advance to Round 3** — not among the nine selected in NIST IR 8610, May 2026) based on the hardness of the Linear Code Equivalence problem.
 
@@ -950,6 +962,9 @@ A 2000–2003 European research project (IST programme) that selected a portfoli
 **NIST CSRC — NIST Computer Security Resource Center**
 The public-facing portal where NIST publishes cryptographic standards (FIPS), special publications (SP 800 series), and PQC submission packages. Algorithm submission materials and Known Answer Tests are distributed via CSRC.
 
+**NIST Cryptographic Algorithm Transitions**
+The NIST project page (<https://csrc.nist.gov/projects/crypto-transitions>) that carries the transition schedule for cryptographic algorithms and a machine-readable status catalogue (`crypto-status.json`). The schedule of 2026-12-30 supersedes the transition guidelines of SP 800-131A Rev 2 and of NIST IR 8547. A snapshot of the catalogue is kept in `sources/nist/`; the NIST assessments of the registry are checked against it.
+
 **NIST IR — NIST Internal/Interagency Report**
 A series of NIST publications providing technical analysis and status reports. In the PQC programme: **NIST IR 8545** (March 2025) is the fourth-round KEM status report that selected HQC; **NIST IR 8528** (2024) reported the first round of the additional digital-signature on-ramp (advancing 14 candidates to Round 2); and **NIST IR 8610** (14 May 2026) advanced nine signature candidates to Round 3. See **Additional Digital Signature Schemes**.
 
@@ -962,6 +977,9 @@ A US government agency that develops cryptographic standards, guidelines, and al
 **Nonce**
 A "number used once" — a random or counter value that must never be repeated for a given key. In AEAD ciphers (GCM, ChaCha20-Poly1305), reusing a nonce completely breaks security. In signatures, a random nonce is required for ECDSA (not for EdDSA, which is deterministic).
 
+**Non-approved**
+Registry status for an algorithm that an authority does not list at all: it is neither approved nor given a transition status. For NIST this means "not in the status catalogue", for example ChaCha20, Argon2id or X25519. The validator reports it as a warning.
+
 **Non-separability (Composite Signatures)**
 A security property of composite signature schemes stating that a valid composite signature cannot be split into its component signatures and used independently (i.e. a valid ML-DSA-only signature cannot be extracted from a Composite ML-DSA signature and accepted by a verifier expecting a standalone ML-DSA signature). Non-separability is achieved through a domain-separation prefix bound into the signed message. Composite ML-DSA achieves weak non-separability by binding a scheme-specific label into the pre-hashed message digest; this prevents cross-protocol replay of component signatures.
 
@@ -969,7 +987,7 @@ A security property of composite signature schemes stating that a valid composit
 The US signals intelligence and cybersecurity agency. Defines the CNSA algorithm suites (1.0, 2.0) for National Security Systems and publishes cryptographic guidance through cybersecurity advisories.
 
 **NSM — National Security Memorandum**
-A White House directive setting national security policy. NSM-10 (2022) establishes PQC migration deadlines for US government systems, requiring transition to quantum-resistant algorithms by 2035.
+A White House directive setting national security policy. NSM-10 (2022) establishes PQC migration deadlines for US government systems, requiring transition to quantum-resistant algorithms by 2035. The NIST transition schedule of 2026-12-30 sets earlier dates for all quantum-vulnerable algorithms (2028 and 2033).
 
 **NSEC3 — Next Secure Record (Type 3)**
 A DNSSEC record type (RFC 5155) that proves the non-existence of a queried domain name without revealing other zone contents. NSEC3 hashes owner names with a salted iterated SHA-1, mitigating the zone-walking weakness of plain NSEC records. Modern guidance discourages NSEC3 with high iteration counts due to amplification potential.
@@ -1413,7 +1431,7 @@ See **Authentication Tag**.
 A legacy cipher applying DES three times with either two or three independent keys. Provides approximately 112-bit effective security. Deprecated for encryption (NIST 2019), disallowed for new systems (NIST 2024). Replaced by AES.
 
 **TDEA — Triple Data Encryption Algorithm**
-The formal name for Triple DES (3DES). Three-key TDEA (3TDEA) uses three independent 56-bit keys; two-key TDEA (2TDEA) reuses the first key. Disallowed for encryption by NIST after 2023 (SP 800-131A Rev 2); decryption-only for legacy processing.
+The formal name for Triple DES (3DES). Three-key TDEA (3TDEA) uses three independent 56-bit keys; two-key TDEA (2TDEA) reuses the first key. Disallowed for encryption by NIST (since 2024 under SP 800-131A Rev 2, confirmed by the transition schedule of 2026-12-30); decryption-only for legacy processing.
 
 **TEA / XTEA — Tiny Encryption Algorithm / Extended TEA**
 Simple, compact block ciphers (64-bit block, 128-bit key) designed for constrained environments. TEA has known weaknesses (equivalent keys, related-key attacks); XTEA addresses some of these. Neither is recommended for security-critical applications.
@@ -1469,6 +1487,9 @@ The 3G mobile-network standard developed by 3GPP. Cryptographic algorithms inclu
 
 **UOV — Unbalanced Oil and Vinegar**
 A post-quantum digital signature scheme (a NIST additional-signatures on-ramp candidate; advanced to **Round 3** in May 2026, NIST IR 8610) based on multivariate polynomial equations. The "oil" and "vinegar" variables have asymmetric roles, making the trapdoor structure computationally hard to reverse.
+
+**USG Joint Statement on Post-Quantum Cryptography**
+Two statements of the US Government (ODNI, ONCD, NSA, CISA, NIST) of 2026-12-02 and 2026-12-30 that call for an accelerated migration to post-quantum cryptography. The follow-up statement names DSA, deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography as the most vulnerable algorithms, to be mitigated immediately, and asks for a quick transition of cryptography on prime-field elliptic curves other than P-384 and P-521. The registry records these tiers as recommendations on the NIST assessments.
 
 **USIM — Universal Subscriber Identity Module**
 The 3G/4G/5G evolution of the SIM card. Stores the long-term subscriber key Ki, the IMSI, and runs the AKA mutual-authentication protocol (typically MILENAGE or TUAK) with the home network. Tamper-resistant; private keys never leave the USIM.

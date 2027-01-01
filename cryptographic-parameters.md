@@ -211,7 +211,7 @@ Parameters that select among structural variants or sub-primitive choices for an
 | **Description** | Selects the block cipher used as the core of CTR_DRBG. Determines security strength, seed length, and block size. |
 | **Type** | algorithm reference |
 | **Canonical values** | `AES` `3DES` |
-| **Implementation note** | SP 800-90Ar1 CTR_DRBG: AES-256 provides 256-bit security. 3DES disallowed (SP 800-131Ar2). AES-128 provides 128-bit security. |
+| **Implementation note** | SP 800-90Ar1 CTR_DRBG: AES-256 provides 256-bit security. 3DES disallowed (SP 800-131A; NIST transition schedule of 2026-12-30). AES-128 provides 128-bit security. |
 | **Used in** | CTR_DRBG |
 
 ---
@@ -1758,7 +1758,7 @@ The effective security strength of a cryptographic operation is determined by th
     - [PDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf)
     - DOI: [10.6028/NIST.SP.800-208](https://doi.org/10.6028/NIST.SP.800-208)
 * [NIST SP 800-227](https://doi.org/10.6028/NIST.SP.800-227) — *Recommendations for Key-Encapsulation Mechanisms*, September 2025
-* [NIST IR 8547 IPD](https://doi.org/10.6028/NIST.IR.8547.ipd) — *Transition to Post-Quantum Cryptography Standards*, November 2024 (Initial Public Draft)
+* [NIST Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) — transition schedule and status catalogue of 2026-12-30; supersedes the transition guidelines of SP 800-131A Rev 2 and of NIST IR 8547 (*Transition to Post-Quantum Cryptography Standards*)
 
 ### IETF RFCs
 

@@ -90,6 +90,32 @@ required for new systems by 2025, full migration by 2030–2033 depending on the
 BSI TR-02102 sets comparable expectations for German federal systems. Organizations that discover
 their exposure only when these deadlines arrive will face an impossible remediation task.
 
+### The Schedule was pulled forward in December 2026
+
+On 2026-12-30 NIST replaced its transition schedule. The new schedule supersedes the transition
+guidelines of SP 800-131A Rev 2 and of NIST IR 8547, whose draft had set later deadlines:
+
+- ECDSA, ECDH and EdDSA on P-256 and edwards25519 (Ed25519) are deprecated now and disallowed from
+  2028.
+- RSA and Diffie-Hellman from 2048 bits, P-384, P-521 and Ed448 are acceptable through 2028,
+  deprecated from 2029 and disallowed from 2033.
+- DSA, RSA below 2048 bits and the Diffie-Hellman groups of RFC 5114 are disallowed.
+
+On the same day a joint statement of the US Government (ODNI, ONCD, NSA, CISA and NIST) followed up
+on a first statement of 2026-12-02. It says that "mathematical discoveries by US frontier SI labs
+have revealed novel findings that pose a risk to some traditional public key cryptography", so the
+urgency no longer rests on the arrival of a quantum computer alone. The statement names DSA,
+deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography
+as "the most vulnerable", to "be mitigated immediately", and asks that elliptic-curve cryptography on
+prime-field curves other than P-384 and P-521 "be quickly transitioned". It refers to Executive
+Order 14412 ("Securing the Nation Against Advanced Cryptographic Attacks", June 2026) and to an NSA
+advisory with immediate actions: inventory first, then TLS 1.3, certificates and code signing,
+updates, and containment of what cannot be upgraded.
+
+For an organization this changes the question from "when do we start" to "what do we still run".
+An inventory that can answer "where is P-256 used" or "which systems still negotiate IKE group 24"
+within hours is the first of the immediate actions the advisory lists.
+
 ---
 
 ## What a cryptographic Inventory enables
@@ -184,7 +210,7 @@ community-maintainable form. It cross-references:
 - **NIST FIPS standards** — FIPS 140-3 approved algorithms and FIPS 140-3 Implementation Guidance, key length requirements, deprecation timelines
 - **BSI TR-02102** — German federal algorithm recommendations: Part 1 (general, v2026), Part 2 (TLS, v2026-01), Part 3 (IPsec/IKEv2), Part 4 (SSH)
 - **NSA CNSA 2.0** — US national security system migration requirements
-- **NIST SP 800-131A Rev 2** — Algorithm transition timelines (post-2023 deadlines enforced)
+- **NIST transition schedule of 2026-12-30** — Algorithm transition timelines with the NIST status catalogue (SP 800-131A Rev 3; supersedes SP 800-131A Rev 2 and the IR 8547 guidelines), checked against a snapshot in `sources/nist/`
 - **NIST SP 800-57 Part 1 Rev 5** — Key management and security strength tables (Rev 6 IPD tracked)
 - **NIST SP 800-52 Rev 2** — TLS implementation guidelines for federal systems
 - **NIST SP 800-56A Rev 3** — Discrete logarithm key-agreement schemes (DH, MQV, ECDH)

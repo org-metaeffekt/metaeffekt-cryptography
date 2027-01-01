@@ -346,7 +346,8 @@ def check_composite_schema(families: list[dict]) -> bool:
         iana = (fam.get("registries") or {}).get("iana") or fam.get("iana") or {}
         # the IANA registry (table) is derived from subType, not stored — so any
         # iana-bearing entry must have a subType with a known IANA registry.
-        if iana and fam.get("subType") not in IANA_REGISTRY_BY_SUBTYPE:
+        # (`codePoints` name their registry themselves and need no subType)
+        if iana and set(iana) != {"codePoints"} and fam.get("subType") not in IANA_REGISTRY_BY_SUBTYPE:
             print(f"  FAIL  {name}: iana registration but subType {fam.get('subType')!r} has no derivable IANA registry")
             ok = False
         # iana.references[]: each entry must be a {ref[, note]} dict
@@ -1855,6 +1856,578 @@ def check_instance_test_coverage(yaml_files: list[tuple[str, dict]]) -> bool:
     return True
 
 
+# ---------------------------------------------------------------------------
+# Extended assessment and identity model (check 27)
+# ---------------------------------------------------------------------------
+
+# Keys of an authority block. `rules` is allowed on entry-level blocks only.
+AUTHORITY_BLOCK_KEYS = {"term", "status", "level", "source", "basis", "condition", "requires", "until", "useUpTo",
+                        "note", "phases", "processing", "conditions", "citations", "rules", "previous"}
+# `previous` keeps the block a revision superseded, verbatim, plus the day until which it was recorded.
+PREVIOUS_KEYS = (AUTHORITY_BLOCK_KEYS - {"previous"}) | {"recordedUntil"}
+# `processing` records the status for processing already-protected information where it cannot be derived
+# from the block's status.
+PROCESSING_KEYS = {"term", "status", "until", "phases", "note", "conditions", "citations"}
+# `term` is the authority's own word; the normalized `status` is derived from it through the authority
+# register (authorities.yaml): `status` for applying new protection, `processingStatus` for processing.
+TERM_KEYS = {"term", "label", "definition", "kindOf", "note", "status", "processingStatus", "citations"}
+CONDITION_TYPES = {"usage-limit", "conformance", "recommendation", "legacy-provenance", "note"}
+CITATION_KEYS = {"source", "section", "table", "page", "anchor", "quote"}
+RANGE_KEYS = {"gte", "gt", "lte", "lt"}
+PROPERTY_KINDS = {"named", "measured"}
+SOURCE_MATURITIES = {"final", "draft", "withdrawn", "living"}
+IANA_CODE_POINT_REGISTRIES = {"cose-alg", "jose-alg", "ikev2-encr", "ikev2-prf", "ikev2-integ", "ikev2-ke",
+                              "tls-supported-group", "tls-signature-scheme", "tls-cipher-suite"}
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SOURCE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+
+
+def _iso(value) -> "date | None":
+    from datetime import date
+    if not isinstance(value, str) or not ISO_DATE_RE.match(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _check_term(label: str, obj: dict, vocabulary: "dict | None", processing: bool) -> list[str]:
+    """`term` must belong to the authority's vocabulary and `status` must be the status the term maps to."""
+    if "term" not in obj:
+        return []
+    if not vocabulary:
+        return [f"{label}: `term` given, but the authority has no vocabulary in authorities.yaml"]
+    entry = vocabulary.get(obj["term"])
+    if entry is None:
+        return [f"{label}: term '{obj['term']}' is not in the authority's vocabulary {sorted(vocabulary)}"]
+    expected = entry.get("processingStatus", entry["status"]) if processing else entry["status"]
+    if obj.get("status") != expected:
+        return [f"{label}: status '{obj.get('status')}' is not the meaning of term '{obj['term']}' "
+                f"({'processing: ' if processing else ''}'{expected}')"]
+    return []
+
+
+def _check_phases(label: str, block: dict, vocabulary: "dict | None", processing: bool, today) -> list[str]:
+    """`phases`: ordered, contiguous list of { term, status, from, until }; only the first phase may omit `from`,
+    only the last may omit `until`. The block's `term` / `status` / `until` must repeat the phase in force
+    today."""
+    statuses = VALID_STATUSES
+    from datetime import timedelta
+    phases = block.get("phases")
+    if phases is None:
+        return []
+    if not isinstance(phases, list) or not phases:
+        return [f"{label}: `phases` must be a non-empty list"]
+    problems = []
+    previous_until = None
+    in_force = None
+    for i, phase in enumerate(phases):
+        where = f"{label} phases[{i}]"
+        if not isinstance(phase, dict) or set(phase) - {"term", "status", "from", "until"}:
+            problems.append(f"{where}: expected {{ term, status, from, until }}")
+            continue
+        if phase.get("status") not in statuses:
+            problems.append(f"{where}: invalid status '{phase.get('status')}'")
+        problems += _check_term(where, phase, vocabulary, processing)
+        start, end = _iso(phase.get("from")), _iso(phase.get("until"))
+        if "from" in phase and start is None or "until" in phase and end is None:
+            problems.append(f"{where}: `from` / `until` must be ISO dates (YYYY-MM-DD)")
+            continue
+        if start is None and i > 0:
+            problems.append(f"{where}: only the first phase may omit `from`")
+        if end is None and i < len(phases) - 1:
+            problems.append(f"{where}: only the last phase may omit `until`")
+        if start and end and end < start:
+            problems.append(f"{where}: `until` lies before `from`")
+        if i > 0 and start and previous_until and start != previous_until + timedelta(days=1):
+            problems.append(f"{where}: does not follow the previous phase without a gap or overlap")
+        previous_until = end
+        if (start is None or start <= today) and (end is None or today <= end):
+            in_force = phase
+    if problems:
+        return problems
+    if in_force is None:
+        return [f"{label}: no phase is in force on {today}"]
+    if block.get("term") != in_force.get("term"):
+        problems.append(f"{label}: term '{block.get('term')}' differs from the phase in force on {today} "
+                        f"('{in_force.get('term')}')")
+    if block.get("status") != in_force["status"]:
+        problems.append(f"{label}: status '{block.get('status')}' differs from the phase in force on {today} "
+                        f"('{in_force['status']}')")
+    expected_until = in_force["until"][:4] if "until" in in_force else None
+    if (str(block["until"]) if block.get("until") is not None else None) != expected_until:
+        problems.append(f"{label}: until '{block.get('until')}' differs from the phase in force on {today} "
+                        f"(expected {expected_until})")
+    return problems
+
+
+def _check_citations(label: str, block: dict, source_ids: set) -> list[str]:
+    problems = []
+    citations = block.get("citations")
+    if citations is None:
+        return problems
+    if not isinstance(citations, list) or not citations:
+        return [f"{label}: `citations` must be a non-empty list"]
+    for i, citation in enumerate(citations):
+        where = f"{label} citations[{i}]"
+        if not isinstance(citation, dict) or set(citation) - CITATION_KEYS or "source" not in citation:
+            problems.append(f"{where}: expected {{ source, section, table, page, anchor, quote }} with a `source`")
+        elif citation["source"] not in source_ids:
+            problems.append(f"{where}: source '{citation['source']}' is not in sources.yaml")
+        elif any(not isinstance(v, str) for v in citation.values()):
+            problems.append(f"{where}: all fields must be strings")
+    return problems
+
+
+def _check_conditions(label: str, block: dict, source_ids: set) -> list[str]:
+    problems = []
+    conditions = block.get("conditions")
+    if conditions is None:
+        return problems
+    if not isinstance(conditions, list) or not conditions:
+        return [f"{label}: `conditions` must be a non-empty list"]
+    for i, condition in enumerate(conditions):
+        where = f"{label} conditions[{i}]"
+        if not isinstance(condition, dict) or set(condition) - {"type", "text", "citations"}:
+            problems.append(f"{where}: expected {{ type, text, citations }}")
+            continue
+        if condition.get("type") not in CONDITION_TYPES:
+            problems.append(f"{where}: invalid type '{condition.get('type')}' (expected {sorted(CONDITION_TYPES)})")
+        if not isinstance(condition.get("text"), str) or not condition["text"].strip():
+            problems.append(f"{where}: `text` is required")
+        problems += _check_citations(where, condition, source_ids)
+    return problems
+
+
+def _check_assessment(label: str, block: dict, source_ids: set, today, scope_names: "set | None",
+                      vocabulary: "dict | None" = None) -> list[str]:
+    """Validate the extended fields of one authority block. `scope_names` is the set of parameter and property
+    names a rule may refer to; None where `rules` is not allowed (parameter values, implicit parameters)."""
+    problems = []
+    unknown = set(block) - AUTHORITY_BLOCK_KEYS
+    if unknown:
+        problems.append(f"{label}: unknown field(s) {sorted(unknown)}")
+    if "previous" in block:
+        previous = block["previous"]
+        if not isinstance(previous, dict) or not previous or set(previous) - PREVIOUS_KEYS:
+            problems.append(f"{label} previous: expected the superseded block plus `recordedUntil`")
+        elif _iso(previous.get("recordedUntil")) is None:
+            problems.append(f"{label} previous: `recordedUntil` must be an ISO date")
+        elif "status" in previous and previous["status"] not in VALID_STATUSES:
+            problems.append(f"{label} previous: invalid status '{previous['status']}'")
+    problems += _check_term(label, block, vocabulary, False)
+    problems += _check_phases(label, block, vocabulary, False, today)
+    problems += _check_citations(label, block, source_ids)
+    problems += _check_conditions(label, block, source_ids)
+
+    processing = block.get("processing")
+    if processing is not None:
+        where = f"{label} processing"
+        if not isinstance(processing, dict) or set(processing) - PROCESSING_KEYS or "status" not in processing:
+            problems.append(f"{where}: expected {{ {', '.join(sorted(PROCESSING_KEYS))} }} with a `status`")
+        else:
+            if processing["status"] not in VALID_STATUSES:
+                problems.append(f"{where}: invalid status '{processing['status']}'")
+            problems += _check_term(where, processing, vocabulary, True)
+            problems += _check_phases(where, processing, vocabulary, True, today)
+            problems += _check_citations(where, processing, source_ids)
+            problems += _check_conditions(where, processing, source_ids)
+
+    rules = block.get("rules")
+    if rules is not None:
+        if scope_names is None:
+            problems.append(f"{label}: `rules` is allowed on entry-level authority blocks only")
+        elif not isinstance(rules, list) or not rules:
+            problems.append(f"{label}: `rules` must be a non-empty list")
+        else:
+            for i, rule in enumerate(rules):
+                where = f"{label} rules[{i}]"
+                when = rule.get("when") if isinstance(rule, dict) else None
+                if not isinstance(when, dict) or not when:
+                    problems.append(f"{where}: a non-empty `when` map is required")
+                    continue
+                for name, scope in when.items():
+                    if name not in scope_names:
+                        problems.append(f"{where}: `when` names '{name}', which is neither a parameter nor a "
+                                        f"property of the entry")
+                    if isinstance(scope, dict):
+                        if not scope or set(scope) - RANGE_KEYS or any(
+                                isinstance(v, bool) or not isinstance(v, (int, float)) for v in scope.values()):
+                            problems.append(f"{where}: range of '{name}' must use numeric {sorted(RANGE_KEYS)}")
+                    elif isinstance(scope, list) and not scope:
+                        problems.append(f"{where}: value list of '{name}' is empty")
+                body = {k: v for k, v in rule.items() if k != "when"}
+                if body.get("status") not in VALID_STATUSES:
+                    problems.append(f"{where}: invalid or missing status '{body.get('status')}'")
+                if "rules" in body:
+                    problems.append(f"{where}: rules cannot be nested")
+                problems += _check_assessment(where, body, source_ids, today, None, vocabulary)
+    return problems
+
+
+def _check_identity_extensions(label: str, obj: dict, catalogue: "dict | None", entry_level: bool) -> list[str]:
+    """Validate securityStrength / securityCategory / quantumVulnerable and the `registries.nist` and
+    `registries.iana.codePoints` overlays of an entry or parameter value."""
+    problems = []
+    strength = obj.get("securityStrength")
+    if strength is not None:
+        bounds = list(strength.values()) if isinstance(strength, dict) and strength and not set(strength) - {"min", "max"} \
+            else [strength]
+        if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in bounds):
+            problems.append(f"{label}: securityStrength must be bits as an integer or {{ min, max }}")
+    category = obj.get("securityCategory")
+    if category is not None and (isinstance(category, bool) or category not in (1, 2, 3, 4, 5)):
+        problems.append(f"{label}: securityCategory must be 1 to 5")
+    if "quantumVulnerable" in obj:
+        if not entry_level:
+            problems.append(f"{label}: quantumVulnerable is an entry-level field")
+        elif not isinstance(obj["quantumVulnerable"], bool):
+            problems.append(f"{label}: quantumVulnerable must be true or false")
+
+    registries = obj.get("registries") or {}
+    nist = registries.get("nist")
+    if nist is not None:
+        records = nist.get("record") if isinstance(nist, dict) else None
+        records = [records] if isinstance(records, str) else records
+        if not isinstance(nist, dict) or set(nist) - {"record", "dataset"} or not records \
+                or not isinstance(nist.get("dataset"), str):
+            problems.append(f"{label}: registries.nist must be {{ record: id or list of ids, dataset: version }}")
+        elif catalogue is not None:
+            known = {r["id"] for r in catalogue["records"]}
+            for record in records:
+                if record not in known:
+                    problems.append(f"{label}: registries.nist.record '{record}' is not in the catalogue snapshot")
+            if nist["dataset"] != catalogue["dataset"]["version"]:
+                problems.append(f"{label}: registries.nist.dataset '{nist['dataset']}' differs from the snapshot "
+                                f"({catalogue['dataset']['version']})")
+    code_points = (registries.get("iana") or {}).get("codePoints") if isinstance(registries.get("iana"), dict) else None
+    if code_points is not None:
+        if not isinstance(code_points, list) or not code_points:
+            problems.append(f"{label}: registries.iana.codePoints must be a non-empty list")
+        else:
+            for i, cp in enumerate(code_points):
+                where = f"{label} registries.iana.codePoints[{i}]"
+                if not isinstance(cp, dict) or set(cp) - {"registry", "value", "name", "pattern"} \
+                        or "registry" not in cp or "value" not in cp:
+                    problems.append(f"{where}: expected {{ registry, value, name, pattern }} with registry and value")
+                elif cp["registry"] not in IANA_CODE_POINT_REGISTRIES:
+                    problems.append(f"{where}: unknown IANA registry '{cp['registry']}'")
+    return problems
+
+
+def load_sources(registry_dir: Path) -> tuple[list[dict], list[str]]:
+    """Load and validate the source register (sources.yaml). Returns (sources, problems)."""
+    path = registry_dir / "sources.yaml"
+    if not path.is_file():
+        return [], []
+    with open(path) as f:
+        sources = (yaml.safe_load(f) or {}).get("sources") or []
+    problems = []
+    ids = [s.get("id") for s in sources]
+    for source_id, count in Counter(ids).items():
+        if count > 1:
+            problems.append(f"sources.yaml: duplicate id '{source_id}'")
+    for s in sources:
+        where = f"sources.yaml {s.get('id')}"
+        if not isinstance(s.get("id"), str) or not SOURCE_ID_RE.match(s["id"]):
+            problems.append(f"{where}: invalid id")
+        for required in ("designation", "title"):
+            if not s.get(required):
+                problems.append(f"{where}: `{required}` is required")
+        if s.get("maturity") is not None and s["maturity"] not in SOURCE_MATURITIES:
+            problems.append(f"{where}: invalid maturity '{s['maturity']}'")
+        if s.get("published") is not None and _iso(s["published"]) is None:
+            problems.append(f"{where}: `published` must be an ISO date")
+        if s.get("supersedes") is not None and s["supersedes"] not in ids:
+            problems.append(f"{where}: supersedes unknown source '{s['supersedes']}'")
+    return sources, problems
+
+
+def load_authorities(registry_dir: Path, source_ids: set) -> tuple[dict, list[str]]:
+    """Load and validate the authority register (authorities.yaml). Returns ({authority id: {term: entry}},
+    problems); an authority without terms maps to an empty vocabulary."""
+    path = registry_dir / "authorities.yaml"
+    if not path.is_file():
+        return {}, []
+    with open(path) as f:
+        authorities = (yaml.safe_load(f) or {}).get("authorities") or []
+    vocabularies, problems = {}, []
+    for authority in authorities:
+        where = f"authorities.yaml {authority.get('id')}"
+        if not authority.get("id") or not authority.get("name"):
+            problems.append(f"{where}: `id` and `name` are required")
+            continue
+        if authority["id"] in vocabularies:
+            problems.append(f"{where}: duplicate id")
+        problems += _check_citations(f"{where} termsDefinedIn", authority.get("termsDefinedIn") or {}, source_ids)
+        vocabulary = {}
+        for entry in authority.get("terms") or []:
+            term_where = f"{where} term '{entry.get('term')}'"
+            if not isinstance(entry.get("term"), str) or set(entry) - TERM_KEYS or not entry.get("definition"):
+                problems.append(f"{term_where}: expected {{ {', '.join(sorted(TERM_KEYS))} }} with term and definition")
+                continue
+            if entry["term"] in vocabulary:
+                problems.append(f"{term_where}: duplicate term")
+            for key in ("status", "processingStatus"):
+                if (key == "status" or key in entry) and entry.get(key) not in VALID_STATUSES:
+                    problems.append(f"{term_where}: `{key}` must be a registry status, found '{entry.get(key)}'")
+            problems += _check_citations(term_where, entry, source_ids)
+            vocabulary[entry["term"]] = entry
+        for entry in vocabulary.values():
+            if entry.get("kindOf") is not None and entry["kindOf"] not in vocabulary:
+                problems.append(f"{where} term '{entry['term']}': kindOf names unknown term '{entry['kindOf']}'")
+        vocabularies[authority["id"]] = vocabulary
+    return vocabularies, problems
+
+
+def check_extended_model(families: list[dict], registry_dir: Path, base: Path) -> bool:
+    """Check 27: the extended assessment and identity fields are well-formed: `term` against the authority
+    register (and `status` is the meaning of the term), `phases` (and the block's status is the phase in force
+    today), `processing`, `rules`, `conditions`, `citations` against the source register,
+    `properties`, security strength fields, and the `registries.nist` / `registries.iana.codePoints` overlays."""
+    import json
+    from datetime import date
+    today = date.today()
+    sources, problems = load_sources(registry_dir)
+    source_ids = {s.get("id") for s in sources}
+    vocabularies, authority_problems = load_authorities(registry_dir, source_ids)
+    problems += authority_problems
+    snapshot = base / "sources" / "nist" / "crypto-status.json"
+    catalogue = json.loads(snapshot.read_text(encoding="utf-8")) if snapshot.is_file() else None
+    used = Counter()
+
+    def assess(label: str, obj: dict, scope_names: "set | None"):
+        found = []
+        for auth_id, block in (obj.get("authorities") or {}).items():
+            if not isinstance(block, dict):
+                continue
+            if vocabularies and auth_id not in vocabularies:
+                found.append(f"{label}: authority '{auth_id}' is not declared in authorities.yaml")
+            found += _check_assessment(f"{label} {auth_id}", block, source_ids, today, scope_names,
+                                       vocabularies.get(auth_id))
+            for key in ("term", "phases", "processing", "rules", "conditions", "citations"):
+                if key in block:
+                    used[key] += 1
+        return found
+
+    for fam in families:
+        name = fam.get("id", fam.get("family", "<unknown>"))
+        properties = fam.get("properties")
+        property_names = set()
+        if properties is not None:
+            used["properties"] += 1
+            if not isinstance(properties, list) or not properties:
+                problems.append(f"{name}: `properties` must be a non-empty list")
+            else:
+                for prop in properties:
+                    if not isinstance(prop, dict) or not prop.get("name") or prop.get("kind") not in PROPERTY_KINDS \
+                            or set(prop) - {"name", "kind", "description", "unit", "values"}:
+                        problems.append(f"{name}: property must be {{ name, kind: named | measured, description, "
+                                        f"unit, values }}: {prop}")
+                    else:
+                        property_names.add(prop["name"])
+        parameter_names = {p.get("name") for p in fam.get("parameters") or []}
+        clash = property_names & parameter_names
+        if clash:
+            problems.append(f"{name}: {sorted(clash)} declared both as parameter and as property")
+        problems += assess(name, fam, parameter_names | property_names)
+        problems += _check_identity_extensions(name, fam, catalogue, True)
+        for key in ("securityStrength", "securityCategory", "quantumVulnerable"):
+            used[key] += key in fam
+        for overlay in ("nist",):
+            used["registries.nist"] += overlay in (fam.get("registries") or {})
+        for ip in fam.get("implicitParameters") or []:
+            problems += assess(f"{name} implicitParam {ip.get('name')}", ip, None)
+        for param in fam.get("parameters") or []:
+            for val in param.get("values") or []:
+                if isinstance(val, dict):
+                    label = f"{name}.{param.get('name')}.{val.get('value')}"
+                    problems += assess(label, val, None)
+                    problems += _check_identity_extensions(label, val, catalogue, False)
+                    used["registries.nist"] += "nist" in (val.get("registries") or {})
+
+    if problems:
+        for problem in problems:
+            print(f"  FAIL  {problem}")
+        return False
+    if catalogue is None:
+        print("  WARN  sources/nist/crypto-status.json not found; registries.nist references not verified")
+    usage = ", ".join(f"{key} {count}" for key, count in sorted(used.items()) if count) or "none in use yet"
+    with_terms = sum(1 for v in vocabularies.values() if v)
+    print(f"  OK    {len(sources)} sources and {len(vocabularies)} authorities ({with_terms} with a term vocabulary) "
+          f"in the registers; extended fields well-formed ({usage}); "
+          f"phase in force evaluated for {today}")
+    return True
+
+
+# ---------------------------------------------------------------------------
+# NIST postures against the status catalogue (checks 28 and 29)
+# ---------------------------------------------------------------------------
+
+# Uses of the catalogue that stand for new protection; the other uses are processing of protected data.
+NIST_NEW_PROTECTION_USES = {"sign", "encrypt", "apply", "mac-generate", "derive", "ke-initiate", "wrap", "generate",
+                            "key-establish", "use"}
+
+
+def _nist_objects(families: list[dict]):
+    """(label, object, entry) for every entry, implicit parameter and parameter value."""
+    for fam in families:
+        name = fam.get("id", fam.get("family", "<unknown>"))
+        yield name, fam, fam
+        for ip in fam.get("implicitParameters") or []:
+            yield f"{name} implicitParam {ip.get('name')}", ip, fam
+        for param in fam.get("parameters") or []:
+            for val in param.get("values") or []:
+                if isinstance(val, dict):
+                    yield f"{name}.{param.get('name')}.{val.get('value')}", val, fam
+
+
+def _nist_records_of(obj: dict) -> list[str]:
+    record = ((obj.get("registries") or {}).get("nist") or {}).get("record")
+    return [record] if isinstance(record, str) else list(record or [])
+
+
+def _block_timeline(block: dict) -> tuple:
+    """The phases of a block as (term, from, until) tuples; a block without `phases` has one open phase."""
+    if block.get("phases"):
+        return tuple((p.get("term"), p.get("from"), p.get("until")) for p in block["phases"])
+    return ((block.get("term"), None, None),)
+
+
+def check_nist_catalogue(families: list[dict], base: Path) -> bool:
+    """Check 28: round trip against the NIST status catalogue snapshot (sources/nist/crypto-status.json).
+    Every `nist:` block that carries a term (and is not derived: basis `rule` or `scope`) has the timeline of a
+    status row of the catalogue: of the record the object links to, else of the record of its entry or of any
+    record; the block itself and its rules for a new-protection use, `processing` for any use. Every record is linked by
+    `registries.nist`, and every OID and IANA code point of the catalogue is recorded."""
+    import json
+    snapshot = base / "sources" / "nist" / "crypto-status.json"
+    if not snapshot.is_file():
+        print("  WARN  sources/nist/crypto-status.json not found; NIST postures not verified against the catalogue")
+        return True
+    catalogue = json.loads(snapshot.read_text(encoding="utf-8"))
+    new_protection, any_use = {}, {}
+    for record in catalogue["records"]:
+        for row in record.get("status") or []:
+            timeline = tuple((p.get("status"), p.get("from"), p.get("until")) for p in row["timeline"])
+            any_use.setdefault(record["id"], set()).add(timeline)
+            if NIST_NEW_PROTECTION_USES & set(row.get("uses") or []):
+                new_protection.setdefault(record["id"], set()).add(timeline)
+    record_ids = [r["id"] for r in catalogue["records"]]
+
+    problems, linked, points = [], set(), set()
+    checked = Counter()
+
+    def timelines(records, table):
+        return set().union(*(table.get(r, set()) for r in records))
+
+    def compare(label, block, records, scope):
+        found = []
+        parts = [("", block, new_protection)] + [(f" rules[{i}]", rule, new_protection)
+                                                 for i, rule in enumerate(block.get("rules") or [])
+                                                 if isinstance(rule, dict) and rule.get("term")]
+        for suffix, part, table in parts:
+            if _block_timeline(part) not in timelines(records, table):
+                found.append(f"{label}{suffix}: timeline {_block_timeline(part)} is not a new-protection timeline "
+                             f"of {scope}")
+            processing = part.get("processing")
+            if isinstance(processing, dict) and processing.get("term") \
+                    and _block_timeline(processing) not in timelines(records, any_use):
+                found.append(f"{label}{suffix} processing: timeline {_block_timeline(processing)} is not a "
+                             f"timeline of {scope}")
+        return found
+
+    for label, obj, entry in _nist_objects(families):
+        own = _nist_records_of(obj)
+        linked.update(own)
+        iana = (obj.get("registries") or {}).get("iana")
+        for cp in (iana.get("codePoints") or []) if isinstance(iana, dict) else []:
+            if isinstance(cp, dict):
+                points.add((cp.get("registry"), str(cp.get("value"))))
+        block = (obj.get("authorities") or {}).get("nist")
+        if not isinstance(block, dict) or not block.get("term") or block.get("basis") in ("rule", "scope"):
+            continue
+        if own:
+            checked["against the linked record"] += 1
+            problems += compare(label, block, own, f"catalogue record {', '.join(own)}")
+        elif _nist_records_of(entry) and not compare(label, block, _nist_records_of(entry), ""):
+            checked["against the record of the entry"] += 1
+        else:
+            # e.g. a hash function or curve value: its status comes from another record
+            checked["against any record"] += 1
+            problems += compare(label, block, record_ids, "any catalogue record")
+
+    for record_id in record_ids:
+        if record_id not in linked:
+            problems.append(f"catalogue record '{record_id}' is not linked by any registries.nist")
+    registry_oids = collect_oids(families)
+    catalogue_oids = {o["value"] for r in catalogue["records"] for o in (r.get("identifiers") or {}).get("oid") or []}
+    catalogue_oids |= {v["oid"] for p in catalogue.get("parameters") or [] for v in p.get("values") or [] if "oid" in v}
+    for oid in sorted(catalogue_oids - registry_oids):
+        problems.append(f"catalogue OID {oid} is not in the registry")
+    catalogue_points = {(i["registry"], str(i["value"])) for r in catalogue["records"]
+                        for i in (r.get("identifiers") or {}).get("iana") or []}
+    for registry, value in sorted(catalogue_points - points):
+        problems.append(f"catalogue IANA code point {registry} {value} is not recorded in registries.iana.codePoints")
+
+    if problems:
+        for problem in problems:
+            print(f"  FAIL  {problem}")
+        return False
+    counts = ", ".join(f"{count} {key}" for key, count in sorted(checked.items()))
+    print(f"  OK    dataset {catalogue['dataset']['version']}: NIST blocks with a term carry catalogue timelines "
+          f"({counts}); all {len(record_ids)} records linked, {len(catalogue_oids)} OIDs and "
+          f"{len(catalogue_points)} IANA code points recorded")
+    return True
+
+
+# The transition schedule of 2026-12-30 superseded the IR 8547 initial public draft and its 2035 horizon.
+SUPERSEDED_NIST_DRAFT = re.compile(r"8547[^.|\n]{0,25}\b(IPD|initial public draft)\b", re.I)
+NIST_2035 = re.compile(r"\b2035\b")
+# In a document: 2035 in the same table cell or sentence part as a NIST reference
+NIST_2035_HORIZON = re.compile(r"(NIST|IR 8547|SP 800-131A)[^|]{0,80}\b2035\b|\b2035\b[^|]{0,80}(NIST|IR 8547)")
+# Lines that report the supersession itself, or the NSM-10 target year, are the historical record
+NIST_HISTORICAL = re.compile(r"supersed|NSM-10", re.I)
+
+
+def check_superseded_nist_horizon(families: list[dict], base: Path) -> bool:
+    """Check 29: no `nist:` block outside its `previous` record cites the IR 8547 initial public draft or a 2035
+    horizon, and no document does, except in a line that reports the supersession or the NSM-10 target year.
+    The management folder holds the historical record and is exempt."""
+    problems = []
+    for label, obj, _entry in _nist_objects(families):
+        block = (obj.get("authorities") or {}).get("nist")
+        if not isinstance(block, dict):
+            continue
+        current = {k: v for k, v in block.items() if k != "previous"}
+        text = yaml.safe_dump(current, allow_unicode=True, width=10000)
+        if str(current.get("until")) == "2035" or NIST_2035.search(text):
+            problems.append(f"{label}: nist block names the superseded 2035 horizon")
+        if SUPERSEDED_NIST_DRAFT.search(text):
+            problems.append(f"{label}: nist block cites the IR 8547 initial public draft")
+    if problems:
+        for problem in problems:
+            print(f"  FAIL  {problem}")
+        return False
+
+    files = [f for f in _documentation_files(base) if f.parent.name != "management"]
+    for f in files:
+        for no, line in enumerate(f.read_text().splitlines(), 1):
+            if NIST_HISTORICAL.search(line):
+                continue
+            if SUPERSEDED_NIST_DRAFT.search(line) or NIST_2035_HORIZON.search(line):
+                problems.append(f"{f.relative_to(base)}:{no}  names the IR 8547 draft or a NIST 2035 horizon; the "
+                                "transition schedule of 2026-12-30 superseded both")
+    if problems:
+        for problem in problems:
+            print(f"  FAIL  {problem}")
+        return False
+    print(f"  OK    no nist block (outside `previous`) and none of {len(files)} documents names the IR 8547 initial "
+          "public draft or a NIST 2035 horizon")
+    return True
+
+
 def main():
     if len(sys.argv) > 1:
         base = Path(sys.argv[1]).resolve()
@@ -1920,6 +2493,9 @@ def main():
         ("24. README index completeness",              lambda: check_readme_index(base)),
         ("25. Registry README figures",                lambda: check_registry_readme_figures(families, yaml_files, base)),
         ("26. Instance test coverage of the registry", lambda: check_instance_test_coverage(yaml_files)),
+        ("27. Extended assessment and identity model", lambda: check_extended_model(families, registry_dir, base)),
+        ("28. NIST postures vs status catalogue",      lambda: check_nist_catalogue(families, base)),
+        ("29. Superseded NIST horizon",                lambda: check_superseded_nist_horizon(families, base)),
     ]
 
     for title, fn in checks:

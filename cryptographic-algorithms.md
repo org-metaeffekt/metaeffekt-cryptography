@@ -191,7 +191,7 @@ Cryptographic Algorithms
 | Id | Name | Crypto Class | OID | Pattern | References |
 |:---|:---|:---|:---|:---|:---|
 | `sha-1` | SHA-1 · SHA | Hash function (deprecated) | `1.3.14.3.2.26` | `SHA-1` | FIPS 180-4; SP 800-131A (disallowed for digital signatures) |
-| `sha-224` | SHA-224 · SHA2-224 | Hash function | `2.16.840.1.101.3.4.2.4` | `SHA-224` | FIPS 180-4; SP 800-131A Rev 3 IPD (disallowed after 2030) |
+| `sha-224` | SHA-224 · SHA2-224 | Hash function | `2.16.840.1.101.3.4.2.4` | `SHA-224` | FIPS 180-4; NIST schedule of 2026-12-30: deprecated through 2030, disallowed from 2031 |
 | `sha-256` | SHA-256 · SHA2-256 | Hash function | `2.16.840.1.101.3.4.2.1` | `SHA-256` | FIPS 180-4; SP 800-57 |
 | `sha-384` | SHA-384 · SHA2-384 | Hash function | `2.16.840.1.101.3.4.2.2` | `SHA-384` | FIPS 180-4; SP 800-57 |
 | `sha-512` | SHA-512 · SHA2-512 | Hash function | `2.16.840.1.101.3.4.2.3` | `SHA-512` | FIPS 180-4; SP 800-57 |
@@ -233,7 +233,7 @@ Cryptographic Algorithms
 | Id | Name | Crypto Class | OID | Pattern | References |
 |:---|:---|:---|:---|:---|:---|
 | `hmac` | HMAC | Keyed hash MAC | `1.2.840.113549.2.7` (SHA-1) · `.8` (SHA-224) · `.9` (SHA-256) · `.10` (SHA-384) · `.11` (SHA-512) | `HMAC[-{hashAlgorithm}]` | FIPS 198-1; RFC 2104; SP 800-107 |
-| `hmac-sha1` | HMAC-SHA-1 | Keyed hash MAC | `1.2.840.113549.2.7` | `HMAC-SHA-1` | FIPS 198-1 (legacy use only) |
+| `hmac-sha1` | HMAC-SHA-1 | Keyed hash MAC | `1.2.840.113549.2.7` | `HMAC-SHA-1` | FIPS 198-1; NIST schedule of 2026-12-30: deprecated through 2030, disallowed from 2031 |
 | `hmac-sha256` | HMAC-SHA-256 | Keyed hash MAC | `1.2.840.113549.2.9` | `HMAC-SHA-256` | FIPS 198-1; SP 800-57 |
 | `hmac-sha384` | HMAC-SHA-384 | Keyed hash MAC | `1.2.840.113549.2.10` | `HMAC-SHA-384` | FIPS 198-1 |
 | `hmac-sha512` | HMAC-SHA-512 | Keyed hash MAC | `1.2.840.113549.2.11` | `HMAC-SHA-512` | FIPS 198-1 |
@@ -285,12 +285,12 @@ Cryptographic Algorithms
 | Id | Name | Crypto Class | OID | Pattern | References |
 |:---|:---|:---|:---|:---|:---|
 | `rsassa-pss` | RSASSA-PSS (RSA with Probabilistic Signature Scheme) | Digital signature | `1.2.840.113549.1.1.10` | `RSASSA-PSS-{keyLength}-{hashAlgorithm}` | RFC 8017; FIPS 186-5; SP 800-131A |
-| `rsassa-pkcs1` | RSASSA-PKCS1-v1.5 | Digital signature (legacy) | `1.2.840.113549.1.1.5` (SHA-1) · `.11` (SHA-256) · `.12` (SHA-384) · `.13` (SHA-512) · `.14` (SHA-224) | `RSASSA-PKCS1-{keyLength}-{hashAlgorithm}` | RFC 8017; FIPS 186-5 (deprecated for new use) |
+| `rsassa-pkcs1` | RSASSA-PKCS1-v1.5 | Digital signature (legacy) | `1.2.840.113549.1.1.5` (SHA-1) · `.11` (SHA-256) · `.12` (SHA-384) · `.13` (SHA-512) · `.14` (SHA-224) | `RSASSA-PKCS1-{keyLength}-{hashAlgorithm}` | RFC 8017; FIPS 186-5; NIST schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
 | `ecdsa` | ECDSA (Elliptic Curve Digital Signature Algorithm) | Digital signature | `1.2.840.10045.2.1` (id-ecPublicKey) · `1.2.840.10045.4.3.1` (SHA-224) · `.2` (SHA-256) · `.3` (SHA-384) · `.4` (SHA-512) · `2.16.840.1.101.3.4.3.9` (SHA3-224) · `.10` (SHA3-256) · `.11` (SHA3-384) · `.12` (SHA3-512) | `ECDSA-{ellipticCurve}-{hashAlgorithm}` | FIPS 186-5; SP 800-186; RFC 5758; RFC 5480; NIST CSOR |
 | `eddsa` | EdDSA (Edwards-curve Digital Signature Algorithm) | Digital signature | `1.3.101.112` (Ed25519) · `1.3.101.113` (Ed448) | `EdDSA-(Ed25519\|Ed448)` | RFC 8032; FIPS 186-5 |
-| `ed25519` | Ed25519 | Digital signature | `1.3.101.112` | `Ed25519` | RFC 8032; FIPS 186-5 |
-| `ed448` | Ed448 · Ed448-Goldilocks | Digital signature | `1.3.101.113` | `Ed448` | RFC 8032; FIPS 186-5 |
-| `dsa` | DSA (Digital Signature Algorithm) | Digital signature (deprecated) | `1.2.840.10040.4.1` (key) · `1.2.840.10040.4.3` (SHA-1) · `2.16.840.1.101.3.4.3.1` (SHA-224) · `.2` (SHA-256) | `DSA-{keyLength}-{hashAlgorithm}` | FIPS 186-4 (withdrawn 2023); SP 800-131A |
+| `ed25519` | Ed25519 | Digital signature | `1.3.101.112` | `Ed25519` | RFC 8032; FIPS 186-5; NIST schedule of 2026-12-30: deprecated through 2027, disallowed from 2028 |
+| `ed448` | Ed448 · Ed448-Goldilocks | Digital signature | `1.3.101.113` | `Ed448` | RFC 8032; FIPS 186-5; NIST schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
+| `dsa` | DSA (Digital Signature Algorithm) | Digital signature (deprecated) | `1.2.840.10040.4.1` (key) · `1.2.840.10040.4.3` (SHA-1) · `2.16.840.1.101.3.4.3.1` (SHA-224) · `.2` (SHA-256) | `DSA-{keyLength}-{hashAlgorithm}` | FIPS 186-4 (withdrawn 2023); SP 800-131A (disallowed for signing; legacy use for verification) |
 | `sm2` | SM2 (signature scheme) | Digital signature | `1.2.156.10197.1.501` | `SM2-*` | GM/T 0003-2012 |
 | `sm9-sig` | SM9 (signature) | Digital signature (pairing-based) | `1.2.156.10197.1.302.1` | `SM9-(SIG\|SIGNATURE)` | GM/T 0044-2016; ISO/IEC 14888-3; pairing-based identity-based signature |
 | `sm9-kex` | SM9 (key exchange) | Authenticated key agreement (pairing-based) | `1.2.156.10197.1.302.2` | `SM9-(KEX\|KEYEXCHANGE\|KEY-EXCHANGE\|KEYAGREE\|KEY-AGREE\|KEYAGREEMENT\|KEY-AGREEMENT)` | GM/T 0044-2016; identity-based key exchange |
@@ -395,11 +395,11 @@ Cryptographic Algorithms
 
 | Id | Name | Crypto Class | OID | Pattern | References |
 |:---|:---|:---|:---|:---|:---|
-| `p-192` | P-192 · secp192r1 · prime192v1 | Elliptic curve (legacy, disallowed) | `1.2.840.10045.3.1.1` | `ECDH-P-192` / `ECDSA-P-192-*` | SP 800-131A Rev 2 (disallowed for new use after 2013; legacy verification only) |
-| `p-224` | P-224 · secp224r1 · ansip224r1 · wtls12 (own OID) | Elliptic curve (transitional) | `1.3.132.0.33` | `ECDH-P-224` / `ECDSA-P-224-*` | FIPS 186-5; SP 800-186; SP 800-131A Rev 2 (transitional through 2030) |
-| `p-256` | P-256 · secp256r1 · prime256v1 | Elliptic curve | `1.2.840.10045.3.1.7` | `ECDH-P-256` / `ECDSA-P-256-*` | FIPS 186-5; SP 800-186 |
-| `p-384` | P-384 · secp384r1 · ansip384r1 | Elliptic curve | `1.3.132.0.34` | `ECDH-P-384` / `ECDSA-P-384-*` | FIPS 186-5; SP 800-186 |
-| `p-521` | P-521 · secp521r1 · ansip521r1 | Elliptic curve | `1.3.132.0.35` | `ECDH-P-521` / `ECDSA-P-521-*` | FIPS 186-5; SP 800-186 |
+| `p-192` | P-192 · secp192r1 · prime192v1 | Elliptic curve (legacy, disallowed) | `1.2.840.10045.3.1.1` | `ECDH-P-192` / `ECDSA-P-192-*` | SP 800-131A (disallowed for new use; legacy use for processing only) |
+| `p-224` | P-224 · secp224r1 · ansip224r1 · wtls12 (own OID) | Elliptic curve (deprecated) | `1.3.132.0.33` | `ECDH-P-224` / `ECDSA-P-224-*` | FIPS 186-5; SP 800-186; NIST schedule of 2026-12-30: deprecated through 2027, disallowed from 2028 |
+| `p-256` | P-256 · secp256r1 · prime256v1 | Elliptic curve | `1.2.840.10045.3.1.7` | `ECDH-P-256` / `ECDSA-P-256-*` | FIPS 186-5; SP 800-186; NIST schedule of 2026-12-30: deprecated through 2027, disallowed from 2028 |
+| `p-384` | P-384 · secp384r1 · ansip384r1 | Elliptic curve | `1.3.132.0.34` | `ECDH-P-384` / `ECDSA-P-384-*` | FIPS 186-5; SP 800-186; NIST schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
+| `p-521` | P-521 · secp521r1 · ansip521r1 | Elliptic curve | `1.3.132.0.35` | `ECDH-P-521` / `ECDSA-P-521-*` | FIPS 186-5; SP 800-186; NIST schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
 | `secp256k1` | secp256k1 · ansip256k1 (Bitcoin curve) | Elliptic curve | `1.3.132.0.10` | `ECDSA-secp256k1-*` | SEC 2; not NIST-approved |
 | `brainpoolp256r1` | brainpoolP256r1 | Elliptic curve | `1.3.36.3.3.2.8.1.1.7` | `ECDH-brainpoolP256r1` | RFC 5639; BSI TR-02102-1 |
 | `brainpoolp384r1` | brainpoolP384r1 | Elliptic curve | `1.3.36.3.3.2.8.1.1.11` | `ECDH-brainpoolP384r1` | RFC 5639; BSI TR-02102-1 |

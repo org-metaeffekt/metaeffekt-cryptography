@@ -56,7 +56,8 @@ Please note that this content is based on public data sources. Primarily:
 * https://github.com/CycloneDX/specification/blob/master/schema/cryptography-defs.json (Apache License 2.0)
 * https://groups.google.com/a/list.nist.gov/g/pqc-forum (individual copyrights, licenses and trademarks apply)
 * [NIST FIPS 203](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.203.pdf) (ML-KEM), [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf) (ML-DSA), [FIPS 205](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.205.pdf) (SLH-DSA), FIPS 206 (FN-DSA; in development, no public draft published as of October 2026) — public domain
-* [NIST SP 800-57 Part 1 Rev 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), [SP 800-57 Part 2 Rev 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt2r1.pdf), [SP 800-57 Part 3 Rev 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57Pt3r1.pdf), [SP 800-131A Rev 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf) — public domain
+* [NIST SP 800-57 Part 1 Rev 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), [SP 800-57 Part 2 Rev 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt2r1.pdf), [SP 800-57 Part 3 Rev 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57Pt3r1.pdf), [SP 800-131A Rev 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-131Ar2.pdf) (superseded), [NIST Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) (schedule and status catalogue of 2026-12-30; snapshot in `sources/nist/`) — public domain
+* [USG Follow-Up Joint Statement on Post-Quantum Cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (ODNI, ONCD, NSA, CISA, NIST; 2026-12-30) — US Government work
 * [NIST SP 800-56A Rev 3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf) — *Recommendation for Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography*, April 2018 — public domain
 * [NIST SP 800-186](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-186.pdf) — *Recommendations for Discrete Logarithm-Based Cryptography: Elliptic Curve Domain Parameters*, February 2023 — public domain
 * [NIST SP 800-208](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf) — *Recommendation for Stateful Hash-Based Signature Schemes*, October 2020 — public domain
@@ -72,7 +73,7 @@ Please note that this content is based on public data sources. Primarily:
 * HQC submission team — *Hamming Quasi-Cyclic (HQC)*, specification document v2025-08-22, [pqc-hqc.org](https://pqc-hqc.org) (individual authors; code in the public domain)
 
 The aggregation and enhancement of the content are provided under Creative Commons BY-SA 4.0, 
-Copyright (c) 2026 metaeffekt GmbH.
+Copyright (c) 2026-2027 metaeffekt GmbH.
 
 ## Disclaimer
 
@@ -96,7 +97,7 @@ that adjustments can be applied accordingly.
 
 - **[random-number-generators.md](random-number-generators.md)** — Catalogue of deterministic and non-deterministic random number generators (DRBGs and TRNGs). Covers SP 800-90A/B/C families, OS entropy sources, and platform-specific APIs. Each entry lists construction type, security strength, seeding requirements, and CycloneDX RNG pattern strings.
 
-- **[cryptographic-algorithm-status.md](cryptographic-algorithm-status.md)** — Algorithm-level security status (approved/deprecated/disallowed/broken) compared across three authorities: **NIST** (SP 800-131A Rev 2, FIPS 197/180-4/186-5/202/203/204/205), **BSI** (TR-02102-1 v2026-01), and **NSA CNSA 2.0** (PP-22-1338), plus a **TCG** column carrying the TCG Algorithm Registry identifiers and classification. Organised by function: key encapsulation (§4, incl. ML-KEM), digital signatures stateless (§6, incl. ML-DSA/SLH-DSA/FN-DSA) and stateful (§7), symmetric, hash, MAC, key agreement, KDFs, RNGs. PQC candidates and non-standardised algorithms in §11. Includes security strength equivalence tables (§14) and cryptoperiod recommendations.
+- **[cryptographic-algorithm-status.md](cryptographic-algorithm-status.md)** — Algorithm-level security status (approved/deprecated/disallowed/broken) compared across three authorities: **NIST** (transition schedule of 2026-12-30, FIPS 197/180-4/186-5/202/203/204/205), **BSI** (TR-02102-1 v2026-01), and **NSA CNSA 2.0** (PP-22-1338), plus a **TCG** column carrying the TCG Algorithm Registry identifiers and classification. Organised by function: key encapsulation (§4, incl. ML-KEM), digital signatures stateless (§6, incl. ML-DSA/SLH-DSA/FN-DSA) and stateful (§7), symmetric, hash, MAC, key agreement, KDFs, RNGs. PQC candidates and non-standardised algorithms in §11. Includes security strength equivalence tables (§14) and cryptoperiod recommendations.
 
 - **[cryptographic-protocol-status.md](cryptographic-protocol-status.md)** — Protocol-specific deployment guidance with multi-authority comparison columns (**IETF** / **NIST** / **BSI**, plus **CABF** for §5 PKI): SSH cipher suites (RFC 9142, BSI TR-02102-4), IPsec/IKEv2 (RFC 8221/8247, BSI TR-02102-3), NSA CNSA 2.0 algorithm requirements and migration timeline, quantum threat context (ENISA), PKI key management (CABF BR, SP 800-57 Part 3), S/MIME, Kerberos (RFC 6649/8429), DNSSEC (RFC 8624, RFC 8945), and SPDM (DMTF DSP0274 v1.4.0).
 
@@ -118,11 +119,11 @@ that adjustments can be applied accordingly.
 
 ## Pattern Validator
 
-- **[ae-pattern-validator/](ae-pattern-validator/)** — Maven-based Java 17 module (Bouncy Castle 1.83, Spring Boot 4.1.0-M4) that validates cryptographic algorithm patterns, X.509 certificates, CMS/PKCS#7 structures, and CycloneDX CBOM files. Generates CycloneDX 1.6 CBOM JSON from certificate and CMS analysis. Registry: 570 algorithm entries + 370 composite entries (TLS, SSH, IPsec, X.509, Kerberos, DNSSEC, SPDM) across 17 files, 751 unique OIDs, full CycloneDX + SPDX coverage; composite YAMLs carry NIST, BSI, and IETF authority overlays per entry (TLS via SP 800-52 Rev 2 + TR-02102-2 v2026-01, SSH via RFC 9142 family + TR-02102-4 v2026-01, IPsec via RFC 8221/8247 + TR-02102-3 v2026-01, Kerberos via RFC 6649/8009/8429 + SP 800-57 Pt 3, DNSSEC via RFC 8624/8945 + SP 800-57 Pt 3). CLI modes: `--cert`, `--cms`, `--cbom`, `--generate-cbom`, `--oid`, pattern instance/template validation. Build: `cd ae-pattern-validator && mvn clean verify`. (NOT YET PUBLISHED; UNDER EVALUATION)
+- **[ae-pattern-validator/](ae-pattern-validator/)** — Maven-based Java 17 module (Bouncy Castle 1.83, Spring Boot 4.1.0-M4) that validates cryptographic algorithm patterns, X.509 certificates, CMS/PKCS#7 structures, and CycloneDX CBOM files. Generates CycloneDX 1.6 CBOM JSON from certificate and CMS analysis. Registry: 579 algorithm entries + 370 composite entries (TLS, SSH, IPsec, X.509, Kerberos, DNSSEC, SPDM) across 17 files, 755 unique OIDs, full CycloneDX + SPDX coverage; composite YAMLs carry NIST, BSI, and IETF authority overlays per entry (TLS via SP 800-52 Rev 2 + TR-02102-2 v2026-01, SSH via RFC 9142 family + TR-02102-4 v2026-01, IPsec via RFC 8221/8247 + TR-02102-3 v2026-01, Kerberos via RFC 6649/8009/8429 + SP 800-57 Pt 3, DNSSEC via RFC 8624/8945 + SP 800-57 Pt 3). CLI modes: `--cert`, `--cms`, `--cbom`, `--generate-cbom`, `--oid`, pattern instance/template validation. Build: `cd ae-pattern-validator && mvn clean verify`. (NOT YET PUBLISHED; UNDER EVALUATION)
 
 - **[cryptographic-registry-inconsistencies.md](cryptographic-registry-inconsistencies.md)** — Cross-reference of naming ambiguities and inconsistencies between the CycloneDX cryptography registry, the SPDX algorithm list, and this repository's taxonomy. Documents the concrete issues (one numbered section each) and the resolution mechanisms applied in the registry. All CycloneDX and SPDX instance patterns are covered.
 
-- **[management/validator-test-report.md](management/validator-test-report.md)** — Test statistics for the pattern validator: 1471 tests across 18 test classes covering instance validation by taxonomy, template/constraint validation, CycloneDX coverage (patterns and curves), SPDX coverage, composite validation, X.509 certificate analysis, CMS analysis, CBOM validation, CBOM generation, and the documented CLI examples. Registry: 940 entries (570 algorithms + 370 composites), 17 files, 751 unique OIDs.
+- **[management/validator-test-report.md](management/validator-test-report.md)** — Test statistics for the pattern validator: 1496 tests across 18 test classes covering instance validation by taxonomy, template/constraint validation, CycloneDX coverage (patterns and curves), SPDX coverage, composite validation, X.509 certificate analysis, CMS analysis, CBOM validation, CBOM generation, and the documented CLI examples. Registry: 949 entries (579 algorithms + 370 composites), 17 files, 751 unique OIDs.
 
 - **[ae-pattern-validator/src/main/resources/registry/README.md](ae-pattern-validator/src/main/resources/registry/README.md)** — Registry reference: files and entry counts, category and lifecycle distributions, and the full schema documentation (entry types, parameters, OID resolution, authorities, TCG overlay, curve-typed parameters).
 
@@ -131,6 +132,8 @@ that adjustments can be applied accordingly.
 - **[management/content-update-plan.md](management/content-update-plan.md)** — Content consistency, integrity, and synchronisation plan across all repository artefacts.
 
 - **[management/sync-audit-2026-12-08.md](management/sync-audit-2026-12-08.md)** — Staleness audit of all derived content (2026-12-08) and the plan for keeping documentation, registry and tests in sync.
+
+- **[management/nist-transition-revision-2026-12-30.md](management/nist-transition-revision-2026-12-30.md)** — Plan for revising the registry and all documents after NIST replaced its transition schedule on 2026-12-30 (joint USG statement on post-quantum cryptography, NIST status catalogue), including the analysis of whether the registry model captures everything the NIST schema publishes.
 
 - **[management/registry-design-v2.md](management/registry-design-v2.md)** — Architecture decision record for the v2 registry schema (entry types, per-authority assessments, composites).
 
@@ -161,9 +164,11 @@ RNGs is currently under evaluation in the unpublished parts.
 
 ## Scripts
 
+- **[sources/nist/README.md](sources/nist/README.md)** — Unmodified snapshot of the NIST status catalogue (`crypto-status.json` and its JSON Schema) behind the Cryptographic Algorithm Transitions page: the reference for the `nist:` postures of the registry.
+
 - **[scripts/generate_diagrams.py](scripts/generate_diagrams.py)** — Generates the SVG diagrams in `resources/` from Python data structures. Replaces the previous draw.io diagrams which did not scale with frequent content changes. Edit the Python data and re-run to regenerate.
 
-- **[scripts/validate_consistency.py](scripts/validate_consistency.py)** — Automated consistency validator that checks (1) family counts vs README claims, (2) OID counts, (3) parameter name coverage between YAML and `cryptographic-parameters.md`, (4) `patternStatus`/`preferredPattern` invariant, (5) status value validity, (6) family-name uniqueness, (7) OID format, (8) test count vs `validator-test-report.md`, (9) cross-authority divergences in the status files (NIST/BSI/CNSA/IETF/CABF), and further checks on schema, vocabularies, OIDs, curve-typed parameters and documentation (retired terms, documented identifiers, counted headings, completeness of this index); the complete list is in `main()`. Requires Python 3.10+ with PyYAML. Normally run through `scripts/check.sh`.
+- **[scripts/validate_consistency.py](scripts/validate_consistency.py)** — Automated consistency validator that checks (1) family counts vs README claims, (2) OID counts, (3) parameter name coverage between YAML and `cryptographic-parameters.md`, (4) `patternStatus`/`preferredPattern` invariant, (5) status value validity, (6) family-name uniqueness, (7) OID format, (8) test count vs `validator-test-report.md`, (9) cross-authority divergences in the status files (NIST/BSI/CNSA/IETF/CABF), and further checks on schema, vocabularies, OIDs, curve-typed parameters and documentation (retired terms, documented identifiers, counted headings, completeness of this index), the round trip of the NIST postures against the status catalogue snapshot in `sources/nist/`, and the guard against the superseded NIST transition horizon; the complete list is in `main()`. Requires Python 3.10+ with PyYAML. Normally run through `scripts/check.sh`.
 
 - **[scripts/check.sh](scripts/check.sh)** — The single gate before a commit: runs the consistency validator and the autogen freshness check, and with `--tests` the validator test suite first. Run it after every content change, and with `--tests` whenever YAML or Java files changed.
 
@@ -173,6 +178,6 @@ RNGs is currently under evaluation in the unpublished parts.
 
 - **[scripts/generate_protocol_composites.py](scripts/generate_protocol_composites.py)** — Generates the protocol composite registries (`cr-tls.yaml`, `cr-ssh.yaml`, `cr-ipsec.yaml`, `cr-kerberos.yaml`, `cr-dnssec.yaml`, `cr-spdm.yaml`) from IANA, IETF and DMTF sources with NIST/BSI overlays.
 
-- **[scripts/generate_status_tables.py](scripts/generate_status_tables.py)** — Cross-checks, and on request patches, the NIST/BSI/CNSA cells of `cryptographic-algorithm-status.md` against the registry YAML.
+- **[scripts/generate_status_tables.py](scripts/generate_status_tables.py)** — Cross-checks, and on request patches, the NIST/BSI/CNSA cells of `cryptographic-algorithm-status.md` against the registry YAML. Curve-typed postures are resolved through the curve registry; rows whose alternatives do not share one status are reported.
 
 - **[scripts/migrate_note_to_remarks.py](scripts/migrate_note_to_remarks.py)** — One-shot migration (already applied) that renamed entry-level `note:` to `remarks:` in the registry YAMLs; kept for reference.
