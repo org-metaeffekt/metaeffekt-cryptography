@@ -602,8 +602,16 @@ Fallback when PFS suites are unavailable. **All entries: use up to 2026** — la
 | `brainpoolP256r1` | Brainpool P-256r1 (TLS 1.2); 128-bit security | 26 | RFC 7027 | 2031 |
 | `brainpoolP384r1` | Brainpool P-384r1 (TLS 1.2); 192-bit security | 27 | RFC 7027 | 2031 |
 | `brainpoolP512r1` | Brainpool P-512r1 (TLS 1.2); 256-bit security | 28 | RFC 7027 | 2031 |
+| `x25519` | Curve25519; 128-bit security | 29 | RFC-ietf-tls-rfc8446bis-13 |  |
+| `x448` | Curve448; 224-bit security | 30 | RFC-ietf-tls-rfc8446bis-13 |  |
 | `ffdhe3072` | 3072-bit FFDHE (named, RFC 7919); 128-bit security | 257 | RFC 7919 | 2031 |
 | `ffdhe4096` | 4096-bit FFDHE (named, RFC 7919) | 258 | RFC 7919 | 2031 |
+| `ffdhe6144` | 6144-bit FFDHE (named, RFC 7919) | 259 | RFC 7919 |  |
+| `ffdhe8192` | 8192-bit FFDHE (named, RFC 7919) | 260 | RFC 7919 |  |
+| `MLKEM512` | ML-KEM-512 (post-quantum; NIST Level 1) | 512 | draft-connolly-tls-mlkem-key-agreement-05 |  |
+| `MLKEM768` | ML-KEM-768 (post-quantum; NIST Level 3) | 513 | draft-connolly-tls-mlkem-key-agreement-05 |  |
+| `MLKEM1024` | ML-KEM-1024 (post-quantum; NIST Level 5) | 514 | draft-connolly-tls-mlkem-key-agreement-05 |  |
+| `X25519MLKEM768` | hybrid: X25519 (128-bit classical) + ML-KEM-768 (NIST Level 3) | 4588 | RFC-ietf-tls-ecdhe-mlkem-04 |  |
 <!-- AUTOGEN:END tls-bsi-12-5 -->
 
 ### 12.6 TLS 1.2 Signature Algorithms (TR-02102-2 §3.3.3 Tables 7+8)
@@ -636,11 +644,19 @@ Fallback when PFS suites are unavailable. **All entries: use up to 2026** — la
 | `secp256r1` | P-256 (secp256r1); 128-bit security | 23 | RFC 8422 | 2031 |
 | `secp384r1` | P-384 (secp384r1); 192-bit security | 24 | RFC 8422 | 2031 |
 | `secp521r1` | P-521 (secp521r1); 256-bit security | 25 | RFC 8422 | 2031 |
+| `x25519` | Curve25519; 128-bit security | 29 | RFC-ietf-tls-rfc8446bis-13 |  |
+| `x448` | Curve448; 224-bit security | 30 | RFC-ietf-tls-rfc8446bis-13 |  |
 | `brainpoolP256r1tls13` | Brainpool P-256r1 (TLS 1.3); 128-bit security | 31 | RFC 8734 | 2031 |
 | `brainpoolP384r1tls13` | Brainpool P-384r1 (TLS 1.3); 192-bit security | 32 | RFC 8734 | 2031 |
 | `brainpoolP512r1tls13` | Brainpool P-512r1 (TLS 1.3); 256-bit security | 33 | RFC 8734 | 2031 |
 | `ffdhe3072` | 3072-bit FFDHE (named, RFC 7919); 128-bit security | 257 | RFC 7919 | 2031 |
 | `ffdhe4096` | 4096-bit FFDHE (named, RFC 7919) | 258 | RFC 7919 | 2031 |
+| `ffdhe6144` | 6144-bit FFDHE (named, RFC 7919) | 259 | RFC 7919 |  |
+| `ffdhe8192` | 8192-bit FFDHE (named, RFC 7919) | 260 | RFC 7919 |  |
+| `MLKEM512` | ML-KEM-512 (post-quantum; NIST Level 1) | 512 | draft-connolly-tls-mlkem-key-agreement-05 |  |
+| `MLKEM768` | ML-KEM-768 (post-quantum; NIST Level 3) | 513 | draft-connolly-tls-mlkem-key-agreement-05 |  |
+| `MLKEM1024` | ML-KEM-1024 (post-quantum; NIST Level 5) | 514 | draft-connolly-tls-mlkem-key-agreement-05 |  |
+| `X25519MLKEM768` | hybrid: X25519 (128-bit classical) + ML-KEM-768 (NIST Level 3) | 4588 | RFC-ietf-tls-ecdhe-mlkem-04 |  |
 <!-- AUTOGEN:END tls-bsi-12-8 -->
 
 > **Note (quantum migration):** From 2032 onwards, classical (EC)DHE applies **exclusively to hybrid use with quantum-safe mechanisms**. BSI intends to recommend `SecP256r1MLKEM768` and `SecP384r1MLKEM1024` (draft-ietf-tls-ecdhe-mlkem) once the corresponding RFC has been adopted.
@@ -650,18 +666,25 @@ Fallback when PFS suites are unavailable. **All entries: use up to 2026** — la
 <!-- AUTOGEN:BEGIN tls-bsi-12-9 -->
 | Signature algorithm | IANA | Spec | Use up to |
 |:---|:---|:---|:---|
+| `rsa_pkcs1_sha1` | `0x0201` | RFC-ietf-tls-rfc8446bis-13 |  |
+| `ecdsa_sha1` | `0x0203` | RFC-ietf-tls-rfc8446bis-13 |  |
 | `ecdsa_secp256r1_sha256` | `0x0403` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `ecdsa_secp384r1_sha384` | `0x0503` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `ecdsa_secp521r1_sha512` | `0x0603` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `rsa_pss_rsae_sha256` | `0x0804` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `rsa_pss_rsae_sha384` | `0x0805` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `rsa_pss_rsae_sha512` | `0x0806` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
+| `ed25519` | `0x0807` | RFC-ietf-tls-rfc8446bis-13 |  |
+| `ed448` | `0x0808` | RFC-ietf-tls-rfc8446bis-13 |  |
 | `rsa_pss_pss_sha256` | `0x0809` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `rsa_pss_pss_sha384` | `0x080A` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `rsa_pss_pss_sha512` | `0x080B` | RFC-ietf-tls-rfc8446bis-13 | 2032+ |
 | `ecdsa_brainpoolP256r1tls13_sha256` | `0x081A` | RFC 8734 | 2032+ |
 | `ecdsa_brainpoolP384r1tls13_sha384` | `0x081B` | RFC 8734 | 2032+ |
 | `ecdsa_brainpoolP512r1tls13_sha512` | `0x081C` | RFC 8734 | 2032+ |
+| `mldsa44` | `0x0904` | draft-ietf-tls-mldsa-00 |  |
+| `mldsa65` | `0x0905` | draft-ietf-tls-mldsa-00 |  |
+| `mldsa87` | `0x0906` | draft-ietf-tls-mldsa-00 |  |
 <!-- AUTOGEN:END tls-bsi-12-9 -->
 
 ### 12.10 TLS 1.3 `signature_algorithms_cert` Extension (TR-02102-2 §3.4.3 Table 12)
@@ -687,9 +710,9 @@ Adds three PKCS #1 v1.5 entries to Table 11; their `use up to` is 2025 (PKCS #1 
 |:---|:---|:---|:---|
 | `TLS_AES_128_GCM_SHA256` | `0x13,0x01` | ✓ Approved | ✅ Recommended (use up to 2032+) |
 | `TLS_AES_256_GCM_SHA384` | `0x13,0x02` | ✓ Approved | ✅ Recommended (use up to 2032+) |
-| `TLS_CHACHA20_POLY1305_SHA256` | `0x13,0x03` | — | — |
+| `TLS_CHACHA20_POLY1305_SHA256` | `0x13,0x03` | — | ⊖ Not recommended |
 | `TLS_AES_128_CCM_SHA256` | `0x13,0x04` | ✓ Approved | ✅ Recommended (use up to 2032+) |
-| `TLS_AES_128_CCM_8_SHA256` | `0x13,0x05` | ✓ Approved | — |
+| `TLS_AES_128_CCM_8_SHA256` | `0x13,0x05` | ✓ Approved | ◌ Ambiguous |
 <!-- AUTOGEN:END tls-bsi-12-11 -->
 
 ### 12.12 TLS Extensions (TR-02102-2 §3.3.4, §3.4.5)

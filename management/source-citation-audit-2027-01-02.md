@@ -335,8 +335,21 @@ agree, no identifier of the tables lacks an entry. Changes:
   `not recommended` with the term `not-recommended`.
 - §3.4.2 announces `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`: both groups are `pending`.
 
-**Open.** 100 TLS identifiers without a BSI block remain (84 cipher suites, 9 groups, 7 signature schemes); the
-tables cover their class and do not list them. Statements of TR-02102-2 without a registry object: the TLS
+**2027-01-02, TLS identifiers the tables do not list (applied).** The 100 remaining identifiers (84 cipher
+suites, 9 groups, 7 signature schemes) carry a BSI block; every entry of `cr-tls.yaml` has one now.
+
+| Group | Count | Status | Basis |
+|:---|:---|:---|:---|
+| Cipher suites with a SHA-1 MAC | 51 | `not recommended` (rule) | TR-02102-1 Remark 4.2 |
+| `tls-sig:rsa_pkcs1_sha1`, `ecdsa_sha1` | 2 | `not recommended` (rule) | TR-02102-1 Remark 4.2 |
+| `TLS_RSA_WITH_*` (RSA key transport), including `TLS_RSA_WITH_NULL_MD5` | 10 | `not recommended` | TR-02102-1 §1.5 |
+| ChaCha20-Poly1305 cipher suites | 7 | `not recommended` (rule) | TR-02102-1 §3.2 |
+| `tls-group:ffdhe2048` | 1 | `not recommended` (rule) | TR-02102-2 Table 14 |
+| `CCM_8`, `DH_anon` and NULL cipher suites with SHA-2 | 16 | `ambiguous` | Tables 3 to 5 and 13 |
+| `x25519`, `x448`, `ffdhe6144`, `ffdhe8192`, `X25519MLKEM768`, `MLKEM512`, `MLKEM768`, `MLKEM1024` | 8 | `ambiguous` | Tables 6 and 10 |
+| `ed25519`, `ed448`, `mldsa44`, `mldsa65`, `mldsa87` | 5 | `ambiguous` | Tables 11 and 12 |
+
+**Open.** Statements of TR-02102-2 without a registry object: the TLS
 versions (Table 2), the PSK modes `psk_ke` and `psk_dhe_ke` (Table 9), 0-RTT data, `truncated_hmac`, the
 Heartbeat, Encrypt-then-MAC and Extended Master Secret extensions, and the TLS 1.2 signature and hash
 identifiers of Tables 7 and 8. The IKEv2 authentication methods of TR-02102-3 Table 7 (ECDSA, RSASSA-PSS,

@@ -404,7 +404,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 <!-- AUTOGEN:BEGIN authority-improvement-summary -->
 | Class | What the Authority should do | BSI | CNSA | IETF | NIST |
 |:---|:---|---:|---:|---:|---:|
-| Ambiguous | State a position on a variant of a mechanism it already covers | 67 | 0 | 9 | 0 |
+| Ambiguous | State a position on a variant of a mechanism it already covers | 96 | 0 | 9 | 0 |
 | Pending | Complete the announced inclusion | 3 | 0 | 0 | 0 |
 | Silent, another authority objects | Say explicitly that the object is legacy or not to be used | 51 | 18 | 2 | 0 |
 | Silent, another authority accepts | Evaluate the object | 42 | 34 | 9 | 0 |
@@ -485,6 +485,35 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Ambiguous | ``hmac-md5-96`` | ambiguous | IETF conditional; NIST broken | `TR-02102-1 v2026-01 §5.2, Table 4.1` |
 | Ambiguous | ``AES OFB`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 3.2` |
 | Ambiguous | ``AES CFB128`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 3.2` |
+| Ambiguous | ``TLS_DH_anon_WITH_AES_128_CBC_SHA256`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DH_anon_WITH_AES_256_CBC_SHA256`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DH_anon_WITH_AES_128_GCM_SHA256`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DH_anon_WITH_AES_256_GCM_SHA384`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DHE_PSK_WITH_NULL_SHA256`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DHE_PSK_WITH_NULL_SHA384`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_RSA_PSK_WITH_NULL_SHA256`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_RSA_PSK_WITH_NULL_SHA384`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_AES_128_CCM_8_SHA256`` | ambiguous | IANA not recommended; NIST approved | `TR-02102-2 v2026-01 §3.4.4 Table 13` |
+| Ambiguous | ``TLS_ECDHE_PSK_WITH_NULL_SHA256`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_ECDHE_PSK_WITH_NULL_SHA384`` | ambiguous | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DHE_RSA_WITH_AES_128_CCM_8`` | ambiguous | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_DHE_RSA_WITH_AES_256_CCM_8`` | ambiguous | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8`` | ambiguous | IANA not recommended; NIST approved | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_ECDHE_ECDSA_WITH_AES_256_CCM_8`` | ambiguous | IANA not recommended; NIST approved | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``TLS_ECDHE_PSK_WITH_AES_128_CCM_8_SHA256`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.1 Tables 3 to 5` |
+| Ambiguous | ``tls-group:x25519`` | ambiguous | IANA recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:x448`` | ambiguous | IANA recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:ffdhe6144`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:ffdhe8192`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:MLKEM512`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:MLKEM768`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:MLKEM1024`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-group:X25519MLKEM768`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.3.2 Table 6, §3.4.2 Table 10` |
+| Ambiguous | ``tls-sig:ed25519`` | ambiguous | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Tables 11 and 12` |
+| Ambiguous | ``tls-sig:ed448`` | ambiguous | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Tables 11 and 12` |
+| Ambiguous | ``tls-sig:mldsa44`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.4.3 Tables 11 and 12` |
+| Ambiguous | ``tls-sig:mldsa65`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.4.3 Tables 11 and 12` |
+| Ambiguous | ``tls-sig:mldsa87`` | ambiguous | IANA not recommended | `TR-02102-2 v2026-01 §3.4.3 Tables 11 and 12` |
 | Pending | ``HQC`` | pending | — | `TR-02102-1 v2026-01 §2.4.4` |
 | Pending | ``tls-group:SecP256r1MLKEM768`` | pending | IANA not recommended | `TR-02102-2 v2026-01 §3.4.2` |
 | Pending | ``tls-group:SecP384r1MLKEM1024`` | pending | IANA not recommended | `TR-02102-2 v2026-01 §3.4.2` |
