@@ -64,9 +64,9 @@ Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 
 | `ecdsa-sha2-nistp256` | ◯ MAY (RFC 5656) | ❌ Deprecated | ✓ Approved |  |
 | `ecdsa-sha2-nistp384` | ◯ MAY (RFC 5656) | ✓ Approved | ✓ Approved |  |
 | `ecdsa-sha2-nistp521` | ◯ MAY (RFC 5656) | ✓ Approved | ✓ Approved |  |
-| `rsa-sha2-256` | ✓ SHOULD (RFC 8332 §3.3) | ✓ Approved | ✓ Approved | RSA ≥ 3072 bits recommended; ≥ 2048 transitional through 2030 |
-| `rsa-sha2-512` | ✓ SHOULD (RFC 8332 §3.3) | ✓ Approved | ✓ Approved | RSA ≥ 3072 bits recommended |
-| `ssh-rsa` | ❌ SHOULD NOT (RFC 8332 §3.3) | 🚫 Disallowed | 🚫 Disallowed | RSA with SHA-1; OpenSSH disabled by default since 8.8 |
+| `rsa-sha2-256` | ✓ SHOULD (RFC 8332 §3) | ✓ Approved | ✓ Approved | RSA ≥ 3072 bits recommended; ≥ 2048 transitional through 2030 |
+| `rsa-sha2-512` | ✓ SHOULD (RFC 8332 §3) | ✓ Approved | ✓ Approved | RSA ≥ 3072 bits recommended |
+| `ssh-rsa` | ❌ SHOULD NOT (RFC 8332 §5.2) | 🚫 Disallowed | 🚫 Disallowed | RSA with SHA-1; OpenSSH disabled by default since 8.8 |
 | `ssh-dss` | ❌ SHOULD NOT (RFC 4253) | 🚫 Disallowed | 🚫 Disallowed | DSA-1024 with SHA-1 |
 <!-- AUTOGEN:END ssh-host-auth -->
 
@@ -163,9 +163,9 @@ Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2
 | `ipsec-esp:aes-128-cbc` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✅ MUST (RFC 8247 §2.1) | ✓ Approved | ⚠ Conditional — requires separate integrity transform (HMAC-SHA-2 or AES-XCBC-MAC) | no AEAD; RFC 4106 (ESP) and RFC 5282 (IKE) define AEAD alternatives |
 | `ipsec-esp:aes-256-cbc` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✅ MUST (RFC 8247 §2.1) | ✓ Approved | ⚠ Conditional — requires separate integrity transform (HMAC-SHA-2 or AES-XCBC-MAC) | no AEAD; RFC 4106 (ESP) and RFC 5282 (IKE) define AEAD alternatives |
 | `ipsec-esp:3des-cbc` | ESP: ❌ SHOULD NOT (RFC 8221 §5)<br>IKEv2: ◯ MAY (RFC 8247 §2.1) | 🚫 Disallowed | 🚫 Disallowed | 64-bit block; birthday-bound vulnerable above 32 GB |
-| `ipsec-esp:aes-128-ctr` | ◯ MAY (RFC 8221 §5) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
-| `ipsec-esp:aes-192-ctr` | ◯ MAY (RFC 8221 §5) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
-| `ipsec-esp:aes-256-ctr` | ◯ MAY (RFC 8221 §5) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
+| `ipsec-esp:aes-128-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
+| `ipsec-esp:aes-192-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
+| `ipsec-esp:aes-256-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
 | `ipsec-esp:des-cbc` | 🚫 MUST NOT (RFC 8221 §5) | 💥 Broken | 🚫 Disallowed | 56-bit key; brute-forceable |
 <!-- AUTOGEN:END ipsec-esp-encryption -->
 
@@ -178,9 +178,9 @@ Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2
 <!-- AUTOGEN:BEGIN ipsec-integrity -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `ipsec-auth:hmac-sha2-256-128` | ESP: ✅ MUST (RFC 8221 §6; RFC 4868)<br>IKEv2: ✅ MUST (RFC 8247 §2.2; PRF_HMAC_SHA2_256 is also MUST as IKEv2 PRF) | ✓ Approved | ✅ Recommended | truncated to 128 bits per RFC 4868 |
+| `ipsec-auth:hmac-sha2-256-128` | ESP: ✅ MUST (RFC 8221 §6; RFC 4868)<br>IKEv2: ✅ MUST (RFC 8247 §2.3; PRF_HMAC_SHA2_256 is also MUST as IKEv2 PRF (§2.2)) | ✓ Approved | ✅ Recommended | truncated to 128 bits per RFC 4868 |
 | `ipsec-auth:hmac-sha2-384-192` | (RFC 4868) | ✓ Approved | ✅ Recommended | truncated to 192 bits per RFC 4868 |
-| `ipsec-auth:hmac-sha2-512-256` | ESP: ✓ SHOULD (RFC 8221 §6; RFC 4868)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.2; SHOULD+ as IKEv2 PRF) | ✓ Approved | ✅ Recommended | truncated to 256 bits per RFC 4868 |
+| `ipsec-auth:hmac-sha2-512-256` | ESP: ✓ SHOULD (RFC 8221 §6; RFC 4868)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.3; SHOULD+ as IKEv2 PRF (§2.2)) | ✓ Approved | ✅ Recommended | truncated to 256 bits per RFC 4868 |
 | `ipsec-auth:aes-xcbc-96` | ✓ SHOULD (RFC 8221 §6; RFC 3566) | ⚠ Conditional | ✓ Approved | RFC 3566; SHOULD for IoT, MAY for general VPN; 96-bit truncation |
 | `ipsec-auth:hmac-sha1-96` | ⚠ MUST- (RFC 8221 §6) | ❌ Deprecated | 🚫 Disallowed | downgraded from MUST to MUST-; SHA-1 collision-vulnerable |
 | `ipsec-auth:aes-cmac-96` | (RFC 4494) | ✓ Approved | ✓ Approved | RFC 4494; not addressed in RFC 8221 / RFC 8247 |
@@ -437,7 +437,7 @@ The Schedule gives one Status per Algorithm, Parameter and Use. The Table states
 
 ### 5.1 CA and OCSP Responder Signing
 
-> **Authorities:** IETF RFC 5280 (X.509 profile) — does not normatively specify algorithm preferences; CA/Browser Forum Baseline Requirements §6.1.5 (the de-facto authority for publicly-trusted CAs); NIST SP 800-57 Part 3 + SP 800-131A Rev 2; BSI TR-02102-1 v2026-01 §3.5/§3.6. The IETF column shows CA/Browser Forum BR status since RFC 5280 itself does not constrain algorithm choice.
+> **Authorities:** IETF RFC 5280 (X.509 profile) — does not normatively specify algorithm preferences; CA/Browser Forum Baseline Requirements §6.1.5 (the de-facto authority for publicly-trusted CAs); NIST SP 800-57 Part 3 + SP 800-131A Rev 2; BSI TR-02102-1 v2026-01 §5.3. The IETF column shows CA/Browser Forum BR status since RFC 5280 itself does not constrain algorithm choice.
 
 | Public key algorithm / key size | Hash | Padding | CABF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|:---|:---|
@@ -516,20 +516,20 @@ The Schedule gives one Status per Algorithm, Parameter and Use. The Table states
 <!-- AUTOGEN:BEGIN kerberos -->
 | Mechanism | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|:---|
-| Encryption | `krb:aes128-cts-hmac-sha1-96` | ◯ MAY (RFC 3962) | ❌ Deprecated | ✓ Approved | AES-128-CBC + HMAC-SHA-1 truncated to 96 bits; RFC 3962; SHA-1 used in MAC, not signature — still acceptable |
-| Encryption | `krb:aes256-cts-hmac-sha1-96` | ◯ MAY (RFC 3962) | ❌ Deprecated | ✓ Approved | AES-256-CBC + HMAC-SHA-1 truncated to 96 bits; RFC 3962 |
+| Encryption | `krb:aes128-cts-hmac-sha1-96` | ◯ MAY (RFC 3962) | ❌ Deprecated | ⊖ Not recommended | AES-128-CBC + HMAC-SHA-1 truncated to 96 bits; RFC 3962; SHA-1 used in MAC, not signature — still acceptable |
+| Encryption | `krb:aes256-cts-hmac-sha1-96` | ◯ MAY (RFC 3962) | ❌ Deprecated | ⊖ Not recommended | AES-256-CBC + HMAC-SHA-1 truncated to 96 bits; RFC 3962 |
 | Encryption | `krb:aes128-cts-hmac-sha256-128` | ✓ SHOULD (RFC 8009) | ✓ Approved | ✅ Recommended | AES-128-CBC + HMAC-SHA-256 truncated to 128 bits; RFC 8009 |
 | Encryption | `krb:aes256-cts-hmac-sha384-192` | ✓ SHOULD (RFC 8009) | ✓ Approved | ✅ Recommended | AES-256-CBC + HMAC-SHA-384 truncated to 192 bits; RFC 8009 |
-| Encryption | `krb:des-cbc-md5` | ❌ SHOULD NOT (RFC 6649) | 💥 Broken | 🚫 Disallowed | DES-CBC + MD5 (legacy); RFC 6649 deprecates DES variants; **shall not** be used |
-| Encryption | `krb:rc4-hmac` | ❌ SHOULD NOT (RFC 8429) | 💥 Broken | 🚫 Disallowed | RC4 + HMAC-MD5; RFC 8429 |
-| Encryption | `krb:rc4-hmac-exp` | ❌ SHOULD NOT (RFC 6649) | 💥 Broken | 🚫 Disallowed | RC4 + HMAC-MD5 (40-bit export-grade); RFC 6649 deprecates |
-| Encryption | `krb:des3-cbc-sha1-kd` | ❌ SHOULD NOT (RFC 8429) | 🚫 Disallowed | 🚫 Disallowed | 3DES-CBC + HMAC-SHA-1 with key derivation; RFC 8429 |
-| Integrity (MAC) | `krb:hmac-sha1` | ◯ MAY (RFC 3962) | ❌ Deprecated | ⚠ Conditional | HMAC-SHA-1 (truncated to 96 bits in Kerberos contexts); NIST permits HMAC-SHA-1 at 112-bit security through 2030; BSI cautious |
+| Encryption | `krb:des-cbc-md5` | ❌ SHOULD NOT (RFC 6649) | 💥 Broken | — Not addressed | DES-CBC + MD5 (legacy); RFC 6649 deprecates DES variants; **shall not** be used |
+| Encryption | `krb:rc4-hmac` | ❌ SHOULD NOT (RFC 8429) | 💥 Broken | ⊖ Not recommended | RC4 + HMAC-MD5; RFC 8429 |
+| Encryption | `krb:rc4-hmac-exp` | ❌ SHOULD NOT (RFC 6649) | 💥 Broken | ⊖ Not recommended | RC4 + HMAC-MD5 (40-bit export-grade); RFC 6649 deprecates |
+| Encryption | `krb:des3-cbc-sha1-kd` | ❌ SHOULD NOT (RFC 8429) | 🚫 Disallowed | ⊖ Not recommended | 3DES-CBC + HMAC-SHA-1 with key derivation; RFC 8429 |
+| Integrity (MAC) | `krb:hmac-sha1` | ◯ MAY (RFC 3962) | ❌ Deprecated | ⊖ Not recommended | HMAC-SHA-1 (truncated to 96 bits in Kerberos contexts); NIST permits HMAC-SHA-1 at 112-bit security through 2030; BSI cautious |
 | Integrity (MAC) | `krb:hmac-sha256-128` | ✓ SHOULD (RFC 8009) | ✓ Approved | ✅ Recommended | HMAC-SHA-256 truncated to 128 bits |
 | Integrity (MAC) | `krb:hmac-sha384-192` | ✓ SHOULD (RFC 8009) | ✓ Approved | ✅ Recommended | HMAC-SHA-384 truncated to 192 bits |
-| Key exchange (PKINIT) | `krb:pkinit-dh-2048` | ◯ MAY (RFC 4556) | ✓ Approved | 🔜 Transitional (use up to 2030) | PKINIT Diffie-Hellman ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
-| Key exchange (PKINIT) | `krb:pkinit-dh-3072` | ◯ MAY (RFC 4556) | ✓ Approved | ✓ Approved | PKINIT Diffie-Hellman ≥ 3072 bits; meets BSI ≥3000-bit requirement |
-| Key exchange (PKINIT) | `krb:pkinit-rsa-2048` | ◯ MAY (RFC 4556) | 🚫 Disallowed | 🔜 Transitional (use up to 2030) | PKINIT RSA key transport ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
+| Key exchange (PKINIT) | `krb:pkinit-dh-2048` | ◯ MAY (RFC 4556) | ✓ Approved | ⊖ Not recommended | PKINIT Diffie-Hellman ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
+| Key exchange (PKINIT) | `krb:pkinit-dh-3072` | ◯ MAY (RFC 4556) | ✓ Approved | ✅ Recommended | PKINIT Diffie-Hellman ≥ 3072 bits; meets BSI ≥3000-bit requirement |
+| Key exchange (PKINIT) | `krb:pkinit-rsa-2048` | ◯ MAY (RFC 4556) | 🚫 Disallowed | ⊖ Not recommended | PKINIT RSA key transport ≥ 2048 bits; RFC 4556 PKINIT pre-authentication |
 <!-- AUTOGEN:END kerberos -->
 
 > **Password RNG:** SP 800-90A DRBG — recommended for random password generation (algorithm-level guidance lives in `cryptographic-algorithm-status.md` §10).
@@ -549,15 +549,15 @@ The Schedule gives one Status per Algorithm, Parameter and Use. The Table states
 <!-- AUTOGEN:BEGIN dnssec-zone-signing -->
 | Algorithm | Description | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|:---|
-| `dnssec:RSASHA256` | RSA + SHA-256 | ✅ MUST (RFC 8624 §3.1) | ✓ Approved | ✓ Approved | RFC 8624 §3.1; mandatory for new signing |
-| `dnssec:RSASHA512` | RSA + SHA-512 | ❌ SHOULD NOT (RFC 8624 §3.1) | ✓ Approved | ✓ Approved | RFC 8624 §3.1: validation MUST, but signing NOT RECOMMENDED |
+| `dnssec:RSASHA256` | RSA + SHA-256 | ✅ MUST (RFC 8624 §3.1) | ✓ Approved | ⊖ Not recommended | RFC 8624 §3.1; mandatory for new signing |
+| `dnssec:RSASHA512` | RSA + SHA-512 | ❌ SHOULD NOT (RFC 8624 §3.1) | ✓ Approved | ⊖ Not recommended | RFC 8624 §3.1: validation MUST, but signing NOT RECOMMENDED |
 | `dnssec:ECDSAP256SHA256` | ECDSA P-256 + SHA-256 | ✅ MUST (RFC 8624 §3.1) | ❌ Deprecated | ✅ Recommended | recommended default for new zones |
 | `dnssec:ECDSAP384SHA384` | ECDSA P-384 + SHA-384 | ◯ MAY (RFC 8624 §3.1) | ✓ Approved | ✅ Recommended | RFC 8624 §3.1: signing MAY, validation RECOMMENDED |
-| `dnssec:ED25519` | EdDSA Curve25519 | ✓ SHOULD (RFC 8624 §3.1; RFC 8080) | ❌ Deprecated | ✅ Recommended | expected future default per RFC 8624 §3.1 |
-| `dnssec:ED448` | EdDSA Curve448 | ◯ MAY (RFC 8624 §3.1; RFC 8080) | ✓ Approved | ✓ Approved | RFC 8624 §3.1: signing MAY, validation RECOMMENDED |
+| `dnssec:ED25519` | EdDSA Curve25519 | ✓ SHOULD (RFC 8624 §3.1; RFC 8080) | ❌ Deprecated | — Not addressed | expected future default per RFC 8624 §3.1 |
+| `dnssec:ED448` | EdDSA Curve448 | ◯ MAY (RFC 8624 §3.1; RFC 8080) | ✓ Approved | — Not addressed | RFC 8624 §3.1: signing MAY, validation RECOMMENDED |
 | `dnssec:RSASHA1` | RSA + SHA-1 (legacy) | ❌ SHOULD NOT (RFC 8624 §3.1) | 🚫 Disallowed | 🚫 Disallowed | RFC 8624 §3.1: validation MUST (legacy), signing NOT RECOMMENDED |
 | `dnssec:RSASHA1-NSEC3-SHA1` | RSA + SHA-1 with NSEC3 hash (legacy) | ❌ SHOULD NOT (RFC 8624 §3.1) | 🚫 Disallowed | 🚫 Disallowed | NSEC3 (RFC 5155) variant of RSASHA1 |
-| `dnssec:RSAMD5` | RSA + MD5 | 🚫 MUST NOT (RFC 8624 §3.1) | 💥 Broken | 🚫 Disallowed | RFC 8624 §3.1 |
+| `dnssec:RSAMD5` | RSA + MD5 | 🚫 MUST NOT (RFC 8624 §3.1) | 💥 Broken | ⊖ Not recommended | RFC 8624 §3.1 |
 | `dnssec:DSA` | DSA + SHA-1 | 🚫 MUST NOT (RFC 8624 §3.1) | 🚫 Disallowed | 🚫 Disallowed | RFC 8624 §3.1 |
 | `dnssec:DSA-NSEC3-SHA1` | DSA + SHA-1 with NSEC3 hash | 🚫 MUST NOT (RFC 8624 §3.1) | 🚫 Disallowed | 🚫 Disallowed | NSEC3 variant of DSA |
 <!-- AUTOGEN:END dnssec-zone-signing -->
@@ -571,13 +571,13 @@ The Schedule gives one Status per Algorithm, Parameter and Use. The Table states
 <!-- AUTOGEN:BEGIN dnssec-tsig -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `dnssec-tsig:hmac-sha1` | ✅ MUST (RFC 8945 §6) | ❌ Deprecated | ⚠ Conditional | mandatory for interop; HMAC-SHA-1 still acceptable through 2030 |
-| `dnssec-tsig:hmac-sha224` | ◯ MAY (RFC 8945 §6) | ❌ Deprecated | ✓ Approved |  |
+| `dnssec-tsig:hmac-sha1` | ✅ MUST (RFC 8945 §6) | ❌ Deprecated | ⊖ Not recommended | mandatory for interop; HMAC-SHA-1 still acceptable through 2030 |
+| `dnssec-tsig:hmac-sha224` | ◯ MAY (RFC 8945 §6) | ❌ Deprecated | ◌ Ambiguous |  |
 | `dnssec-tsig:hmac-sha256` | ✅ MUST (RFC 8945 §6) | ✓ Approved | ✅ Recommended | RFC 8945 §6 mandatory |
 | `dnssec-tsig:hmac-sha384` | ◯ MAY (RFC 8945 §6) | ✓ Approved | ✅ Recommended |  |
 | `dnssec-tsig:hmac-sha512` | ◯ MAY (RFC 8945 §6) | ✓ Approved | ✅ Recommended |  |
-| `dnssec-tsig:gss-tsig` | ◯ MAY (RFC 3645) | ✓ Approved | ✓ Approved |  |
-| `dnssec-tsig:hmac-md5` | ◯ MAY (RFC 8945 §6) | 💥 Broken | 🚫 Disallowed | RFC 8945 retains for backward compat; **shall not** be used per NIST/BSI |
+| `dnssec-tsig:gss-tsig` | ◯ MAY (RFC 3645) | ✓ Approved | — Not addressed |  |
+| `dnssec-tsig:hmac-md5` | ◯ MAY (RFC 8945 §6) | 💥 Broken | ◌ Ambiguous | RFC 8945 retains for backward compat; **shall not** be used per NIST/BSI |
 <!-- AUTOGEN:END dnssec-tsig -->
 
 ### 8.3 Key Management

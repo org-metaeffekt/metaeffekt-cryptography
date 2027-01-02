@@ -118,6 +118,13 @@ def normalise_md_status(text: str) -> dict:
     # Not approved (no status assigned in the catalogue of the authority)
     elif text.startswith("⊘"):
         result["status"] = "non-approved"
+    # No verdict: announced, ambiguous (absent from the list of the mechanism); stated as not recommended
+    elif text.startswith("⏳"):
+        result["status"] = "pending"
+    elif text.startswith("◌"):
+        result["status"] = "ambiguous"
+    elif text.startswith("⊖"):
+        result["status"] = "not recommended"
     # Deprecated (various forms)
     elif "❌" in text:
         result["status"] = "deprecated"
@@ -635,7 +642,7 @@ def compare_status(md_normalised: dict, yaml_auth: dict, authority: str) -> tupl
 
     # If markdown says not_addressed
     if md_status == "not_addressed":
-        if yaml_status is None:
+        if yaml_status is None or yaml_status == "not addressed":
             return True, "both not addressed"
         else:
             return False, f"md=not_addressed yaml={yaml_status}"
@@ -711,6 +718,11 @@ _RESTRICTIVENESS = {
     "approved": 2,
     "conditional": 3,
     "transitional": 4,
+    # no verdict: more specific than a positive status of the family, weaker than any objection
+    "pending": 4.2,
+    "ambiguous": 4.4,
+    "not addressed": 4.6,
+    "not recommended": 4.8,
     "non-approved": 5,
     "deprecated": 6,
     "disallowed": 7,
@@ -775,6 +787,10 @@ def format_authority_cell(auth_data: dict) -> str:
         "conditional": "⚠",
         "transitional": "🔜",
         "non-approved": "⊘",
+        "not recommended": "⊖",
+        "pending": "⏳",
+        "ambiguous": "◌",
+        "not addressed": "—",
         "deprecated": "❌",
         "disallowed": "🚫",
         "broken": "🚫",
@@ -786,6 +802,10 @@ def format_authority_cell(auth_data: dict) -> str:
         "conditional": "Conditional",
         "transitional": "Transitional",
         "non-approved": "Not approved",
+        "not recommended": "Not recommended",
+        "pending": "Pending",
+        "ambiguous": "Ambiguous",
+        "not addressed": "Not addressed",
         "deprecated": "Deprecated",
         "disallowed": "Disallowed",
         "broken": "Broken",

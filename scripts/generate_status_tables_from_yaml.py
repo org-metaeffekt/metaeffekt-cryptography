@@ -65,6 +65,10 @@ BSI_STATUS_DISPLAY = {
     "deprecated":   "❌ Deprecated",
     "disallowed":   "🚫 Disallowed",
     "broken":       "💥 Broken",
+    "not recommended": "⊖ Not recommended",
+    "pending":      "⏳ Pending",
+    "ambiguous":    "◌ Ambiguous",
+    "not addressed": "— Not addressed",
 }
 
 NIST_STATUS_DISPLAY = {
@@ -75,6 +79,10 @@ NIST_STATUS_DISPLAY = {
     "deprecated":   "❌ Deprecated",
     "disallowed":   "🚫 Disallowed",
     "broken":       "💥 Broken",
+    "not recommended": "⊖ Not recommended",
+    "pending":      "⏳ Pending",
+    "ambiguous":    "◌ Ambiguous",
+    "not addressed": "— Not addressed",
 }
 
 IETF_LEVEL_DISPLAY = {
@@ -856,6 +864,7 @@ def main():
     sections_authority = {
         "authority-divergence-summary": derived.render_divergence_summary(),
         **derived.render_divergence_sections(),
+        **derived.render_improvement_sections(registry),
     }
 
     sections_registry = {

@@ -22,7 +22,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 |------------|------:|-------|
 | `InstanceValidationSymmetricTest` | 101 | All 90 symmetric entries (incl. 2TDEA, RC4-HMAC-EXP, CAST3, Magma, SM1, SSF33 and the eight generic mode entries CBC, CCM, CFB, CTR, EAX, ECB, GCM, OFB) |
 | `InstanceValidationHashMacTest` | 78 | All 67 hash + MAC entries (incl. HAS-160, HMAC-MD5, GMAC, GOST HMACs, GOST-28147-MAC, compact no-dash SHA/SHA3/HMACSHA alias forms) |
-| `InstanceValidationAsymmetricTest` | 85 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
+| `InstanceValidationAsymmetricTest` | 86 | All asymmetric families (incl. DLIES, MLS, SRTP; curve-typed ellipticCurve: redirect spellings, rule-based and non-approved curve postures, statuses without a verdict (BSI `not addressed`, `ambiguous`), Appendix H conditional curves, X25519 local names, curve compatibility, CNSA/BSI combination postures) |
 | `InstanceValidationPqcTest` | 65 | All 49 PQC entries (incl. ALTEQ, AIMer, HAETAE, NewHope, SPHINCS-256, qTESLA; pre-standard Round 3 names Kyber/Dilithium/Falcon/SPHINCS+ as multi-parameter patterns) |
 | `InstanceValidationKdfTest` | 33 | All 27 KDF families (incl. CatKDF, KeyCombine, SSL30-PRF, TLS10-PRF) |
 | `InstanceValidationRngTest` | 36 | All 30 RNG families (incl. OS entropy APIs) |
@@ -38,7 +38,7 @@ Build: `cd ae-pattern-validator && mvn clean verify`
 | `DocumentedExamplesTest` | 44 | Golden-output test of the documented CLI examples: every command of the module README against the output printed below it, every command of `management/registry-demo.md` against its stated expectation |
 | `AlgorithmRegistryTest` | 29 | Registry loading (incl. the extended assessment and identity fields; the source register is not an entry file), duplicate detection, OID index (incl. list-valued `oidMap` keys and per-value `oids` lists), cross-validation, coverage |
 | `CompositeValidationTest` | 11 | Composite entry loading, TLS/SSH/X.509 component resolution, authority-aware validation |
-| **Total** | **1513** | |
+| **Total** | **1514** | |
 
 ---
 

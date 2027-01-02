@@ -46,6 +46,10 @@ Examples: `AES-[128|192|256]-*` — AES with any of the listed key sizes, any mo
 | ❌ | **Deprecated** | Must not be used in new Designs | Deprecated | Legacy | — | SHOULD NOT | Legacy |
 | 🚫 | **Disallowed** | Must not be used at all | Disallowed | Not recommended | Not listed | MUST NOT | Legacy |
 | ⊘ | **Not approved** | Not on the authority's list of approved algorithms; no status assigned | Not in the status catalogue | — | Not in CNSA 2.0 | — | — |
+| ⊖ | **Not recommended** | Not endorsed, not forbidden; stated by the authority or following from a rule it states | — | Not recommended; below a stated minimum | — | — | — |
+| ⏳ | **Pending** | No verdict yet: the authority has announced that it intends to include the object | — | Announced | — | — | — |
+| ◌ | **Ambiguous** | No verdict: the authority treats the mechanism and its list should state this variant, but does not | — | Absent from the table of the mechanism | — | — | — |
+| — | **Not addressed** | No verdict: the authority's documents do not mention the object | — | Not mentioned | — | — | — |
 | 🚫 | **Broken** | Cryptographically compromised | — | — | — | — | — |
 
 > **NIST cells.** The NIST column states the status for **new protection** (sign, encrypt, establish keys, derive) under the transition schedule of 2026-12-30, with the schedule in brackets where the status changes over time. NIST's term *acceptable* is shown as ✓ Approved. Processing of already protected data (verify, decrypt) follows the *legacy use* rule of the schedule and is recorded in the registry (`processing`).
@@ -120,10 +124,10 @@ classification — shown only where TCG registers the algorithm.
 | `AES-[128\|192\|256]-GCM-SIV` | 128–256 bit | ⊘ Not approved | ✅ Recommended (TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) | RFC 8452; BSI TR-02102-1 | Nonce-misuse resistant; deterministic AEAD |
 | `AES-[128\|192\|256]-CTR` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A | No authentication; counter must never repeat with same key |
 | `AES-[128\|192\|256]-CBC` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A; BSI TR-02102-1 | Requires unpredictable (pseudorandom) IV; no integrity protection |
-| `AES-[128\|192\|256]-CFB[128]` | 128–256 bit | ✓ Approved | 🚫 Disallowed (Not in TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A | IV must be unique; not in BSI TR-02102-1 Table 3.2; rarely preferred over CTR |
-| `AES-[128\|192\|256]-OFB` | 128–256 bit | ✓ Approved | 🚫 Disallowed (Not in TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A | IV must be unique; not in BSI TR-02102-1 Table 3.2; malleable without MAC |
+| `AES-[128\|192\|256]-CFB[128]` | 128–256 bit | ✓ Approved | ◌ Ambiguous (TR-02102-1 v2026-01 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A | IV must be unique; not in BSI TR-02102-1 Table 3.2; rarely preferred over CTR |
+| `AES-[128\|192\|256]-OFB` | 128–256 bit | ✓ Approved | ◌ Ambiguous (TR-02102-1 v2026-01 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A | IV must be unique; not in BSI TR-02102-1 Table 3.2; malleable without MAC |
 | `AES-[128\|192\|256]-XTS` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table 3.1) | ✓ Approved (AES-256 only) | SP 800-38E; IEEE 1619 | **Storage encryption only**; BSI TR-02102-1 §3.1.2 acknowledges XTS-AES for disk encryption with caveats (pattern leakage across snapshots); not in Table 3.2 general modes |
-| `AES-[128\|192\|256]-ECB` | 128–256 bit | 🚫 Disallowed | 🚫 Disallowed (Not in TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) | SP 800-38A | Deterministic; reveals identical blocks; not in BSI TR-02102-1 Table 3.2 (recommended modes); prohibited for multi-block use |
+| `AES-[128\|192\|256]-ECB` | 128–256 bit | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §3.1.1) | ✓ Approved (AES-256 only) | SP 800-38A | Deterministic; reveals identical blocks; not in BSI TR-02102-1 Table 3.2 (recommended modes); prohibited for multi-block use |
 | `AES-KW-[128\|192\|256]` | 128–256 bit | ✓ Approved | — Not addressed in TR-02102-1 | — Not in CNSA 2.0 | SP 800-38F | Key-wrapping only; not a general encryption mode. KW/KWP recommended for key wrapping per BSI §3.3 |
 | `ChaCha20-Poly1305` | 256 bit | ⊘ Not approved | — Not in TR-02102-1; no dedicated stream ciphers recommended | ⊘ Not approved | RFC 8439; BSI TR-02102-2 | AEAD; constant-time; preferred when AES-NI unavailable. Not listed in TR-02102-1 §3.2 (stream ciphers not recommended); BSI-approved via TR-02102-2 for TLS use. Not in NIST FIPS approved list; not in CNSA 2.0 |
 
@@ -156,7 +160,7 @@ classification — shown only where TCG registers the algorithm.
 | `SHAKE256` | variable | 256 bit | ✓ Approved | — Not addressed in TR-02102-1 | ⊘ Not approved | — | FIPS 202 | XOF; use ≥ 64-byte (512-bit) output for 256-bit security; SHAKE256 not in BSI TR-02102-1 Table 4.1 |
 | `BLAKE2b-[256\|384\|512]` | variable | 128–256 bit | ⊘ Not approved | — Not addressed in TR-02102-1 | ⊘ Not approved | — | — | Not in NIST FIPS, BSI TR-02102-1, or CNSA list |
 | `BLAKE3` | variable | 128 bit | ⊘ Not approved | — Not addressed in TR-02102-1 | ⊘ Not approved | — | — | Not yet in NIST or BSI formal guidance |
-| `SHA-224` | 224 bit | 112 bit | ❌ Deprecated (deprecated through 2030, disallowed from 2031) | 🚫 Disallowed (Not in TR-02102-1 Table 4.1) | 🚫 Disallowed | — | FIPS 180-4; SP 800-131A | 112-bit security; acceptable through 2030; disallowed from 2031 per SP 800-131A Rev 3 IPD; prefer SHA-256 for new designs. BSI requires ≥120-bit security (240-bit hash output); SHA-224 not in TR-02102-1 Table 4.1 |
+| `SHA-224` | 224 bit | 112 bit | ❌ Deprecated (deprecated through 2030, disallowed from 2031) | ◌ Ambiguous (TR-02102-1 v2026-01 Table 4.1) | 🚫 Disallowed | — | FIPS 180-4; SP 800-131A | 112-bit security; acceptable through 2030; disallowed from 2031 per SP 800-131A Rev 3 IPD; prefer SHA-256 for new designs. BSI requires ≥120-bit security (240-bit hash output); SHA-224 not in TR-02102-1 Table 4.1 |
 | `SHA-1` | 160 bit | 69 bit (collision) | ❌ Deprecated (deprecated through 2030, disallowed from 2031) | 🚫 Disallowed (TR-02102-1 Remark 4.2) | 🚫 Disallowed | ❌ Legacy | SP 800-131A Rev 2 §9; BSI TR-02102-1 | **Disallowed for signatures, certificates, and collision-resistance** since 2013. Permitted only for HMAC-SHA-1 at legacy 112-bit security level through 2030 (NIST only). BSI: should never be used |
 | `MD5` | 128 bit | — | 🚫 Broken | — Not addressed in TR-02102-1 | ⊘ Not approved | — | SP 800-131A; RFC 6151 | Collision attacks demonstrated; disallowed for all security purposes. MD5 not mentioned in BSI TR-02102-1 |
 | `MD4` | 128 bit | — | 🚫 Broken | — Not addressed in TR-02102-1 | ⊘ Not approved | — | — | Broken |
@@ -193,8 +197,8 @@ classification — shown only where TCG registers the algorithm.
 | `RSAES-OAEP-[3072\|4096]-SHA-384-MGF1` | 128–150+ bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | SP 800-56B Rev 2; FIPS 186-5; BSI TR-02102-1; CNSA 2.0 | CNSA 2.0: transitional with RSA-3072+ and SHA-384 only |
 | `RSAES-OAEP-[3072\|4096]-[SHA-256\|SHA-512]-MGF1` | 128–150+ bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | SP 800-56B Rev 2; FIPS 186-5; BSI TR-02102-1 | CNSA mandates SHA-384 |
 | `RSAES-OAEP-2048-*` | 112 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | SP 800-56B Rev 2; FIPS 186-5 | CNSA requires ≥3072 bits. BSI requires ≥3000-bit RSA (§2.3.2) |
-| `RSAES-PKCS1-[2048\|3072\|4096]` | ≤112 bit | 🚫 Disallowed | 🚫 Disallowed (TR-02102-1 §1.5) | ⊘ Not approved | SP 800-131A Rev 2; FIPS 186-5 | PKCS#1 v1.5 encryption **disallowed for new use** (Bleichenbacher oracle; not IND-CCA2); legacy decryption only with caution. PKCS#1v1.5 padding explicitly not recommended by BSI (§1.5) |
-| `ECIES-[P-256\|P-384\|P-521]-*` | 128–192 bit | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.4) | ⊘ Not approved | BSI TR-02102-1 §3.6; SP 800-56A | Hybrid encryption; use ECDH + KDF + AEAD; not in CNSA suite |
+| `RSAES-PKCS1-[2048\|3072\|4096]` | ≤112 bit | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §1.5) | ⊘ Not approved | SP 800-131A Rev 2; FIPS 186-5 | PKCS#1 v1.5 encryption **disallowed for new use** (Bleichenbacher oracle; not IND-CCA2); legacy decryption only with caution. PKCS#1v1.5 padding explicitly not recommended by BSI (§1.5) |
+| `ECIES-[P-256\|P-384\|P-521]-*` | 128–192 bit | ⊘ Not approved | ◌ Ambiguous (TR-02102-1 v2026-01 Table B.3) | ⊘ Not approved | BSI TR-02102-1 §2.3.4, Table B.3 | Hybrid encryption; use ECDH + KDF + AEAD; not in CNSA suite. BSI recommends ECIES (§2.3.4) with the Brainpool curves of Table B.3; TR-02102-2 allows the NIST curves for TLS only |
 
 > ⚠ **RSAES-PKCS1 (v1.5):** The Bleichenbacher '98 attack and its variants (ROBOT 2017, Lucky Thirteen) allow ciphertext forgery and plaintext recovery. Disallowed for new implementations. Constant-time decryption with rejection of malformed messages is required even in legacy modes.
 
@@ -202,7 +206,7 @@ classification — shown only where TCG registers the algorithm.
 
 | Pattern | NIST Level | Security (classical / quantum) | NIST | BSI | CNSA | Notes |
 |:---|:---|:---|:---|:---|:---|:---|
-| `ML-KEM-512` | 1 | 128 / 128 bit | ✓ Approved (FIPS 203) | 🚫 Disallowed (TR-02102-1) | 🚫 Disallowed | Below BSI minimum (Category 3 required); CNSA mandates ML-KEM-1024 |
+| `ML-KEM-512` | 1 | 128 / 128 bit | ✓ Approved (FIPS 203) | ◌ Ambiguous (TR-02102-1 v2026-01 Table 2.7) | 🚫 Disallowed | BSI Table 2.7 lists only ML-KEM-768 and ML-KEM-1024 (Categories 3 and 5) and makes no statement on ML-KEM-512; CNSA mandates ML-KEM-1024 |
 | `ML-KEM-768` | 3 | 192 / 192 bit | ✓ Approved (FIPS 203) | ✅ Recommended (TR-02102-1 Table 2.7) | 🚫 Disallowed | NIST default recommendation; BSI requires hybrid with classical KEM until 2031; CNSA mandates ML-KEM-1024 |
 | `ML-KEM-1024` | 5 | 256 / 256 bit | ✓ Approved (FIPS 203) | ✅ Recommended (TR-02102-1 Table 2.7) | ✓ Approved (ML-KEM-1024 only) | CNSA 2.0 mandates this parameter set; BSI requires hybrid with classical KEM |
 
@@ -214,15 +218,15 @@ classification — shown only where TCG registers the algorithm.
 
 | Pattern | Security | NIST | BSI | CNSA | TCG | Sources | Notes |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `ECDH-P-384` | 192 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) | ✓ Standard | SP 800-56A Rev 3; FIPS 186-5; BSI TR-02102-1 §3.5; CNSA 2.0 | CNSA 2.0 transitional; will be replaced by ML-KEM-1024 |
-| `ECDH-P-256` | 128 bit | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) | ✓ Standard | SP 800-56A Rev 3; FIPS 186-5; BSI TR-02102-1 §3.5 | CNSA mandates P-384 only |
-| `ECDH-P-521` | 260 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) | ✓ Standard | SP 800-56A Rev 3; FIPS 186-5; BSI TR-02102-1 §3.5 | CNSA mandates P-384 only |
-| `ECDH-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]` | 128–256 bit | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved | ✓ Standard | BSI TR-02102-1 §3.5 | BSI-preferred alternative to NIST curves; not in NIST FIPS or CNSA |
-| `ECDH-[Curve25519\|X25519]` | 128 bit | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved | ✓ Standard | SP 800-186; RFC 7748 | Constant-time; default in TLS 1.3; not in CNSA. Curve25519/X25519 not in BSI TR-02102-1 or Table B.3 |
-| `ECDH-[Curve448\|X448]` | 224 bit | ⊘ Not approved | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved | ✓ Standard | SP 800-186; RFC 7748 | 224-bit security. Curve448/X448 not in BSI TR-02102-1 or Table B.3 |
-| `FFDH-[ffdhe3072\|ffdhe4096\|ffdhe6144\|ffdhe8192]` | 128–192 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✓ Approved (TR-02102-1 §2.3.5) | ⊘ Not approved | — | SP 800-56A; RFC 7919; BSI TR-02102-1; CNSA 2.0 | CNSA 2.0 transitional with DH ≥3072 |
-| `FFDH-ffdhe2048` | 112 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✓ Approved (TR-02102-1 §2.3.5) | ⊘ Not approved | — | SP 800-57; SP 800-56A | 112-bit security; CNSA requires ≥3072. 2048 < BSI 3000-bit DH minimum |
-| `FFDH-[1024\|1536]` | <112 bit | 🚫 Disallowed | ✓ Approved (TR-02102-1 §2.3.5) | ⊘ Not approved | — | SP 800-131A Rev 2 | Logjam attack; disallowed |
+| `ECDH-P-384` | 192 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) | ✓ Standard | SP 800-56A Rev 3; FIPS 186-5; BSI TR-02102-1 §2.3.6; CNSA 2.0 | CNSA 2.0 transitional; will be replaced by ML-KEM-1024 |
+| `ECDH-P-256` | 128 bit | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) | ✓ Standard | SP 800-56A Rev 3; FIPS 186-5; BSI TR-02102-1 §2.3.6 | CNSA mandates P-384 only |
+| `ECDH-P-521` | 260 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) | ✓ Standard | SP 800-56A Rev 3; FIPS 186-5; BSI TR-02102-1 §2.3.6 | CNSA mandates P-384 only |
+| `ECDH-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]` | 128–256 bit | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved | ✓ Standard | BSI TR-02102-1 §2.3.6 | BSI-preferred alternative to NIST curves; not in NIST FIPS or CNSA |
+| `ECDH-[Curve25519\|X25519]` | 128 bit | ⊘ Not approved | — Not addressed (TR-02102-1 and TR-02102-2 v2026-01) | ⊘ Not approved | ✓ Standard | SP 800-186; RFC 7748 | Constant-time; default in TLS 1.3; not in CNSA. Curve25519/X25519 not in BSI TR-02102-1 or Table B.3 |
+| `ECDH-[Curve448\|X448]` | 224 bit | ⊘ Not approved | — Not addressed (TR-02102-1 and TR-02102-2 v2026-01) | ⊘ Not approved | ✓ Standard | SP 800-186; RFC 7748 | 224-bit security. Curve448/X448 not in BSI TR-02102-1 or Table B.3 |
+| `FFDH-[ffdhe3072\|ffdhe4096\|ffdhe6144\|ffdhe8192]` | 128–192 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.5) | ⊘ Not approved | — | SP 800-56A; RFC 7919; BSI TR-02102-1; CNSA 2.0 | CNSA 2.0 transitional with DH ≥3072 |
+| `FFDH-ffdhe2048` | 112 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §2.3.5) | ⊘ Not approved | — | SP 800-57; SP 800-56A | 112-bit security; CNSA requires ≥3072. 2048 < BSI 3000-bit DH minimum |
+| `FFDH-[1024\|1536]` | <112 bit | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §2.3.5) | ⊘ Not approved | — | SP 800-131A Rev 2 | Logjam attack; disallowed |
 | `ECDH-secp256k1` | 128 bit | ⚠ Conditional (SP 800-186 App. H.2: blockchain applications) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) | — | — | Not in NIST SP 800-186; used in blockchain only. secp256k1 not in BSI Table B.3 recommended curves |
 
 > ⚠ **Ephemeral key agreement:** Static (non-ephemeral) ECDH and DH provide no forward secrecy. SP 800-56A requires ephemeral keys for forward-secret key establishment. TLS 1.3 mandates ECDHE or DHE.
@@ -241,21 +245,21 @@ SP 800-186 (February 2023) specifies the complete catalogue of NIST-approved ell
 | P-384 | secp384r1 | 192-bit | ✓ Approved | ✓ Approved | ✓ Standard | Required for NSS / CNSA 1.0; NSA baseline. Schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
 | P-521 | secp521r1 | 260-bit | ✓ Approved | ✓ Approved | — | Highest NIST prime curve security. Schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
 
-#### Montgomery Curves (SP 800-186 §2.3)
+#### Montgomery Curves (SP 800-186 §3.2.2)
 
 | Curve | Form | Cofactor h | Security | ECDH | Notes |
 |:---|:---|:---|:---|:---|:---|
 | Curve25519 | By = x³ + Ax² + x; A=486662, B=1 | 8 | 128-bit | ⊘ Not approved | Used as X25519 (RFC 7748); constant-time. Specified in SP 800-186, but no key agreement on it is in the NIST status catalogue |
 | Curve448 | By = x³ + Ax² + x; A=156326, B=1 | 4 | 224-bit | ⊘ Not approved | Used as X448 (RFC 7748); 224-bit security. Specified in SP 800-186, but no key agreement on it is in the NIST status catalogue |
 
-#### Twisted Edwards Curves (SP 800-186 §2.4)
+#### Twisted Edwards Curves (SP 800-186 §3.2.3)
 
 | Curve | Form | Cofactor h | Security | Signature | Notes |
 |:---|:---|:---|:---|:---|:---|
 | Edwards25519 | ax² + y² = 1 + dx²y²; a=−1, d=−121665/121666 | 8 | 128-bit | ❌ Deprecated (Ed25519) | Birationally equivalent to Curve25519; deterministic signing. Schedule of 2026-12-30: deprecated through 2027, disallowed from 2028 |
 | Edwards448 | ax² + y² = 1 + dx²y²; a=1, d=−39081 | 4 | 224-bit | ✓ Approved (Ed448) | Birationally equivalent to Curve448. Schedule of 2026-12-30: acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033 |
 
-#### Binary Curves (SP 800-186, Appendix G; all deprecated)
+#### Binary Curves (SP 800-186 §3.3; all deprecated)
 
 All K-series and B-series binary curves (K-163, K-233, K-283, K-409, K-571, B-163, B-233, B-283, B-409, B-571) defined in earlier FIPS 186 editions are **deprecated** in SP 800-186. They are not approved for new implementations due to implementation complexity and side-channel concerns. Under the schedule of 2026-12-30, K-163 and B-163 are disallowed, K/B-233 and K/B-283 are deprecated through 2027 and disallowed from 2028, and K/B-409 and K/B-571 are deprecated through 2032 and disallowed from 2033.
 
@@ -311,22 +315,22 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 
 | Pattern | Security | NIST | BSI | CNSA | TCG | Sources | Notes |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| `ECDSA-P-384-SHA-384` | 192 bit | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) | ✓ Standard | FIPS 186-5; SP 800-57; BSI TR-02102-1 §3.4; CNSA 2.0 | CNSA 2.0 transitional; will be replaced by ML-DSA-87 |
-| `ECDSA-P-256-[SHA-256\|SHA-384\|SHA-512]` | 128 bit | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) | ✓ Standard | FIPS 186-5; SP 800-57; BSI TR-02102-1 §3.4 | CNSA mandates P-384 only |
-| `ECDSA-P-521-[SHA-256\|SHA-384\|SHA-512]` | 260 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) | ✓ Standard | FIPS 186-5; SP 800-57; BSI TR-02102-1 §3.4 | CNSA mandates P-384 only |
+| `ECDSA-P-384-SHA-384` | 192 bit | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) | ✓ Standard | FIPS 186-5; SP 800-57; BSI TR-02102-1 §5.3.3; CNSA 2.0 | CNSA 2.0 transitional; will be replaced by ML-DSA-87 |
+| `ECDSA-P-256-[SHA-256\|SHA-384\|SHA-512]` | 128 bit | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) | ✓ Standard | FIPS 186-5; SP 800-57; BSI TR-02102-1 §5.3.3 | CNSA mandates P-384 only |
+| `ECDSA-P-521-[SHA-256\|SHA-384\|SHA-512]` | 260 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) | ✓ Standard | FIPS 186-5; SP 800-57; BSI TR-02102-1 §5.3.3 | CNSA mandates P-384 only |
 | `ECDSA-P-384-[SHA-256\|SHA-512]` | 192 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) | ✓ Standard | FIPS 186-5; SP 800-57 | CNSA mandates SHA-384 with P-384 |
-| `ECDSA-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]-*` | 128–256 bit | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved | ✓ Standard | BSI TR-02102-1 §3.4 | BSI-preferred alternative; not in NIST FIPS or CNSA |
+| `ECDSA-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]-*` | 128–256 bit | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved | ✓ Standard | BSI TR-02102-1 §5.3.3 | BSI-preferred alternative; not in NIST FIPS or CNSA |
 | `EdDSA-Ed25519` | 128 bit | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | — Not in TR-02102-1 | ⊘ Not approved | — | FIPS 186-5; RFC 8032 | Deterministic; immune to k-reuse; not in CNSA. EdDSA not in BSI TR-02102-1; BSI recommends ECDSA, ECKDSA/ECKCDSA, ECGDSA |
 | `EdDSA-Ed448` | 224 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | — Not in TR-02102-1 | ⊘ Not approved | — | FIPS 186-5; RFC 8032 | Deterministic; immune to k-reuse; not in CNSA. EdDSA not in BSI TR-02102-1; BSI recommends ECDSA, ECKDSA/ECKCDSA, ECGDSA |
-| `RSASSA-PSS-[3072\|4096\|7680\|15360]-SHA-384-*` | 128–256 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | ✓ Standard | FIPS 186-5; SP 800-131A; BSI TR-02102-1 §3.6; CNSA 2.0 | CNSA 2.0 transitional with RSA-3072+ and SHA-384 |
+| `RSASSA-PSS-[3072\|4096\|7680\|15360]-SHA-384-*` | 128–256 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | ✓ Standard | FIPS 186-5; SP 800-131A; BSI TR-02102-1 §5.3.1; CNSA 2.0 | CNSA 2.0 transitional with RSA-3072+ and SHA-384 |
 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-[SHA-256\|SHA-512]-*` | 128–256 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | ✓ Standard | FIPS 186-5; SP 800-131A | CNSA mandates SHA-384 |
 | `RSASSA-PSS-2048-[SHA-256\|SHA-384\|SHA-512]-*` | 112 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) | ✓ Standard | SP 800-131A Rev 2; SP 800-57 | CNSA requires ≥3072 bits. BSI requires ≥3000-bit RSA (§5.3.1) |
-| `RSASSA-PKCS1-[3072\|4096]-[SHA-256\|SHA-384\|SHA-512]` | 128–150+ bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🚫 Disallowed (TR-02102-1 §1.5) | ⊘ Not approved | ✓ Standard | FIPS 186-5 | PKCS#1 v1.5 **removed from FIPS 186-5 for new signing**; CNSA mandates PSS. PKCS#1v1.5 padding not recommended by BSI (§1.5, §5.3.1); use EMSA-PSS |
-| `RSASSA-PKCS1-2048-*` | 112 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🚫 Disallowed (TR-02102-1 §1.5) | ⊘ Not approved | ✓ Standard | FIPS 186-5; SP 800-131A | New signing disallowed per FIPS 186-5 |
+| `RSASSA-PKCS1-[3072\|4096]-[SHA-256\|SHA-384\|SHA-512]` | 128–150+ bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §1.5) | ⊘ Not approved | ✓ Standard | FIPS 186-5 | PKCS#1 v1.5 **removed from FIPS 186-5 for new signing**; CNSA mandates PSS. PKCS#1v1.5 padding not recommended by BSI (§1.5, §5.3.1); use EMSA-PSS |
+| `RSASSA-PKCS1-2048-*` | 112 bit | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §1.5) | ⊘ Not approved | ✓ Standard | FIPS 186-5; SP 800-131A | New signing disallowed per FIPS 186-5 |
 | `DSA-[2048\|3072]-[SHA-256\|SHA-384\|SHA-512]` | 112–128 bit | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | ⊘ Not approved | — | FIPS 186-5 §3.7 | DSA **removed from FIPS 186-5** for new use (2023) |
 | `ECDSA-[P-192\|secp192r1]` | 96 bit | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved | — | SP 800-131A Rev 2; FIPS 186-5 | Disallowed after 2013. P-192 below BSI 250-bit EC minimum |
 | `DSA-1024-*` | 80 bit | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | ⊘ Not approved | — | SP 800-131A Rev 2 | Disallowed after 2013. 1024 < 3000-bit BSI minimum |
-| `RSASSA-*-1024-*` | 80 bit | 🚫 Disallowed | 🚫 Disallowed (TR-02102-1 §1.5) | ⊘ Not approved | — | SP 800-131A Rev 2 | Disallowed after 2013 |
+| `RSASSA-*-1024-*` | 80 bit | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §1.5) | ⊘ Not approved | — | SP 800-131A Rev 2 | Disallowed after 2013 |
 
 > ⚠ **ECDSA nonce reuse:** ECDSA is catastrophically vulnerable to k (nonce) reuse — reusing k for two signatures with the same key exposes the private key directly. Use an RFC 6979 deterministic nonce or an approved CSPRNG per signing operation.
 
@@ -336,10 +340,10 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 
 | Pattern | NIST Level | Security | NIST | BSI | CNSA | Notes |
 |:---|:---|:---|:---|:---|:---|:---|
-| `ML-DSA-44` | 2 | 128 bit | ✓ Approved (FIPS 204) | 🚫 Disallowed (TR-02102-1) | 🚫 Disallowed | Smallest signatures (2420 B); CNSA mandates ML-DSA-87. BSI requires Category 3 minimum; only ML-DSA-65/87 listed |
+| `ML-DSA-44` | 2 | 128 bit | ✓ Approved (FIPS 204) | ◌ Ambiguous (TR-02102-1 v2026-01 Table 5.7) | 🚫 Disallowed | Smallest signatures (2420 B); CNSA mandates ML-DSA-87. BSI Table 5.7 lists only ML-DSA-65 and ML-DSA-87 and makes no statement on ML-DSA-44 |
 | `ML-DSA-65` | 3 | 192 bit | ✓ Approved (FIPS 204) | ✅ Recommended (TR-02102-1 Table 5.7) | 🚫 Disallowed | Balanced; NIST recommends; CNSA mandates ML-DSA-87 |
 | `ML-DSA-87` | 5 | 256 bit | ✓ Approved (FIPS 204) | ✅ Recommended (TR-02102-1 Table 5.7) | ✓ Approved (ML-DSA-87 only) | CNSA 2.0 mandates this parameter set for general signing |
-| `ML-DSA-[44\|65\|87]-(deterministic)` | — | — | ✓ Approved | 🚫 Disallowed | ✓ Approved (ML-DSA-87 only) | Deterministic mode vulnerable to fault attacks; use hedged mode |
+| `ML-DSA-[44\|65\|87]-(deterministic)` | — | — | ✓ Approved | ◌ Ambiguous (TR-02102-1 v2026-01 Table 5.7) | ✓ Approved (ML-DSA-87 only) | Deterministic mode vulnerable to fault attacks; use hedged mode |
 | `ML-DSA-[44\|65\|87]-(hedged)` | — | — | ✓ Approved | ✅ Recommended | ✓ Approved (ML-DSA-87 only) | FIPS 204 §5.2 hedged mode; fault-attack resistant; CNSA only at Level 5 |
 
 > ⚠ **ML-DSA constant-time requirement:** Non-constant-time implementations of `SampleInBall` and the τ non-zero position sampling leak information about the signing key. All ML-DSA implementations must sample in constant time with respect to secret inputs. (NIST PQC Forum, Jan 2026)
@@ -386,9 +390,9 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 
 > ⚠ **Statefulness:** Signing the same state twice under LMS, HSS, XMSS, or XMSS^MT is cryptographically catastrophic — it directly exposes the private key. Not suitable for general-purpose signing; use for code/firmware signing where frequency is low and state is fully controlled.
 
-> 🔒 **SP 800-208 §5.3 hardware mandate:** Private key state for LMS and XMSS **shall** be maintained within a hardware cryptographic module validated to **FIPS 140-2/3 Level 3 or higher**. The current index value (state) must be stored in nonvolatile memory **before** any signature is exported from the module. Signing outside a validated hardware module is non-compliant.
+> 🔒 **SP 800-208 §8.1 hardware mandate:** Private key state for LMS and XMSS **shall** be maintained within a hardware cryptographic module validated to **FIPS 140-2/3 Level 3 or higher**. The current index value (state) must be stored in nonvolatile memory **before** any signature is exported from the module. Signing outside a validated hardware module is non-compliant.
 
-> ℹ **Signing capacity planning:** Tree height h determines the maximum number of one-time signatures per key pair (2^h). For HSS/XMSS^MT with L levels, total capacity is 2^(h₁+h₂+…+hₗ). Choose heights to outlast the expected key lifetime with margin; re-keying a root is a significant operation. SP 800-208 §3.4 requires use of an approved DRBG (SP 800-90A) seeded to at least 8n bits of entropy for key generation.
+> ℹ **Signing capacity planning:** Tree height h determines the maximum number of one-time signatures per key pair (2^h). For HSS/XMSS^MT with L levels, total capacity is 2^(h₁+h₂+…+hₗ). Choose heights to outlast the expected key lifetime with margin; re-keying a root is a significant operation. SP 800-208 §6 requires use of an approved DRBG (SP 800-90A) seeded to at least 8n bits of entropy for key generation.
 
 ---
 
@@ -397,12 +401,12 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 | Pattern | Security | NIST | BSI | Sources | Notes |
 |:---|:---|:---|:---|:---|:---|
 | `HKDF-[SHA-256\|SHA-384\|SHA-512]` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table B.1) | RFC 5869; SP 800-56C Rev 2; SP 800-135; BSI TR-02102-1 | Standard two-step KDF (Extract + Expand); use in TLS 1.3, HPKE, OPAQUE |
-| `SP800-108-[HMAC-SHA256\|HMAC-SHA384\|HMAC-SHA512\|AES-CMAC]` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table B.1) | SP 800-108r1 | Counter, feedback, and double-pipeline modes; approved for FIPS 140-3 |
+| `SP800-108-[HMAC-SHA256\|HMAC-SHA384\|HMAC-SHA512\|AES-CMAC]` | 128–256 bit | ✓ Approved | ◌ Ambiguous (TR-02102-1 v2026-01 Table B.1) | SP 800-108r1 | Counter, feedback, and double-pipeline modes; approved for FIPS 140-3 |
 | `SP800-56C-*` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table B.1) | SP 800-56C Rev 2 | One-step and two-step KDFs for key-establishment protocols |
 | `TLS13-PRF-[SHA-256\|SHA-384]` | 128–192 bit | ✅ Recommended | — Addressed via TR-02102-2 | RFC 8446; SP 800-135 | TLS 1.3 HKDF-based PRF |
 | `TLS12-PRF-SHA-256` | 128 bit | ✓ Approved | — Addressed via TR-02102-2 | SP 800-135; RFC 5246 | TLS 1.2 only; SHA-256 minimum; acceptable in maintained TLS 1.2 deployments |
 | `ANSI-KDF-[X9.42\|X9.63]-[SHA-256\|SHA-384\|SHA-512]` | 128–256 bit | ✓ Approved | — Not addressed in TR-02102-1 | SP 800-56A; SP 800-135 | Used in ECIES and CMS key agreement |
-| `TLS10-PRF-*` | <112 bit | 🚫 Disallowed | 🚫 Not recommended (TR-02102-1) | SP 800-131A Rev 2; RFC 8996 | TLS 1.0/1.1 PRF (MD5+SHA-1); disallowed |
+| `TLS10-PRF-*` | <112 bit | 🚫 Disallowed | ⊖ Not recommended (TR-02102-2 v2026-01 §3.2) | SP 800-131A Rev 2; RFC 8996 | TLS 1.0/1.1 PRF (MD5+SHA-1); disallowed |
 | `SSL30-PRF-*` | — | 🚫 Disallowed | — | RFC 7568 | SSLv3 disallowed entirely |
 
 ---
@@ -411,7 +415,7 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 
 | Pattern | Security | NIST | BSI | Sources | Notes |
 |:---|:---|:---|:---|:---|:---|
-| `Argon2id-*-[19456\|65536\|262144\|1048576]-[2\|3]-1` | 128+ bit | ⊘ Not approved | ✅ Recommended (TR-02102-1 §B.1.2) | BSI TR-02102-1 §3.9; OWASP 2023 | PHC winner; memory-hard; side-channel resistant variant; min m=19456 KiB, t=2, p=1 (OWASP web); m=65536 KiB for higher security |
+| `Argon2id-*-[19456\|65536\|262144\|1048576]-[2\|3]-1` | 128+ bit | ⊘ Not approved | ✅ Recommended (TR-02102-1 §B.1.2) | BSI TR-02102-1 §B.1.2; OWASP 2023 | PHC winner; memory-hard; side-channel resistant variant; min m=19456 KiB, t=2, p=1 (OWASP web); m=65536 KiB for higher security |
 | `scrypt-[32768\|65536\|1048576]-8-1-*` | 128+ bit | ⊘ Not approved | — Not addressed in TR-02102-1 | RFC 7914 | N=32768 minimum (OWASP); N=1048576 high-security. Not mentioned in BSI TR-02102-1; only Argon2id recommended for software-based password KDF |
 | `bcrypt-[12\|13\|14]-*` | 128 bit | ⊘ Not approved | — Not addressed in TR-02102-1 | — | Cost ≥ 12 (2024 minimum); input truncated at 72 bytes. Not mentioned in BSI TR-02102-1; only Argon2id recommended for software-based password KDF |
 | `PBKDF2-HMAC-[SHA-256\|SHA-384\|SHA-512]-[600000\|1000000]-*-[32\|48\|64]` | 128–256 bit | ✓ Approved | — Not addressed in TR-02102-1 | SP 800-132; OWASP 2023 | Minimum 600,000 iterations for PBKDF2-HMAC-SHA-256 (SP 800-132 2023 update); salt ≥ 128 bits. PBKDF2 not mentioned in TR-02102-1; BSI recommends Argon2id (§B.1.2) |
@@ -508,7 +512,7 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 
 | Algorithm | Security | NIST | BSI TR-02102-1 | CNSA 2.0 | Key sizes | Notes |
 |:---|:---|:---|:---|:---|:---|:---|
-| `HQC-128` / `HQC-192` / `HQC-256` | 128 / 192 / 256 bit | ⚠ Conditional | ✅ Recommended (§2.4.4) | — Not in CNSA 2.0 | ek: 2241 / 4514 / 7237 B; dk: 2321 / 4602 / 7333 B (or 32 B compressed); ct: 4433 / 8978 / 14421 B; K: 32 B | **NIST selected March 2025** (Round 4) as fifth PQC standard (code-based backup KEM); FIPS draft + final expected ~2027; SP 800-227 (draft Jan 2025) covers KEM usage guidance; sizes from HQC spec v2025-08-22 |
+| `HQC-128` / `HQC-192` / `HQC-256` | 128 / 192 / 256 bit | ⚠ Conditional | ⏳ Pending (TR-02102-1 v2026-01 §2.4.4) | — Not in CNSA 2.0 | ek: 2241 / 4514 / 7237 B; dk: 2321 / 4602 / 7333 B (or 32 B compressed); ct: 4433 / 8978 / 14421 B; K: 32 B | **NIST selected March 2025** (Round 4) as fifth PQC standard (code-based backup KEM); FIPS draft + final expected ~2027; SP 800-227 (draft Jan 2025) covers KEM usage guidance; sizes from HQC spec v2025-08-22 |
 | `FrodoKEM-640` / `976` / `1344` | 128 / 192 / 256 bit | ❌ Not standardised | ✅ 976 / 1344 (§2.4.1) | — Not in CNSA 2.0 | pk: 9616 / 15632 / 21520 B; ct: 9720 / 15744 / 21632 B | Conservative plain-LWE basis (no ring/module structure); available in liboqs / OQS-OpenSSL. **BSI TR-02102-1 §2.4.1 recommends FrodoKEM-976 and FrodoKEM-1344 for hybrid use** — the "more conservative choice" vs ML-KEM (unstructured lattice); FrodoKEM-640 is *not* BSI-recommended; ISO standardisation ongoing |
 | `Classic McEliece` (all parameter sets) | 128–256 bit | ❌ Not standardised by NIST | ✅ Recommended (§2.4.2) | — Not in CNSA 2.0 | pk: 261 KB–1.36 MB; ct: 96–208 B | **Not selected Round 4 (NIST IR 8545)**: NIST skeptical of widespread adoption due to large public keys; mceliece460896/f fall short of claimed Category 3 (meet at least Category 2 per NIST); ISO/IEC 18033-2 concurrent standardisation effort ongoing — NIST may develop standard if ISO version gains wide use; ciphertext is smallest of all PQC KEMs; used in McTiny and post-quantum WireGuard. BSI recommends mceliece460896/6688128/8192128 (+f variants) |
 | `BIKE-L1` / `L3` / `L5` | 128 / 192 / 256 bit | ❌ Not standardised | — Not addressed | — Not in CNSA 2.0 | pk: ~1541 / ~3083 / ~6162 B; ct: ~1573 / ~3115 / ~6194 B | **Not selected Round 4 (NIST IR 8545)**: decisive concern is immature DFR analysis — a new weak-key class (gathering property) found in Round 4 causes DFR ≥ 2⁻¹¹⁷ at Level 1, defeating IND-CCA2 security; would require ~9% block-size increase (r: 12 323 → 13 477) and post-selection tweaks; 6–10× slower key generation and 5–7× slower decapsulation than HQC; smaller keys/ciphertext than HQC (~70%/~30%); available in liboqs |

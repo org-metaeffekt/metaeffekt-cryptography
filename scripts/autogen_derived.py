@@ -11,6 +11,7 @@ Sources and the sections derived from them:
                                                    TLS/SSH/IPsec/X.509 decomposition tables and summary
   - cryptographic-algorithms.md catalogue rows  -> its own Summary Counts table
   - the two status documents                    -> divergence statistics of the authority comparison
+  - cr-*.yaml registry                          -> improvement candidates per authority (same document)
 """
 
 import re
@@ -147,8 +148,8 @@ ALGORITHM_FILE_ORDER = [
     "cr-symmetric-ciphers.yaml", "cr-hash-functions.yaml", "cr-macs.yaml", "cr-asymmetric.yaml",
     "cr-ecc-curves.yaml", "cr-pqc.yaml", "cr-kdfs.yaml", "cr-rngs.yaml", "cr-cdx.yaml", "cr-spdx.yaml",
 ]
-STATUS_ORDER = ["mandatory", "recommended", "approved", "conditional", "transitional", "not recommended",
-                "non-approved", "deprecated", "disallowed", "broken"]
+STATUS_ORDER = ["mandatory", "recommended", "approved", "conditional", "transitional", "pending", "ambiguous",
+                "not addressed", "not recommended", "non-approved", "deprecated", "disallowed", "broken"]
 
 
 def _validation_mode(entry: dict) -> str:
@@ -566,4 +567,115 @@ def render_divergence_sections() -> dict[str, str]:
     minor += [f"| {permissive} | {strict} | {n} |"
               for (permissive, strict), n in sorted(directions.items(), key=lambda kv: (-kv[1], kv[0]))]
     sections["authority-divergence-minor"] = "\n".join(minor)
+    return sections
+
+
+# ── Improvement candidates per authority (cryptographic-authority-inconsistencies.md) ──
+
+_IMPROVEMENT_AUTHORITIES = [("bsi", "BSI"), ("cnsa", "CNSA"), ("ietf", "IETF"), ("nist", "NIST")]
+_AUTHORITY_LABELS = {"bsi": "BSI", "cnsa": "CNSA", "ietf": "IETF", "ietf-ikev2": "IETF (IKEv2)", "nist": "NIST",
+                     "iana": "IANA", "tcg": "TCG", "cabf": "CABF"}
+_POSITIVE = {"mandatory", "recommended", "approved", "conditional", "transitional"}
+_OBJECTING = {"not recommended", "deprecated", "disallowed", "broken"}
+# (key, class, what the authority should do, listed per authority)
+_IMPROVEMENT_CLASSES = [
+    ("ambiguous", "Ambiguous", "State a position on a variant of a mechanism it already covers", True),
+    ("pending", "Pending", "Complete the announced inclusion", True),
+    ("object", "Silent, another authority objects", "Say explicitly that the object is legacy or not to be used", True),
+    ("accept", "Silent, another authority accepts", "Evaluate the object", True),
+    ("derived", "Derived", "Address the protocol itself (the registry had to infer the status)", True),
+    ("ended", "Period of use ended, still positive", "Update or withdraw the entry", True),
+    ("none", "Silent, no other verdict", "Nothing urgent; coverage gap only", False),
+]
+
+
+def _authority_objects(entries: list[dict]) -> list[tuple[str, dict]]:
+    """Every object of the registry that carries authority blocks: entries and parameter values."""
+    objects = []
+
+    def walk(node, label):
+        if isinstance(node, dict):
+            blocks = node.get("authorities")
+            if isinstance(blocks, dict):
+                objects.append((label, {k: v for k, v in blocks.items() if isinstance(v, dict)}))
+            for key, value in node.items():
+                if key not in ("authorities", "previous", "_file"):
+                    walk(value, label)
+        elif isinstance(node, list):
+            for item in node:
+                if isinstance(item, dict) and "value" in item and "authorities" in item:
+                    walk(item, f"{label} {item['value']}")
+                else:
+                    walk(item, label)
+
+    for entry in entries:
+        walk(entry, str(entry.get("id", "?")))
+    return objects
+
+
+def _improvement_candidates(entries: list[dict]) -> dict[str, list[tuple[str, str, str, str, str]]]:
+    """Per authority: (class key, object, recorded, other authorities, source or note). A candidate is a block
+    without a verdict (`ambiguous`, `pending`, `not addressed`, or no status), a status the registry had to
+    derive, or a positive status whose period of use has ended."""
+    import datetime
+    year = datetime.date.today().year
+    result = {authority: [] for authority, _ in _IMPROVEMENT_AUTHORITIES}
+    for label, blocks in _authority_objects(entries):
+        for authority, block in blocks.items():
+            if authority not in result:
+                continue
+            status = block.get("status")
+            others = {a: b.get("status") for a, b in blocks.items() if a != authority and b.get("status")}
+            objecting = {a: s for a, s in others.items() if s in _OBJECTING}
+            accepting = {a: s for a, s in others.items() if s in _POSITIVE}
+
+            def row(key, shown):
+                other = "; ".join(f"{_AUTHORITY_LABELS.get(a, a)} {s}" for a, s in sorted(shown.items())) or "—"
+                reference = block.get("source") or block.get("note") or "—"
+                result[authority].append((key, label, status or "no status", other, reference))
+
+            if status == "ambiguous":
+                row("ambiguous", {**objecting, **accepting})
+            if status == "pending":
+                row("pending", {**objecting, **accepting})
+            if status in (None, "not addressed"):
+                if objecting:
+                    row("object", objecting)
+                elif accepting:
+                    row("accept", accepting)
+                else:
+                    row("none", {})
+            if block.get("basis") == "derived":
+                row("derived", {**objecting, **accepting})
+            if status in _POSITIVE and not block.get("phases"):
+                for field in ("useUpTo", "until"):
+                    value = str(block.get(field, ""))[:4]
+                    if value.isdigit() and int(value) < year:
+                        row("ended", {**objecting, **accepting})
+                        break
+    return result
+
+
+def render_improvement_sections(entries: list[dict]) -> dict[str, str]:
+    """AUTOGEN sections of the improvement candidates: the count of candidates per class and authority, and
+    per authority the candidates of the classes with a clear request."""
+    candidates = _improvement_candidates(entries)
+    summary = ["| Class | What the Authority should do | " + " | ".join(name for _, name in _IMPROVEMENT_AUTHORITIES) + " |",
+               "|:---|:---|" + "---:|" * len(_IMPROVEMENT_AUTHORITIES)]
+    for key, title, request, _listed in _IMPROVEMENT_CLASSES:
+        counts = [sum(1 for row in candidates[authority] if row[0] == key) for authority, _ in _IMPROVEMENT_AUTHORITIES]
+        summary.append(f"| {title} | {request} | " + " | ".join(str(n) for n in counts) + " |")
+    sections = {"authority-improvement-summary": "\n".join(summary)}
+
+    order = {key: no for no, (key, _title, _request, listed) in enumerate(_IMPROVEMENT_CLASSES) if listed}
+    titles = {key: title for key, title, _request, _listed in _IMPROVEMENT_CLASSES}
+    for authority, _name in _IMPROVEMENT_AUTHORITIES:
+        rows = sorted((row for row in candidates[authority] if row[0] in order), key=lambda row: order[row[0]])
+        if not rows:
+            sections[f"authority-improvement-{authority}"] = "No candidates in the listed classes."
+            continue
+        lines = ["| Class | Object | Recorded | Other Authorities | Source or Note |", "|:---|:---|:---|:---|:---|"]
+        lines += [f"| {titles[key]} | `{_cell(label)}` | {recorded} | {other} | {_cell(reference)} |"
+                  for key, label, recorded, other, reference in rows]
+        sections[f"authority-improvement-{authority}"] = "\n".join(lines)
     return sections

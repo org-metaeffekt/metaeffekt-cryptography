@@ -80,10 +80,15 @@ def collect_oids(families: list[dict]) -> set[str]:
 
 
 OID_RE = re.compile(r"^\d+(\.\d+)+$")
-VALID_STATUSES = {"mandatory", "recommended", "not recommended", "approved", "conditional", "transitional", "non-approved", "deprecated", "disallowed", "broken"}
+VALID_STATUSES = {"mandatory", "recommended", "not recommended", "approved", "conditional", "transitional", "non-approved", "deprecated", "disallowed", "broken",
+                  "pending", "ambiguous", "not addressed"}
+# Statuses without a verdict: the authority has announced the object (`pending`), treats the mechanism but
+# leaves this variant out of its list (`ambiguous`), or does not mention the object (`not addressed`).
+NEUTRAL_STATUSES = {"pending", "ambiguous", "not addressed"}
 # Where an authority posture comes from: a named assessment (default), a general rule the authority
-# states (e.g. SP 800-131A len(n) < 224), or the authority's scope (not on any approved/allowed list).
-VALID_BASIS = {"named", "rule", "scope"}
+# states (e.g. SP 800-131A len(n) < 224), the authority's scope (not on any approved/allowed list), or
+# the registry's inference from the authority's statements on the components (`derived`).
+VALID_BASIS = {"named", "rule", "scope", "derived"}
 
 # The IANA registry (table) a composite belongs to is derived from its subType (a 1:1
 # mapping), not stored on the entry — so `registries.iana` carries only value/references.
@@ -253,7 +258,8 @@ def _extract_authority_statuses(obj: dict) -> list[tuple[str, str]]:
 def _check_authority_blocks(label: str, obj: dict) -> list[str]:
     """Qualifier rules for authority blocks: `basis` in VALID_BASIS; `conditional` needs
     a `condition` (composites generated before the field existed state it in `note`);
-    `basis: rule` needs a `source`."""
+    `basis: rule` needs a `source`; `basis: derived` needs a `note` naming the components; a status
+    without a verdict (NEUTRAL_STATUSES) carries no `term`."""
     problems = []
     for auth_id, data in (obj.get("authorities") or {}).items():
         if not isinstance(data, dict):
@@ -265,6 +271,10 @@ def _check_authority_blocks(label: str, obj: dict) -> list[str]:
             problems.append(f"{label} {auth_id}: status 'conditional' requires a `condition` (or at least a `note`/`source` stating it)")
         if basis == "rule" and not data.get("source"):
             problems.append(f"{label} {auth_id}: basis 'rule' requires a `source`")
+        if basis == "derived" and not data.get("note"):
+            problems.append(f"{label} {auth_id}: basis 'derived' requires a `note` naming the components")
+        if data.get("status") in NEUTRAL_STATUSES and data.get("term"):
+            problems.append(f"{label} {auth_id}: status '{data.get('status')}' states no verdict and carries no `term`")
     return problems
 
 
@@ -534,6 +544,9 @@ def normalize_status(cell: str) -> int | None:
     """
     s = cell.strip()
     if not s or s == "—" or s == "-":
+        return None
+    # No verdict: pending, ambiguous, not addressed
+    if s.startswith(("⏳", "◌", "— Not addressed")):
         return None
     sl = s.lower()
 

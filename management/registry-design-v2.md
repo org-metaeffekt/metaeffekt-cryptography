@@ -127,6 +127,9 @@ curve, combination facts on the algorithm's parameter.
 | `transitional` | Acceptable until `until` |
 | `not recommended` | IANA: not endorsed, not forbidden |
 | `non-approved` | CMVP: not on an approved or allowed list; outside approved services only (added 2026-10-04) |
+| `pending` | No verdict: the authority intends to include the object (added 2027-01-02) |
+| `ambiguous` | No verdict: the mechanism is treated and the list should state this variant, but does not (added 2027-01-02) |
+| `not addressed` | No verdict: the authority does not mention the object (added 2027-01-02) |
 | `deprecated` | Migrate away; still functional |
 | `disallowed` | Must not be used |
 | `broken` | Cryptographically compromised |
@@ -134,7 +137,8 @@ curve, combination facts on the algorithm's parameter.
 Qualifiers on every authority block (2026-10-04): `basis` (`named` default / `rule` / `scope`),
 `source`, `condition` (required for `conditional`), `until`, `note`. `basis: rule` marks a status
 derived from a general rule the authority states (SP 800-131A strength thresholds) rather than a
-per-object assessment; `basis: scope` marks the authority's default for unlisted objects.
+per-object assessment; `basis: scope` marks the authority's default for unlisted objects; `basis: derived`
+(2027-01-02) marks a status the registry infers from the authority's statements on the components.
 
 ## Migration Summary
 

@@ -123,7 +123,7 @@ that adjustments can be applied accordingly.
 
 - **[cryptographic-registry-inconsistencies.md](cryptographic-registry-inconsistencies.md)** — Cross-reference of naming ambiguities and inconsistencies between the CycloneDX cryptography registry, the SPDX algorithm list, and this repository's taxonomy. Documents the concrete issues (one numbered section each) and the resolution mechanisms applied in the registry. All CycloneDX and SPDX instance patterns are covered.
 
-- **[management/validator-test-report.md](management/validator-test-report.md)** — Test statistics for the pattern validator: 1513 tests across 18 test classes covering instance validation by taxonomy, template/constraint validation, CycloneDX coverage (patterns and curves), SPDX coverage, composite validation, X.509 certificate analysis, CMS analysis, CBOM validation, CBOM generation, and the documented CLI examples. Registry: 950 entries (580 algorithms + 370 composites), 17 files, 751 unique OIDs.
+- **[management/validator-test-report.md](management/validator-test-report.md)** — Test statistics for the pattern validator: 1514 tests across 18 test classes covering instance validation by taxonomy, template/constraint validation, CycloneDX coverage (patterns and curves), SPDX coverage, composite validation, X.509 certificate analysis, CMS analysis, CBOM validation, CBOM generation, and the documented CLI examples. Registry: 950 entries (580 algorithms + 370 composites), 17 files, 751 unique OIDs.
 
 - **[ae-pattern-validator/src/main/resources/registry/README.md](ae-pattern-validator/src/main/resources/registry/README.md)** — Registry reference: files and entry counts, category and lifecycle distributions, and the full schema documentation (entry types, parameters, OID resolution, authorities, TCG overlay, curve-typed parameters).
 
@@ -141,6 +141,9 @@ that adjustments can be applied accordingly.
 
 - **[management/registry-lifecycle-taxonomy.md](management/registry-lifecycle-taxonomy.md)** — Controlled vocabulary and rationale for the `lifecycle:` field (standardisation-process state of algorithm entries).
 
+- **[management/source-citation-audit-2027-01-02.md](management/source-citation-audit-2027-01-02.md)** — Record
+  of the source citation audit of 2027-01-02: cited sections and tables checked against the source texts,
+  corrected locators, and the statements the sources do not support (open for decision).
 - **[management/registry-oid-coverage-audit.md](management/registry-oid-coverage-audit.md)** — Record of the OID coverage audit of 2026-08-05 against the coverage mandate (every algorithm, every OID), with later resolutions.
 
 - **[management/spdx-pqc-property-review.md](management/spdx-pqc-property-review.md)** — Review of the SPDX `pqcClass` property proposal and the watch items that would trigger registry work.

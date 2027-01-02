@@ -370,7 +370,7 @@ Cryptographic Algorithms
 | `spake2plus` | SPAKE2+ | Password-authenticated key exchange (augmented) | — | `SPAKE2+[-{group}][-{hashAlgorithm}][-{kdf}][-{mac}]` | RFC 9382; server stores verifier, not password; used in Apple Homekit pairing |
 | `opaque-3dh` | OPAQUE-3DH | Password-authenticated key exchange (asymmetric PAKE) | — | `OPAQUE-3DH[-{group}][-{hashAlgorithm}][-{ksf}][-{kdf}][-{mac}]` | IETF draft-irtf-cfrg-opaque; Jarecki et al. 2018; strong security against pre-computation attacks |
 | `mls` | MLS (Messaging Layer Security) | Secure group messaging protocol | — | `MLS-*` | RFC 9420; uses HPKE, AES-GCM, HMAC-SHA-256 internally |
-| `srtp` | SRTP (Secure Real-time Transport Protocol) | Authenticated encryption for media | — | `SRTP-*` | RFC 3711; BSI TR-02102-1 §3.6; uses AES-CTR + HMAC-SHA-1 or AES-GCM |
+| `srtp` | SRTP (Secure Real-time Transport Protocol) | Authenticated encryption for media | — | `SRTP-*` | RFC 3711; BSI TR-02102-1 Appendix C.1; uses AES-CTR + HMAC-SHA-1 or AES-GCM |
 
 ---
 

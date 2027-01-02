@@ -20,7 +20,7 @@
 > **Revision note (2026-04-02):** `{hashFunction}/{nbits}/{treeHeight}` entry (§3) expanded from a
 > minimal stub to full parameter tables covering all SP 800-208 LMS (20 sets), LMOTS (16 sets),
 > HSS, XMSS (18 sets), and XMSS^MT parameter sets. Added security strengths, signing capacity
-> guidance, LMOTS signature sizes, and the SP 800-208 §5.3 hardware module mandate.
+> guidance, LMOTS signature sizes, and the SP 800-208 §8.1 hardware module mandate.
 >
 > **Revision note (2026-04-04):** §11 added covering SP 800-57 cryptoperiod and key management
 > parameters (Part 1 Rev 5 Table 1/2, effective security strength chain rule). SP 800-57 Parts
@@ -495,7 +495,7 @@ Parameters that identify a hash function or PRF used as a sub-component within a
 | **Type** | composite parameter set identifier |
 | **Used in** | LMS, LMOTS, HSS, XMSS, XMSS^MT |
 
-#### LMS Hash Function Parameter Sets (SP 800-208 §4, Table 1)
+#### LMS Hash Function Parameter Sets (SP 800-208 §4, Tables 2, 4, 6 and 8)
 
 Four hash functions are approved, identified by hash algorithm and output width n:
 
@@ -508,7 +508,7 @@ Four hash functions are approved, identified by hash algorithm and output width 
 
 > **CNSA 2.0 note:** NSA recommends `LMS_SHA256_M24` (SHA-256/192) parameter sets for National Security Systems.
 
-Five tree heights h are available for each hash function (SP 800-208 Table 1):
+Five tree heights h are available for each hash function (SP 800-208 Table 2):
 
 | Height identifier | h | Max one-time signatures | Use case |
 |:---|:---|:---|:---|
@@ -520,7 +520,7 @@ Five tree heights h are available for each hash function (SP 800-208 Table 1):
 
 Full LMS parameter set names combine hash and height, e.g. `LMS_SHA256_M32_H5` … `LMS_SHAKE_M24_H25` — **20 LMS parameter sets** total.
 
-#### LMOTS Parameter Sets (SP 800-208 §3, Table 2)
+#### LMOTS Parameter Sets (SP 800-208 §4, Tables 1, 3, 5 and 7)
 
 Each LMS signature embeds one LMOTS (Leighton-Micali One-Time Signature) component. The Winternitz parameter w trades signature size for computation time:
 
@@ -535,7 +535,7 @@ The same four Winternitz values apply to all four hash functions (N24/N32 × SHA
 
 LMOTS signature sizes above are from RFC 8554 §4.3 (type + n×(p+1) bytes). The full LMS signature size adds the Merkle authentication path: LMS_sig_size = 4 + LMOTS_sig + 4 + h×n bytes.
 
-#### HSS (hierarchical signature scheme; SP 800-208 §6, RFC 8554 §6)
+#### HSS (hierarchical signature scheme; SP 800-208 §4, RFC 8554 §6)
 
 HSS is a multi-level extension of LMS. An HSS key pair of L levels chains L LMS trees where each level's root key is signed by the level above. Maximum signing capacity = product of per-level capacities:
 
@@ -547,7 +547,7 @@ HSS is a multi-level extension of LMS. An HSS key pair of L levels chains L LMS 
 
 HSS public key = root LMS public key (4 + 4 + 16 + n bytes). HSS signature = concatenation of L (LMS signature + LMS public key) pairs.
 
-#### XMSS Parameter Sets (SP 800-208 §7, RFC 8391)
+#### XMSS Parameter Sets (SP 800-208 §5, RFC 8391)
 
 XMSS uses WOTS+ one-time signatures. SP 800-208 approves the following parameter set families:
 
@@ -562,7 +562,7 @@ XMSS uses WOTS+ one-time signatures. SP 800-208 approves the following parameter
 
 Example names: `XMSS-SHA2_10_256`, `XMSS-SHA2_20_512`, `XMSS-SHAKE256_10_192`. **18 XMSS parameter sets** in SP 800-208.
 
-#### XMSS^MT Parameter Sets (SP 800-208 §8, RFC 8391)
+#### XMSS^MT Parameter Sets (SP 800-208 §5, RFC 8391)
 
 XMSS^MT (multi-tree XMSS) uses d layers of XMSS trees with total hypertree height H = h′×d. Enables very large signing volumes while keeping per-signing computation bounded to d WOTS+ computations:
 
@@ -577,7 +577,7 @@ XMSS^MT (multi-tree XMSS) uses d layers of XMSS trees with total hypertree heigh
 
 Example name: `XMSSMT-SHA2_20/2_256` (H=20, d=2, n=32).
 
-> **Implementation note — SP 800-208 §5.3 hardware mandate:** LMS and XMSS private key state **shall** be managed within a hardware cryptographic module validated to FIPS 140-2/3 Level 3 or higher. The current index value (state) must be stored in nonvolatile memory **before** any signature is exported from the module. Signing outside a validated hardware module is non-compliant with SP 800-208.
+> **Implementation note — SP 800-208 §8.1 hardware mandate:** LMS and XMSS private key state **shall** be managed within a hardware cryptographic module validated to FIPS 140-2/3 Level 3 or higher. The current index value (state) must be stored in nonvolatile memory **before** any signature is exported from the module. Signing outside a validated hardware module is non-compliant with SP 800-208.
 >
 > The security strength against quantum adversaries is 4n bits (half the classical 8n-bit strength, by Grover's algorithm). Choose n=32 parameter sets for ≥128-bit post-quantum security; n=24 provides only 96-bit quantum security.
 >
@@ -1651,7 +1651,7 @@ BSI defines minimum parameter requirements that differ from — and are in some 
 | 120 bit (BSI minimum) | 120 bit | 120 bit | 2800 bit | 2800 bit / 240 bit | 240 bit |
 | **128 bit (recommended)** | **128 bit** | **128 bit** | **3000 bit** | **3000 bit / 250 bit** | **250 bit** |
 
-### GCM / CCM Tag and IV Requirements (BSI TR-02102-1 §3.4)
+### GCM / CCM Tag and IV Requirements (BSI TR-02102-1 §3.1.2)
 
 | Parameter | BSI requirement | Notes |
 |:---|:---|:---|
