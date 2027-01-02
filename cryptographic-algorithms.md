@@ -115,7 +115,7 @@ Cryptographic Algorithms
 | `2tdea` | 2TDEA (Two-Key Triple DES) | Symmetric block cipher (disallowed) | — | `2TDEA` | SP 800-57 Table 2 (≤80-bit security); SP 800-131A (disallowed for applying protection) |
 | `3des` | Triple DES · 3DES · 3TDEA · TDEA | Symmetric block cipher (legacy) | `1.2.840.113549.3.7` | `3DES-*` | SP 800-131A Rev 2 (disallowed for enc after 2023) |
 | `des` | DES (Data Encryption Standard) | Symmetric block cipher (broken) | `1.3.14.3.2.7` | `DES-*` | FIPS 46-3 (withdrawn); SP 800-131A (disallowed) |
-| `camellia` | Camellia | Symmetric block cipher | `1.2.392.200011.61.1.1.1` (arc) | `CAMELLIA-[128\|256]-*` | ISO/IEC 18033-3; BSI TR-02102-1 |
+| `camellia` | Camellia | Symmetric block cipher | `1.2.392.200011.61.1.1.1` (arc) | `CAMELLIA-[128\|256]-*` | ISO/IEC 18033-3; RFC 3713 |
 | `aria` | ARIA | Symmetric block cipher | `1.2.410.200004.1.1.1` (arc) | `ARIA-[128\|192\|256]-*` | Korean standard KS X 1213; RFC 5794 |
 | `seed` | SEED | Symmetric block cipher | `1.2.410.200004.1.3` | `SEED-*` | Korean standard KS X 1213; RFC 4269 |
 | `sm4` | SM4 · SMS4 | Symmetric block cipher | `1.2.156.10197.1.104` | `SM4-*` | GM/T 0002-2012; ISO/IEC 18033-3 |
@@ -179,7 +179,7 @@ Cryptographic Algorithms
 | `aes-cmc` | AES-CMC (CBC-Mask-CBC) | Block cipher mode — wide-block | — | `AES-[128\|256]-CMC` | Halevi & Rogaway 2003 |
 | `aes-eme` | AES-EME / AES-EME2 (Encrypt-Mix-Encrypt) | Block cipher mode — wide-block | — | `AES-[128\|256]-EME` | Halevi 2004; EME2 / EME* variants |
 | `aes-hctr2` | AES-HCTR2 | Block cipher mode — wide-block (length-preserving) | — | `AES-[128\|256]-HCTR2` | Adiantum; Google 2018; storage on low-end devices |
-| `chacha20-poly1305` | ChaCha20-Poly1305 | AEAD mode | `1.2.840.113549.1.9.16.3.18` (CMS) | `ChaCha20-Poly1305` | RFC 8439; BSI TR-02102-1 |
+| `chacha20-poly1305` | ChaCha20-Poly1305 | AEAD mode | `1.2.840.113549.1.9.16.3.18` (CMS) | `ChaCha20-Poly1305` | RFC 8439 |
 | `xchacha20-poly1305` | XChaCha20-Poly1305 | AEAD mode | — | `XChaCha20-Poly1305` | draft-irtf-cfrg-xchacha |
 | `adiantum` | Adiantum (ChaCha12 + AES-HCTR2 + Poly1305) | Length-preserving AEAD mode (disk/storage) | — | `Adiantum-*` | Crowley & Biggers 2018; Android for ARMv7 devices |
 | `ascon-aead128` | Ascon-AEAD128 | Lightweight AEAD (sponge-based) | — | `Ascon-AEAD128` | NIST SP 800-232; Dobraunig et al. 2021; 128-bit key, 128-bit tag, 128-bit nonce |

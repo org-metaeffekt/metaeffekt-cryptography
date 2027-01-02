@@ -584,7 +584,7 @@ _IMPROVEMENT_CLASSES = [
     ("object", "Silent, another authority objects", "Say explicitly that the object is legacy or not to be used", True),
     ("accept", "Silent, another authority accepts", "Evaluate the object", True),
     ("derived", "Derived", "Address the protocol itself (the registry had to infer the status)", True),
-    ("ended", "Period of use ended, still positive", "Update or withdraw the entry", True),
+    ("ended", "Period of use ended", "Update or withdraw the entry", True),
     ("none", "Silent, no other verdict", "Nothing urgent; coverage gap only", False),
 ]
 
@@ -616,7 +616,7 @@ def _authority_objects(entries: list[dict]) -> list[tuple[str, dict]]:
 def _improvement_candidates(entries: list[dict]) -> dict[str, list[tuple[str, str, str, str, str]]]:
     """Per authority: (class key, object, recorded, other authorities, source or note). A candidate is a block
     without a verdict (`ambiguous`, `pending`, `not addressed`, or no status), a status the registry had to
-    derive, or a positive status whose period of use has ended."""
+    derive, or a recommendation whose period of use has ended."""
     import datetime
     year = datetime.date.today().year
     result = {authority: [] for authority, _ in _IMPROVEMENT_AUTHORITIES}
@@ -647,7 +647,7 @@ def _improvement_candidates(entries: list[dict]) -> dict[str, list[tuple[str, st
                     row("none", {})
             if block.get("basis") == "derived":
                 row("derived", {**objecting, **accepting})
-            if status in _POSITIVE and not block.get("phases"):
+            if status in _POSITIVE and not block.get("phases") or status == "not recommended":
                 for field in ("useUpTo", "until"):
                     value = str(block.get(field, ""))[:4]
                     if value.isdigit() and int(value) < year:

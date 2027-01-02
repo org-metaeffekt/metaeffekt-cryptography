@@ -111,11 +111,11 @@ Total comparable rows across both files: **218**
 
 | Category | Count | Share |
 |:---|---:|---:|
-| All authorities agree | 37 | 17 % |
-| Diverging guidance | 181 | 83 % |
-| ↳ MAJOR (tier diff ≥ 3) | 68 | 31 % |
-| ↳ MEDIUM (tier diff = 2) | 11 | 5 % |
-| ↳ minor (tier diff = 1) | 102 | 47 % |
+| All authorities agree | 46 | 21 % |
+| Diverging guidance | 172 | 79 % |
+| ↳ MAJOR (tier diff ≥ 3) | 50 | 23 % |
+| ↳ MEDIUM (tier diff = 2) | 19 | 9 % |
+| ↳ minor (tier diff = 1) | 103 | 47 % |
 <!-- AUTOGEN:END authority-divergence-summary -->
 
 A large share of the MAJOR rows is **driven by CNSA 2.0's restrictive scope** (pattern A below) —
@@ -135,11 +135,11 @@ the source document explains the individual case.
 <!-- AUTOGEN:BEGIN authority-divergence-patterns -->
 | Pattern | Direction | MAJOR Rows | Reconciliation |
 |:---|:---|:---:|:---|
-| **A: CNSA stricter than the other Authorities** | CNSA stricter | 33 | Use the CNSA suite for NSS; NIST/BSI for civilian systems |
-| **B: BSI stricter than the other Authorities** | BSI stricter | 8 | Follow BSI where TR-02102 compliance is required |
+| **A: CNSA stricter than the other Authorities** | CNSA stricter | 19 | Use the CNSA suite for NSS; NIST/BSI for civilian systems |
+| **B: BSI stricter than the other Authorities** | BSI stricter | 10 | Follow BSI where TR-02102 compliance is required |
 | **C: IETF retains for Protocol Interoperability** | IETF more permissive | 8 | NIST/BSI override in regulated environments |
-| **D: BSI more permissive than the other Authorities** | BSI more permissive | 11 | Plan on the stricter posture; verify against the BSI text |
-| **E: NIST stricter than the other Authorities** | NIST stricter | 4 | Plan on the NIST schedule where FIPS validation or US federal use applies |
+| **D: BSI more permissive than the other Authorities** | BSI more permissive | 6 | Plan on the stricter posture; verify against the BSI text |
+| **E: NIST stricter than the other Authorities** | NIST stricter | 3 | Plan on the NIST schedule where FIPS validation or US federal use applies |
 | **Other MAJOR Divergences** | mixed | 4 | Review case by case |
 <!-- AUTOGEN:END authority-divergence-patterns -->
 
@@ -162,26 +162,12 @@ post-quantum parameter sets. Algorithms that NIST and BSI approve but CNSA exclu
 | Algorithm status §2 | `SHA3-[256\|384\|512]` | ✓ Approved | ✅ Recommended (TR-02102-1 Table 4.1) | ⊘ Not approved |
 | Algorithm status §2 | `SHAKE128` | ✓ Approved | — | ⊘ Not approved |
 | Algorithm status §2 | `SHAKE256` | ✓ Approved | — | ⊘ Not approved |
-| Algorithm status §4 | `RSAES-OAEP-[3072\|4096]-SHA-384-MGF1` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
-| Algorithm status §4 | `RSAES-OAEP-[3072\|4096]-[SHA-256\|SHA-512]-MGF1` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
-| Algorithm status §4 | `RSAES-OAEP-2048-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §4.1 | `ML-KEM-512` | ✓ Approved (FIPS 203) | — | 🚫 Disallowed |
 | Algorithm status §4.1 | `ML-KEM-768` | ✓ Approved (FIPS 203) | ✅ Recommended (TR-02102-1 Table 2.7) | 🚫 Disallowed |
-| Algorithm status §5 | `ECDH-P-384` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
-| Algorithm status §5 | `ECDH-P-256` | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) |
-| Algorithm status §5 | `ECDH-P-521` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) |
-| Algorithm status §5 | `ECDH-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §2.3.6) | ⊘ Not approved |
-| Algorithm status §5 | `FFDH-[ffdhe3072\|ffdhe4096\|ffdhe6144\|ffdhe8192]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §2.3.5) | ⊘ Not approved |
-| Algorithm status §5 | `ECDH-secp256k1` | ⚠ Conditional (SP 800-186 App. H.2: blockchain applications) | ✅ Recommended (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
-| Algorithm status §6.1 | `ECDSA-P-384-SHA-384` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
-| Algorithm status §6.1 | `ECDSA-P-256-[SHA-256\|SHA-384\|SHA-512]` | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) |
-| Algorithm status §6.1 | `ECDSA-P-521-[SHA-256\|SHA-384\|SHA-512]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) |
-| Algorithm status §6.1 | `ECDSA-P-384-[SHA-256\|SHA-512]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
-| Algorithm status §6.1 | `ECDSA-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]-*` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved |
+| Algorithm status §5 | `ECDH-P-521` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2031 (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) |
+| Algorithm status §5 | `FFDH-[ffdhe3072\|ffdhe4096\|ffdhe6144\|ffdhe8192]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2031 (TR-02102-1 §2.3.5) | ⊘ Not approved |
+| Algorithm status §6.1 | `ECDSA-P-521-[SHA-256\|SHA-384\|SHA-512]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2035 (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) |
 | Algorithm status §6.1 | `EdDSA-Ed448` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | — | ⊘ Not approved |
-| Algorithm status §6.1 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-SHA-384-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
-| Algorithm status §6.1 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-[SHA-256\|SHA-512]-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
-| Algorithm status §6.1 | `RSASSA-PSS-2048-[SHA-256\|SHA-384\|SHA-512]-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ✅ Recommended (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
 | Algorithm status §6.2 | `ML-DSA-44` | ✓ Approved (FIPS 204) | — | 🚫 Disallowed |
 | Algorithm status §6.2 | `ML-DSA-65` | ✓ Approved (FIPS 204) | ✅ Recommended (TR-02102-1 Table 5.7) | 🚫 Disallowed |
 | Algorithm status §6.3 | `SLH-DSA-SHA2-128s` | ✓ Approved | ✅ Recommended (TR-02102-1 §5.3.4.1) | ⊘ Not approved |
@@ -201,16 +187,18 @@ the minimum for post-quantum parameter sets, i.e. ML-KEM-768 / ML-KEM-1024) or d
 still approves:
 
 <!-- AUTOGEN:BEGIN authority-divergence-major-b -->
-| Source | Pattern | IETF | NIST | BSI |
-|:---|:---|:---|:---|:---|
-| Protocol status §1.1 | `diffie-hellman-group14-sha256` | ✅ MUST (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional (use up to 2030) |
-| Protocol status §1.3 | `aes256-cbc` | ◯ MAY (RFC 4253) | ✓ Approved | ❌ Deprecated |
-| Protocol status §1.4 | `hmac-sha1` | ◯ MAY (RFC 4253) | ❌ Deprecated | 🚫 Disallowed |
-| Protocol status §1.4 | `hmac-sha1-96` | ◯ MAY (RFC 4253) | ❌ Deprecated | 🚫 Disallowed |
-| Protocol status §2.1 | `ipsec-dh:group14` | ✅ MUST (RFC 8247 §2.4) | ✓ Approved | 🔜 Transitional (use up to 2030) |
-| Protocol status §2.3 | `ipsec-auth:hmac-sha1-96` | ⚠ MUST- (RFC 8221 §6) | ❌ Deprecated | 🚫 Disallowed |
-| Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | ✓ Approved | ⊖ Not recommended |
-| Protocol status §8.1 | `dnssec:RSASHA256` | ✅ MUST (RFC 8624 §3.1) | ✓ Approved | ⊖ Not recommended |
+| Source | Pattern | IETF | NIST | BSI | CNSA |
+|:---|:---|:---|:---|:---|:---|
+| Algorithm status §4 | `RSAES-OAEP-2048-*` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §2.3.2: n of at least 3000 bits) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
+| Algorithm status §6.1 | `RSASSA-PSS-2048-[SHA-256\|SHA-384\|SHA-512]-*` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §5.3.1: n of at least 3000 bits) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
+| Protocol status §1.1 | `diffie-hellman-group14-sha256` | ✅ MUST (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional (use up to 2030) | — |
+| Protocol status §1.3 | `aes256-cbc` | ◯ MAY (RFC 4253) | ✓ Approved | ❌ Deprecated | — |
+| Protocol status §1.4 | `hmac-sha1` | ✅ MUST (RFC 4253 §6.4) | ❌ Deprecated | 🚫 Disallowed | — |
+| Protocol status §1.4 | `hmac-sha1-96` | ✓ SHOULD (RFC 4253 §6.4) | ❌ Deprecated | 🚫 Disallowed | — |
+| Protocol status §2.1 | `ipsec-dh:group14` | ✅ MUST (RFC 8247 §2.4) | ✓ Approved | 🔜 Transitional (use up to 2030) | — |
+| Protocol status §2.3 | `ipsec-auth:hmac-sha1-96` | ⚠ MUST- (RFC 8221 §6) | ❌ Deprecated | 🚫 Disallowed | — |
+| Protocol status §7 | Key exchange (PKINIT) | ✅ MUST (RFC 4556 §3.2.1) | ✓ Approved | ⊖ Not recommended | — |
+| Protocol status §8.1 | `dnssec:RSASHA256` | Use: signing ✓ SHOULD, validation ✓ SHOULD<br>Implement: signing ✅ MUST, validation ✅ MUST (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ✓ Approved | ⊖ Not recommended | — |
 <!-- AUTOGEN:END authority-divergence-major-b -->
 
 **Action:** Where TR-02102 compliance is required, use the mechanisms and parameter sets BSI recommends.
@@ -224,13 +212,13 @@ retaining algorithms that NIST and BSI disallow:
 | Source | Pattern | IETF | NIST | BSI |
 |:---|:---|:---|:---|:---|
 | Protocol status §1.1 | `diffie-hellman-group14-sha1` | ◯ MAY (RFC 9142 §3.4) | 🚫 Disallowed | 🚫 Disallowed |
-| Protocol status §1.3 | `3des-cbc` | ◯ MAY (RFC 4253) | 🚫 Disallowed | 🚫 Disallowed |
+| Protocol status §1.2 | `ecdsa-sha2-nistp256` | ✅ MUST (RFC 5656 §10.1) | ❌ Deprecated | ✓ Approved |
+| Protocol status §1.2 | `ssh-dss` | ✅ MUST (RFC 4253 §6.6) | 🚫 Disallowed | 🚫 Disallowed |
+| Protocol status §1.3 | `3des-cbc` | ✅ MUST (RFC 4253 §6.3) | 🚫 Disallowed | 🚫 Disallowed |
 | Protocol status §1.4 | `hmac-md5` | ◯ MAY (RFC 4253) | 💥 Broken | 🚫 Disallowed |
 | Protocol status §1.4 | `hmac-md5-96` | ◯ MAY (RFC 4253) | 💥 Broken | 🚫 Disallowed |
-| Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | 🚫 Disallowed | ⊖ Not recommended |
-| Protocol status §8.1 | `dnssec:ED25519` | ✓ SHOULD (RFC 8624 §3.1; RFC 8080) | ❌ Deprecated | — |
-| Protocol status §8.2 | `dnssec-tsig:hmac-sha1` | ✅ MUST (RFC 8945 §6) | ❌ Deprecated | ⊖ Not recommended |
-| Protocol status §8.2 | `dnssec-tsig:hmac-md5` | ◯ MAY (RFC 8945 §6) | 💥 Broken | — |
+| Protocol status §7 | Key exchange (PKINIT) | ✓ SHOULD (RFC 4556 §3.2.3.2) | 🚫 Disallowed | ⊖ Not recommended |
+| Protocol status §8.1 | `dnssec:ED25519` | Use: signing ✓ SHOULD, validation ✓ SHOULD<br>Implement: signing ✓ SHOULD, validation ✓ SHOULD (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ❌ Deprecated | — |
 <!-- AUTOGEN:END authority-divergence-major-c -->
 
 **Action:** Where the underlying primitive is broken or weak, prefer IETF's
@@ -252,17 +240,12 @@ individual variant. They warrant cross-checking against the actual BSI text.
 <!-- AUTOGEN:BEGIN authority-divergence-major-d -->
 | Source | Pattern | IETF | NIST | BSI | CNSA |
 |:---|:---|:---|:---|:---|:---|
-| Algorithm status §1.1 | `CAMELLIA-[128\|256]-*` | — | ⊘ Not approved | — Not in TR-02102-1 Table 3.1; recommended via TR-02102-2 for TLS | ⊘ Not approved |
 | Algorithm status §1.2 | `AES-[128\|192\|256]-GCM-SIV` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 Table 3.2) | ✓ Approved (AES-256 only) |
-| Algorithm status §1.2 | `ChaCha20-Poly1305` | — | ⊘ Not approved | — Not in TR-02102-1; no dedicated stream ciphers recommended | ⊘ Not approved |
 | Algorithm status §3 | `HMAC-SHA-1` | — | ❌ Deprecated (deprecated through 2030, disallowed from 2031) | ✅ Recommended (TR-02102-1 Table 5.1) | ✓ Approved (HMAC-SHA-384/512 only) |
 | Algorithm status §3 | `HMAC-MD5` | — | 🚫 Broken | ✅ Recommended (TR-02102-1 Table 5.1) | ✓ Approved (HMAC-SHA-384/512 only) |
-| Algorithm status §6.1 | `DSA-[2048\|3072]-[SHA-256\|SHA-384\|SHA-512]` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | ⊘ Not approved |
-| Algorithm status §6.1 | `ECDSA-[P-192\|secp192r1]` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.3) | ⊘ Not approved |
-| Algorithm status §6.1 | `DSA-1024-*` | — | 🚫 Disallowed | ✅ Recommended (TR-02102-1 §5.3.2) | ⊘ Not approved |
 | Algorithm status §9 | `Argon2id-*-[19456\|65536\|262144\|1048576]-[2\|3]-1` | — | ⊘ Not approved | ✅ Recommended (TR-02102-1 §B.1.2) | — |
-| Protocol status §1.2 | `ssh-ed25519` | ◯ MAY (RFC 8709) | ❌ Deprecated | ✅ Recommended | — |
-| Protocol status §1.2 | `ecdsa-sha2-nistp256` | ◯ MAY (RFC 5656) | ❌ Deprecated | ✓ Approved | — |
+| Protocol status §1.2 | `ssh-ed25519` | ✓ SHOULD (RFC 8709 §3) | ❌ Deprecated | ✅ Recommended | — |
+| Protocol status §8.1 | `dnssec:ECDSAP256SHA256` | Use: signing ✓ SHOULD, validation ✓ SHOULD<br>Implement: signing ✅ MUST, validation ✅ MUST (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ❌ Deprecated | ✅ Recommended | — |
 <!-- AUTOGEN:END authority-divergence-major-d -->
 
 **Action:** Plan migration on the **earlier** deadline (usually NIST's) for safety margin, and verify apparent BSI
@@ -281,7 +264,6 @@ cause are listed under pattern D, where BSI alone is the most permissive authori
 | Algorithm status §1.2 | `AES-[128\|192\|256]-ECB` | — | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §3.1.1) | ✓ Approved (AES-256 only) |
 | Protocol status §1.1 | `ecdh-sha2-nistp256` | ✓ SHOULD (RFC 9142 §3.1.3) | ❌ Deprecated | ✓ Approved | — |
 | Protocol status §2.1 | `ipsec-dh:group19` | ✓ SHOULD (RFC 8247 §2.4) | ❌ Deprecated | ✓ Approved | — |
-| Protocol status §8.1 | `dnssec:ECDSAP256SHA256` | ✅ MUST (RFC 8624 §3.1) | ❌ Deprecated | ✅ Recommended | — |
 <!-- AUTOGEN:END authority-divergence-major-e -->
 
 **Action:** Where FIPS validation or US federal use applies, plan on the NIST schedule; protocol profiles need a
@@ -298,7 +280,7 @@ Rows without a single authority standing apart:
 | Algorithm status §5 | `FFDH-ffdhe2048` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §2.3.5) | ⊘ Not approved |
 | Algorithm status §6.1 | `RSASSA-PKCS1-[3072\|4096]-[SHA-256\|SHA-384\|SHA-512]` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §1.5) | ⊘ Not approved |
 | Algorithm status §6.1 | `RSASSA-PKCS1-2048-*` | — | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | ⊖ Not recommended (TR-02102-1 v2026-01 §1.5) | ⊘ Not approved |
-| Protocol status §8.1 | `dnssec:RSASHA512` | ❌ SHOULD NOT (RFC 8624 §3.1) | ✓ Approved | ⊖ Not recommended | — |
+| Protocol status §8.1 | `dnssec:RSASHA512` | Use: signing ❌ SHOULD NOT, validation ✓ SHOULD<br>Implement: signing ❌ SHOULD NOT, validation ✅ MUST (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ✓ Approved | ⊖ Not recommended | — |
 <!-- AUTOGEN:END authority-divergence-major-other -->
 
 ---
@@ -311,7 +293,21 @@ be flagged in security reviews.
 ### Algorithm-Level
 
 <!-- AUTOGEN:BEGIN authority-divergence-medium-algo -->
-No rows at present.
+| Source | Pattern | NIST | BSI | CNSA |
+|:---|:---|:---|:---|:---|
+| Algorithm status §4 | `RSAES-OAEP-[3072\|4096]-SHA-384-MGF1` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2031 (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
+| Algorithm status §4 | `RSAES-OAEP-[3072\|4096]-[SHA-256\|SHA-512]-MGF1` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2031 (TR-02102-1 §2.3.2) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
+| Algorithm status §5 | `ECDH-P-384` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2031 (TR-02102-1 §2.3.6) | 🔜 Until 2030 (P-384 only; transitional) |
+| Algorithm status §5 | `ECDH-P-256` | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | 🔜 Until 2031 (TR-02102-1 §2.3.6) | 🚫 Disallowed (CNSA 2.0 permits ECDH only with P-384) |
+| Algorithm status §5 | `ECDH-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | 🔜 Until 2031 (TR-02102-1 §2.3.6) | ⊘ Not approved |
+| Algorithm status §6.1 | `ECDSA-P-384-SHA-384` | ✓ Approved | 🔜 Until 2035 (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
+| Algorithm status §6.1 | `ECDSA-P-256-[SHA-256\|SHA-384\|SHA-512]` | ❌ Deprecated (deprecated through 2027, disallowed from 2028) | 🔜 Until 2035 (TR-02102-1 §5.3.3) | 🚫 Disallowed (CNSA 2.0 permits ECDSA only with P-384) |
+| Algorithm status §6.1 | `ECDSA-P-384-[SHA-256\|SHA-512]` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2035 (TR-02102-1 §5.3.3) | 🔜 Until 2035 (P-384 + SHA-384 only; transitional) |
+| Algorithm status §6.1 | `ECDSA-[brainpoolP256r1\|brainpoolP384r1\|brainpoolP512r1]-*` | ⚠ Conditional (SP 800-186 App. H.1; IG C.A) | 🔜 Until 2035 (TR-02102-1 §5.3.3) | ⊘ Not approved |
+| Algorithm status §6.1 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-SHA-384-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2035 (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
+| Algorithm status §6.1 | `RSASSA-PSS-[3072\|4096\|7680\|15360]-[SHA-256\|SHA-512]-*` | ✓ Approved (acceptable through 2028, deprecated 2029 through 2032, disallowed from 2033) | 🔜 Until 2035 (TR-02102-1 §5.3.1) | 🔜 Until 2035 (RSA >=3072 + SHA-384; transitional) |
+| Algorithm status §6.1 | `DSA-[2048\|3072]-[SHA-256\|SHA-384\|SHA-512]` | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §5.3.2: p of at least 3000 bits; DSA-3072 recommended until 2029) | ⊘ Not approved |
+| Algorithm status §6.1 | `DSA-1024-*` | 🚫 Disallowed | ⊖ Not recommended (TR-02102-1 v2026-01 §5.3.2: p of at least 3000 bits; DSA-3072 recommended until 2029) | ⊘ Not approved |
 <!-- AUTOGEN:END authority-divergence-medium-algo -->
 
 ### Protocol-Level
@@ -319,17 +315,12 @@ No rows at present.
 <!-- AUTOGEN:BEGIN authority-divergence-medium-proto -->
 | Source | Pattern | IETF | NIST | BSI | CABF |
 |:---|:---|:---|:---|:---|:---|
-| Protocol status §1.3 | `aes256-gcm@openssh.com` | ◯ MAY (RFC 5647) | ✓ Approved | ✅ Recommended | — |
-| Protocol status §1.3 | `aes128-gcm@openssh.com` | ◯ MAY (RFC 5647) | ✓ Approved | ✅ Recommended | — |
 | Protocol status §5.1 | RSA-2048 | — | ✓ Approved | 🔜 Transitional | ✓ Permitted |
-| Protocol status §7 | Encryption | ◯ MAY (RFC 3962) | ❌ Deprecated | ⊖ Not recommended | — |
-| Protocol status §7 | Encryption | ◯ MAY (RFC 3962) | ❌ Deprecated | ⊖ Not recommended | — |
-| Protocol status §7 | Integrity (MAC) | ◯ MAY (RFC 3962) | ❌ Deprecated | ⊖ Not recommended | — |
 | Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | ✓ Approved | ✅ Recommended | — |
-| Protocol status §8.1 | `dnssec:ECDSAP384SHA384` | ◯ MAY (RFC 8624 §3.1) | ✓ Approved | ✅ Recommended | — |
-| Protocol status §8.2 | `dnssec-tsig:hmac-sha224` | ◯ MAY (RFC 8945 §6) | ❌ Deprecated | — | — |
-| Protocol status §8.2 | `dnssec-tsig:hmac-sha384` | ◯ MAY (RFC 8945 §6) | ✓ Approved | ✅ Recommended | — |
-| Protocol status §8.2 | `dnssec-tsig:hmac-sha512` | ◯ MAY (RFC 8945 §6) | ✓ Approved | ✅ Recommended | — |
+| Protocol status §8.1 | `dnssec:ECDSAP384SHA384` | Use: signing ◯ MAY, validation ✓ SHOULD<br>Implement: signing ◯ MAY, validation ✓ SHOULD (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ✓ Approved | ✅ Recommended | — |
+| Protocol status §8.2 | `dnssec-tsig:hmac-sha224` | Use: ◯ MAY<br>Implement: ◯ MAY (RFC 8945 §6, Table 3) | ❌ Deprecated | — | — |
+| Protocol status §8.2 | `dnssec-tsig:hmac-sha384` | Use: ◯ MAY<br>Implement: ◯ MAY (RFC 8945 §6, Table 3) | ✓ Approved | ✅ Recommended | — |
+| Protocol status §8.2 | `dnssec-tsig:hmac-sha512` | Use: ◯ MAY<br>Implement: ◯ MAY (RFC 8945 §6, Table 3) | ✓ Approved | ✅ Recommended | — |
 <!-- AUTOGEN:END authority-divergence-medium-proto -->
 
 ---
@@ -343,21 +334,22 @@ practical impact on security posture. Rows by direction:
 <!-- AUTOGEN:BEGIN authority-divergence-minor -->
 | More permissive | Stricter by one Tier | Rows |
 |:---|:---|---:|
+| BSI | NIST | 24 |
 | BSI | CNSA + NIST | 18 |
-| BSI | NIST | 18 |
-| BSI + CNSA | NIST | 13 |
-| IETF | BSI + NIST | 10 |
-| BSI | IETF + NIST | 7 |
-| BSI + IETF | NIST | 6 |
+| BSI + CNSA | NIST | 14 |
+| IETF | BSI + NIST | 9 |
 | CNSA | NIST | 6 |
-| NIST | IETF | 6 |
-| IETF + NIST | BSI | 5 |
+| BSI + IETF | NIST | 5 |
 | NIST | BSI | 5 |
-| BSI + NIST | IETF | 3 |
+| NIST | IETF | 5 |
+| BSI | IETF + NIST | 4 |
+| IETF + NIST | BSI | 4 |
 | BSI + NIST | CABF | 2 |
+| BSI + NIST | IETF | 2 |
+| NIST | CNSA | 2 |
 | IETF | NIST | 1 |
 | NIST | BSI + CNSA | 1 |
-| NIST | CNSA | 1 |
+| NIST | BSI + IETF | 1 |
 <!-- AUTOGEN:END authority-divergence-minor -->
 
 Common causes:
@@ -391,7 +383,8 @@ blocks is a candidate for a clarification in its next edition. The classes:
   verdict. `non-approved` does not count as an objection; it is a default for unlisted objects.
 - **Derived** (`basis: derived`): the authority does not address the protocol; the registry inferred the status
   from the components.
-- **Period of use ended**: a positive status with a "use up to" year that has passed.
+- **Period of use ended**: a recommendation with a "use up to" year that has passed; the block reads
+  `not recommended` since 1 January after that year.
 
 The query sees only objects that carry a block for the authority, and it cannot tell a deliberate omission from an
 oversight. The class "silent, no other verdict" is therefore counted and not listed.
@@ -399,13 +392,13 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 <!-- AUTOGEN:BEGIN authority-improvement-summary -->
 | Class | What the Authority should do | BSI | CNSA | IETF | NIST |
 |:---|:---|---:|---:|---:|---:|
-| Ambiguous | State a position on a variant of a mechanism it already covers | 24 | 0 | 0 | 0 |
+| Ambiguous | State a position on a variant of a mechanism it already covers | 48 | 0 | 9 | 0 |
 | Pending | Complete the announced inclusion | 1 | 0 | 0 | 0 |
-| Silent, another authority objects | Say explicitly that the object is legacy or not to be used | 49 | 17 | 0 | 0 |
-| Silent, another authority accepts | Evaluate the object | 47 | 31 | 9 | 0 |
+| Silent, another authority objects | Say explicitly that the object is legacy or not to be used | 48 | 18 | 0 | 0 |
+| Silent, another authority accepts | Evaluate the object | 46 | 34 | 9 | 0 |
 | Derived | Address the protocol itself (the registry had to infer the status) | 8 | 0 | 0 | 0 |
-| Period of use ended, still positive | Update or withdraw the entry | 23 | 0 | 0 | 0 |
-| Silent, no other verdict | Nothing urgent; coverage gap only | 156 | 27 | 0 | 12 |
+| Period of use ended | Update or withdraw the entry | 23 | 0 | 0 | 0 |
+| Silent, no other verdict | Nothing urgent; coverage gap only | 148 | 23 | 0 | 12 |
 <!-- AUTOGEN:END authority-improvement-summary -->
 
 ### BSI
@@ -416,8 +409,31 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Ambiguous | ``ECIES P-256`` | ambiguous | — | `TR-02102-1 v2026-01 Table B.3` |
 | Ambiguous | ``ECIES P-384`` | ambiguous | — | `TR-02102-1 v2026-01 Table B.3` |
 | Ambiguous | ``ECIES P-521`` | ambiguous | — | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECIES secp256k1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA secp256k1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA K-283`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA K-409`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA K-571`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA B-283`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA B-409`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA B-571`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA brainpoolP256t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA brainpoolP320t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA brainpoolP384t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDSA brainpoolP512t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH K-283`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH K-409`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH K-571`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH B-283`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH B-409`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH B-571`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH brainpoolP256t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH brainpoolP320t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH brainpoolP384t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
+| Ambiguous | ``ECDH brainpoolP512t1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
 | Ambiguous | ``dnssec-tsig:hmac-sha224`` | ambiguous | IETF conditional; NIST deprecated | `TR-02102-1 v2026-01 §5.2, Table 4.1` |
-| Ambiguous | ``dnssec-tsig:hmac-md5`` | ambiguous | IETF conditional; NIST broken | `TR-02102-1 v2026-01 §5.2, Table 4.1` |
+| Ambiguous | ``dnssec-tsig:hmac-md5`` | ambiguous | IETF disallowed; NIST broken | `TR-02102-1 v2026-01 §5.2, Table 4.1` |
+| Ambiguous | ``secp256k1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
 | Ambiguous | ``SHA 224`` | ambiguous | CNSA disallowed; NIST deprecated | `TR-02102-1 v2026-01 Table 4.1` |
 | Ambiguous | ``SHA 512-224`` | ambiguous | CNSA disallowed; NIST deprecated | `TR-02102-1 v2026-01 Table 4.1` |
 | Ambiguous | ``SP800-108`` | ambiguous | NIST approved; TCG approved | `TR-02102-1 v2026-01 Table B.1` |
@@ -429,6 +445,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Ambiguous | ``ClassicMcEliece 6960119f`` | ambiguous | — | `TR-02102-1 v2026-01 Table 2.6` |
 | Ambiguous | ``ML-DSA 44`` | ambiguous | CNSA disallowed; NIST approved | `TR-02102-1 v2026-01 Table 5.7` |
 | Ambiguous | ``ML-DSA deterministic`` | ambiguous | NIST recommended | `TR-02102-1 v2026-01 Table 5.7` |
+| Ambiguous | ``SPHINCS+`` | ambiguous | NIST deprecated | `TR-02102-1 v2026-01 Remark 5.11` |
 | Ambiguous | ``spdm:ML-DSA-44`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 5.7` |
 | Ambiguous | ``spdm:SLH-DSA-SHA2-128s`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 5.6` |
 | Ambiguous | ``spdm:SLH-DSA-SHAKE-128s`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 5.6` |
@@ -446,14 +463,13 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority objects | ``MD6`` | not addressed | NIST deprecated | `Not addressed in TR-02102-1` |
 | Silent, another authority objects | ``PBKDF1`` | not addressed | NIST disallowed | `Not addressed in TR-02102-1` |
 | Silent, another authority objects | ``krb:des-cbc-md5`` | not addressed | IETF deprecated; NIST broken | `TR-02102-1 and TR-02102-2 v2026-01` |
-| Silent, another authority objects | ``CBC-MAC`` | no status | NIST deprecated | `Not in TR-02102-1` |
+| Silent, another authority objects | ``CBC-MAC`` | not addressed | NIST deprecated | `Named in TR-02102-1 only as the component of CCM; not treated as a message authentication code of its own.` |
 | Silent, another authority objects | ``SIKE`` | not addressed | NIST broken | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority objects | ``Rainbow`` | not addressed | NIST broken | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority objects | ``GeMSS`` | not addressed | NIST broken | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority objects | ``CRYSTALS-Kyber`` | not addressed | NIST deprecated | `pre-standard; not a TR-02102 recommended mechanism` |
 | Silent, another authority objects | ``CRYSTALS-Dilithium`` | not addressed | NIST deprecated | `pre-standard; not a TR-02102 recommended mechanism` |
 | Silent, another authority objects | ``Falcon`` | not addressed | NIST deprecated | `pre-standard; not a TR-02102 recommended mechanism` |
-| Silent, another authority objects | ``SPHINCS+`` | no status | NIST deprecated | `pre-standard; not a TR-02102 recommended mechanism` |
 | Silent, another authority objects | ``NewHope`` | not addressed | NIST deprecated | `not a TR-02102 recommended mechanism` |
 | Silent, another authority objects | ``qTESLA`` | not addressed | NIST deprecated | `not a TR-02102 recommended mechanism` |
 | Silent, another authority objects | ``SPHINCS-256`` | not addressed | NIST deprecated | `not a TR-02102 recommended mechanism` |
@@ -488,7 +504,6 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority objects | ``PANAMA`` | not addressed | NIST broken | `Not addressed in TR-02102-1` |
 | Silent, another authority objects | ``CMEA`` | not addressed | NIST broken | `Not addressed in TR-02102-1` |
 | Silent, another authority accepts | ``KAS1`` | not addressed | CNSA transitional; NIST approved | `Not addressed in TR-02102-1` |
-| Silent, another authority accepts | ``KAS2`` | no status | CNSA transitional; NIST approved | `Not addressed in TR-02102-1` |
 | Silent, another authority accepts | ``EdDSA`` | not addressed | NIST approved | `Not in TR-02102-1` |
 | Silent, another authority accepts | ``Ed448`` | not addressed | NIST approved | `Not in TR-02102-1` |
 | Silent, another authority accepts | ``MQV`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
@@ -496,7 +511,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority accepts | ``dnssec:ED448`` | not addressed | IETF conditional; NIST approved | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority accepts | ``dnssec-tsig:gss-tsig`` | not addressed | IETF conditional; NIST approved | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority accepts | ``SHAKE128`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
-| Silent, another authority accepts | ``SHAKE256`` | no status | NIST approved | `Not addressed in TR-02102-1` |
+| Silent, another authority accepts | ``SHAKE256`` | not addressed | NIST approved | `Named in TR-02102-1 only within the SLH-DSA-SHAKE parameter sets; not treated as a hash function.` |
 | Silent, another authority accepts | ``cSHAKE128`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
 | Silent, another authority accepts | ``cSHAKE256`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
 | Silent, another authority accepts | ``TupleHash128`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
@@ -534,37 +549,37 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority accepts | ``AES-KWP`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
 | Silent, another authority accepts | ``AES-FF1`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
 | Silent, another authority accepts | ``Ascon-AEAD128`` | not addressed | NIST approved | `Not addressed in TR-02102-1` |
-| Derived | ``krb:aes128-cts-hmac-sha1-96`` | not recommended | IETF conditional; NIST deprecated | `TR-02102-1 v2026-01 Remark 4.2, Tables 3.1 and 3.2` |
-| Derived | ``krb:aes256-cts-hmac-sha1-96`` | not recommended | IETF conditional; NIST deprecated | `TR-02102-1 v2026-01 Remark 4.2, Tables 3.1 and 3.2` |
-| Derived | ``krb:aes128-cts-hmac-sha256-128`` | recommended | IETF approved; NIST approved | `TR-02102-1 v2026-01 Tables 3.1, 3.2, 4.1 and 5.1` |
-| Derived | ``krb:aes256-cts-hmac-sha384-192`` | recommended | IETF approved; NIST approved | `TR-02102-1 v2026-01 Tables 3.1, 3.2, 4.1 and 5.1` |
+| Derived | ``krb:aes128-cts-hmac-sha1-96`` | not recommended | NIST deprecated | `TR-02102-1 v2026-01 Remark 4.2, Tables 3.1 and 3.2` |
+| Derived | ``krb:aes256-cts-hmac-sha1-96`` | not recommended | NIST deprecated | `TR-02102-1 v2026-01 Remark 4.2, Tables 3.1 and 3.2` |
+| Derived | ``krb:aes128-cts-hmac-sha256-128`` | recommended | NIST approved | `TR-02102-1 v2026-01 Tables 3.1, 3.2, 4.1 and 5.1` |
+| Derived | ``krb:aes256-cts-hmac-sha384-192`` | recommended | NIST approved | `TR-02102-1 v2026-01 Tables 3.1, 3.2, 4.1 and 5.1` |
 | Derived | ``krb:des3-cbc-sha1-kd`` | not recommended | IETF deprecated; NIST disallowed | `TR-02102-1 v2026-01 Remark 4.2` |
-| Derived | ``krb:hmac-sha1`` | not recommended | IETF conditional; NIST deprecated | `TR-02102-1 v2026-01 Remark 4.2` |
-| Derived | ``krb:hmac-sha256-128`` | recommended | IETF approved; NIST approved | `TR-02102-1 v2026-01 Tables 4.1 and 5.1` |
-| Derived | ``krb:hmac-sha384-192`` | recommended | IETF approved; NIST approved | `TR-02102-1 v2026-01 Tables 4.1 and 5.1` |
-| Period of use ended, still positive | ``TLS_DH_DSS_WITH_AES_128_CBC_SHA256`` | recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_RSA_WITH_AES_128_CBC_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_DSS_WITH_AES_256_CBC_SHA256`` | recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_RSA_WITH_AES_256_CBC_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_RSA_WITH_AES_128_GCM_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_RSA_WITH_AES_256_GCM_SHA384`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_DSS_WITH_AES_128_GCM_SHA256`` | recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_DH_DSS_WITH_AES_256_GCM_SHA384`` | recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_RSA_PSK_WITH_AES_128_GCM_SHA256`` | recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
-| Period of use ended, still positive | ``TLS_RSA_PSK_WITH_AES_256_GCM_SHA384`` | recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
-| Period of use ended, still positive | ``TLS_RSA_PSK_WITH_AES_128_CBC_SHA256`` | recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
-| Period of use ended, still positive | ``TLS_RSA_PSK_WITH_AES_256_CBC_SHA384`` | recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
-| Period of use ended, still positive | ``TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384`` | recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
-| Period of use ended, still positive | ``tls-sig:rsa_pkcs1_sha256`` | recommended | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Table 12 (signature_algorithms_cert; PKCS #1 v1.5)` |
-| Period of use ended, still positive | ``tls-sig:rsa_pkcs1_sha384`` | recommended | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Table 12 (signature_algorithms_cert; PKCS #1 v1.5)` |
-| Period of use ended, still positive | ``tls-sig:rsa_pkcs1_sha512`` | recommended | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Table 12 (signature_algorithms_cert; PKCS #1 v1.5)` |
+| Derived | ``krb:hmac-sha1`` | not recommended | NIST deprecated | `TR-02102-1 v2026-01 Remark 4.2` |
+| Derived | ``krb:hmac-sha256-128`` | recommended | NIST approved | `TR-02102-1 v2026-01 Tables 4.1 and 5.1` |
+| Derived | ``krb:hmac-sha384-192`` | recommended | NIST approved | `TR-02102-1 v2026-01 Tables 4.1 and 5.1` |
+| Period of use ended | ``TLS_DH_DSS_WITH_AES_128_CBC_SHA256`` | not recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_RSA_WITH_AES_128_CBC_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_DSS_WITH_AES_256_CBC_SHA256`` | not recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_RSA_WITH_AES_256_CBC_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_RSA_WITH_AES_128_GCM_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_RSA_WITH_AES_256_GCM_SHA384`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_DSS_WITH_AES_128_GCM_SHA256`` | not recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_DH_DSS_WITH_AES_256_GCM_SHA384`` | not recommended | IANA deprecated; NIST disallowed | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_RSA_PSK_WITH_AES_128_GCM_SHA256`` | not recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
+| Period of use ended | ``TLS_RSA_PSK_WITH_AES_256_GCM_SHA384`` | not recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
+| Period of use ended | ``TLS_RSA_PSK_WITH_AES_128_CBC_SHA256`` | not recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
+| Period of use ended | ``TLS_RSA_PSK_WITH_AES_256_CBC_SHA384`` | not recommended | IANA deprecated | `TR-02102-2 v2026-01 §3.3.1.3 Table 5` |
+| Period of use ended | ``TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384`` | not recommended | IANA deprecated; NIST approved | `TR-02102-2 v2026-01 §3.3.1.2 Table 4` |
+| Period of use ended | ``tls-sig:rsa_pkcs1_sha256`` | not recommended | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Table 12 (signature_algorithms_cert; PKCS #1 v1.5)` |
+| Period of use ended | ``tls-sig:rsa_pkcs1_sha384`` | not recommended | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Table 12 (signature_algorithms_cert; PKCS #1 v1.5)` |
+| Period of use ended | ``tls-sig:rsa_pkcs1_sha512`` | not recommended | IANA recommended | `TR-02102-2 v2026-01 §3.4.3 Table 12 (signature_algorithms_cert; PKCS #1 v1.5)` |
 <!-- AUTOGEN:END authority-improvement-bsi -->
 
 ### CNSA
@@ -576,6 +591,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority objects | ``CBC-MAC`` | no status | NIST deprecated | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``Dual_EC_DRBG`` | no status | NIST disallowed | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``Yarrow`` | no status | NIST deprecated | `Not in CNSA 2.0` |
+| Silent, another authority objects | ``dev-urandom`` | no status | BSI not recommended | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``RC4-PRNG`` | no status | NIST disallowed | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``MT19937`` | no status | NIST disallowed | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``PCG`` | no status | NIST disallowed | `Not in CNSA 2.0` |
@@ -589,6 +605,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority objects | ``A5/2`` | no status | NIST broken | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``AES-FF3`` | no status | NIST disallowed | `Not in CNSA 2.0` |
 | Silent, another authority objects | ``3DES-TKW`` | no status | NIST disallowed | `Not in CNSA 2.0` |
+| Silent, another authority accepts | ``CatKDF`` | no status | BSI recommended | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``KeyCombine`` | no status | BSI recommended | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``SP800-108`` | no status | NIST approved; TCG approved | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``SP800-56C`` | no status | BSI recommended; NIST approved | `Not in CNSA 2.0` |
@@ -617,6 +634,8 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority accepts | ``RBG3`` | no status | NIST approved | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``RBGC`` | no status | NIST approved | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``SP800-90B`` | no status | NIST approved | `Not in CNSA 2.0` |
+| Silent, another authority accepts | ``BCryptGenRandom`` | no status | BSI conditional | `Not in CNSA 2.0` |
+| Silent, another authority accepts | ``dev-random`` | no status | BSI recommended | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``AES-KW`` | no status | NIST approved | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``AES-KWP`` | no status | NIST approved | `Not in CNSA 2.0` |
 | Silent, another authority accepts | ``AES-FF1`` | no status | NIST approved | `Not in CNSA 2.0` |
@@ -627,6 +646,15 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 <!-- AUTOGEN:BEGIN authority-improvement-ietf -->
 | Class | Object | Recorded | Other Authorities | Source or Note |
 |:---|:---|:---|:---|:---|
+| Ambiguous | ``krb:aes128-cts-hmac-sha1-96`` | ambiguous | BSI not recommended; NIST deprecated | `RFC 3962` |
+| Ambiguous | ``krb:aes256-cts-hmac-sha1-96`` | ambiguous | BSI not recommended; NIST deprecated | `RFC 3962` |
+| Ambiguous | ``krb:aes128-cts-hmac-sha256-128`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
+| Ambiguous | ``krb:aes256-cts-hmac-sha384-192`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
+| Ambiguous | ``krb:hmac-sha1`` | ambiguous | BSI not recommended; NIST deprecated | `RFC 3962` |
+| Ambiguous | ``krb:hmac-sha256-128`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
+| Ambiguous | ``krb:hmac-sha384-192`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
+| Ambiguous | ``aes256-gcm@openssh.com`` | ambiguous | BSI recommended; NIST approved | `RFC 5647` |
+| Ambiguous | ``aes128-gcm@openssh.com`` | ambiguous | BSI recommended; NIST approved | `RFC 5647` |
 | Silent, another authority accepts | ``ipsec-dh:group31`` | no status | BSI recommended | `RFC 8031` |
 | Silent, another authority accepts | ``ipsec-dh:group32`` | no status | BSI recommended | `RFC 8031` |
 | Silent, another authority accepts | ``ipsec-auth:hmac-sha2-384-192`` | no status | BSI recommended; NIST approved | `RFC 4868` |

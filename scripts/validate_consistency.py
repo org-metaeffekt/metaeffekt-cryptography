@@ -548,6 +548,8 @@ def normalize_status(cell: str) -> int | None:
     # No verdict: pending, ambiguous, not addressed
     if s.startswith(("⏳", "◌", "— Not addressed")):
         return None
+    # Two requirement levels in one cell: the use decides, not the requirement to implement or to validate
+    s = re.split(r"<br>Implement:|, validation ", s)[0]
     sl = s.lower()
 
     # Override cues — these take precedence over the leading symbol
@@ -1883,12 +1885,16 @@ def check_instance_test_coverage(yaml_files: list[tuple[str, dict]]) -> bool:
 
 # Keys of an authority block. `rules` is allowed on entry-level blocks only.
 AUTHORITY_BLOCK_KEYS = {"term", "status", "source", "basis", "condition", "requires", "until", "useUpTo",
-                        "note", "phases", "processing", "conditions", "citations", "rules", "previous"}
+                        "note", "phases", "processing", "implementation", "conditions", "citations", "rules", "previous"}
 # `previous` keeps the block a revision superseded, verbatim, plus the day until which it was recorded.
 PREVIOUS_KEYS = (AUTHORITY_BLOCK_KEYS - {"previous"}) | {"recordedUntil"}
 # `processing` records the status for processing already-protected information where it cannot be derived
 # from the block's status.
 PROCESSING_KEYS = {"term", "status", "until", "phases", "note", "conditions", "citations"}
+# `implementation` records the requirement to implement, where the source states it apart from the
+# requirement to use (RFC 8945 Table 3, IANA DNS Security Algorithm Numbers); its `processing` is the
+# requirement to implement validation.
+IMPLEMENTATION_KEYS = {"term", "status", "note", "processing"}
 # `term` is the authority's own word; the normalized `status` is derived from it through the authority
 # register (authorities.yaml): `status` for applying new protection, `processingStatus` for processing.
 TERM_KEYS = {"term", "label", "definition", "kindOf", "note", "status", "processingStatus", "citations"}
@@ -2054,6 +2060,22 @@ def _check_assessment(label: str, block: dict, source_ids: set, today, scope_nam
             problems += _check_phases(where, processing, vocabulary, True, today)
             problems += _check_citations(where, processing, source_ids)
             problems += _check_conditions(where, processing, source_ids)
+
+    implementation = block.get("implementation")
+    if implementation is not None:
+        where = f"{label} implementation"
+        if not isinstance(implementation, dict) or set(implementation) - IMPLEMENTATION_KEYS \
+                or implementation.get("status") not in VALID_STATUSES:
+            problems.append(f"{where}: expected {{ {', '.join(sorted(IMPLEMENTATION_KEYS))} }} with a valid `status`")
+        else:
+            problems += _check_term(where, implementation, vocabulary, False)
+            nested = implementation.get("processing")
+            if nested is not None:
+                if not isinstance(nested, dict) or set(nested) - {"term", "status"} \
+                        or nested.get("status") not in VALID_STATUSES:
+                    problems.append(f"{where} processing: expected {{ term, status }} with a valid `status`")
+                else:
+                    problems += _check_term(f"{where} processing", nested, vocabulary, False)
 
     rules = block.get("rules")
     if rules is not None:

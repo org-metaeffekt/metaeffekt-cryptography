@@ -129,7 +129,9 @@ def render_bsi(entry: dict) -> str:
         return "—"
     glyph = BSI_STATUS_DISPLAY.get(bsi["status"], bsi["status"])
     parts = [glyph]
-    if "useUpTo" in bsi:
+    if "useUpTo" in bsi and bsi["status"] == "not recommended":
+        parts.append(f"(recommended until {bsi['useUpTo']})")
+    elif "useUpTo" in bsi:
         parts.append(f"(use up to {_format_use_up_to(bsi['useUpTo'])})")
     requires = bsi.get("requires")
     if requires:
@@ -165,11 +167,26 @@ def render_ietf(entry: dict) -> str:
     if not ietf and not ikev2:
         return "—"
 
+    def _levels(block: dict) -> str:
+        """The keyword of a block; with `processing`, the keywords for signing and for validation."""
+        text = IETF_LEVEL_DISPLAY.get(block.get("term"), block.get("term"))
+        processing = block.get("processing")
+        if processing:
+            return f"signing {text}, validation {IETF_LEVEL_DISPLAY.get(processing.get('term'), processing.get('term'))}"
+        return text
+
     def _one(block: dict) -> str:
         level = block.get("term")
         src = short_ietf_source(block["source"])
+        implementation = block.get("implementation")
+        if level and implementation:
+            # the source states the use and the requirement to implement separately
+            return f"Use: {_levels(block)}<br>Implement: {_levels(implementation)} ({src})"
         if level:
             return f"{IETF_LEVEL_DISPLAY.get(level, level)} ({src})"
+        # no keyword in the RFC: the registry status (ambiguous, deprecated) is shown
+        if block.get("status"):
+            return f"{BSI_STATUS_DISPLAY.get(block['status'], block['status'])} ({src})"
         return f"({src})"
 
     if ietf and ikev2:

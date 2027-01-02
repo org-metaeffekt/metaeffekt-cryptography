@@ -222,6 +222,87 @@ is wrong for them: `MLS` and `SRTP` (Appendix C gives recommendations), `CatKDF`
 `SPHINCS+` (Remark 5.11), `CBC-MAC` (as part of CCM), `SHAKE256` (in the SLH-DSA parameter sets), `McEliece`
 (as Classic McEliece).
 
+**2027-01-02, section 4.4 (applied, except the two-column RFCs).** The term is the keyword of the RFC; the status
+follows the `ietf` vocabulary (`must` → `mandatory`, `should` → `approved`, `may` → `conditional`).
+
+| Blocks | Was | Is |
+|:---|:---|:---|
+| `3des-cbc`, `hmac-sha1`, `ssh-dss` (RFC 4253 §6.3, §6.4, §6.6) | `may`; `should-not` | `must`, `mandatory` |
+| `hmac-sha1-96` (RFC 4253 §6.4) | `may` | `should` |
+| `ssh-rsa` (RFC 8332 §5.2) | `should-not` | `deprecated`, no term |
+| `rsa-sha2-512` (RFC 8332 §3), `hmac-sha2-512` (RFC 6668 §2) | `should` | `may` |
+| `ssh-ed25519`, `ssh-ed448` (RFC 8709 §3) | `may` | `should` |
+| `ecdsa-sha2-nistp256/384/521` (RFC 5656 §10.1) | `may` | `must`, condition "for implementations of RFC 5656" |
+| `aes128/256-gcm@openssh.com` (RFC 5647); `krb:aes*-cts-hmac-sha1-96`, `krb:hmac-sha1` (RFC 3962); `krb:aes*-cts-hmac-sha2*`, `krb:hmac-sha256-128`, `krb:hmac-sha384-192` (RFC 8009) | `may`; `should` | `ambiguous`, no term: the RFC states no requirement level |
+| `krb:pkinit-dh-2048` (RFC 4556 §3.2.1) | `may` | `must` |
+| `krb:pkinit-rsa-2048` (RFC 4556 §3.2.3.2) | `may` | `should` |
+
+`3des-cbc`, `hmac-sha1` and `ssh-dss` now read IETF `mandatory` against NIST and BSI `disallowed`. That is the
+state of the RFCs: no RFC that was read withdraws the requirement of RFC 4253. An IETF block without term shows its
+status in the protocol tables.
+
+**2027-01-02, two-column sources and RFC 9904 (applied; sections 4.4 and 4.5).** A block may carry
+`implementation` (`term`, `status`, `note`, `processing`): the requirement to implement, where the source states
+it apart from the requirement to use. The block's own posture is the use.
+
+- **TSIG (RFC 8945 §6, Table 3, fetched 2027-01-02).** Seven blocks: the Use column is the posture, the
+  Implementation column is `implementation`. `hmac-sha1` is now `should-not` (implementation `must`), `hmac-md5`
+  `must-not` (implementation `may`), `hmac-sha256` `should` (implementation `must`); `hmac-sha224`, `hmac-sha384`,
+  `hmac-sha512` and `gss-tsig` are `may` in both columns.
+- **DNSSEC (IANA "DNS Security Algorithm Numbers", last updated 2026-12-03, fetched 2027-01-02).** Eleven blocks
+  carry the four columns: use for signing (posture), use for validation (`processing`), implement for signing
+  (`implementation`) and implement for validation (its `processing`). The registry is no longer equal to RFC 8624:
+  `RSASHA1` and `RSASHA1-NSEC3-SHA1` are MUST NOT for signing (RFC 9905; recorded `should-not`), `RSASHA256` and
+  `ECDSAP256SHA256` are RECOMMENDED for use and MUST for implementation (recorded `must`).
+- Not in the registry of this repository: algorithms 12 (ECC-GOST, MUST NOT), 17 (SM2SM3) and 23 (ECC-GOST12).
+
+**2027-01-02, sections 4.3 and 4.5 (applied).**
+
+- **BSI end years.** A BSI recommendation with a fixed end year is `transitional` while the year lies ahead and
+  `not recommended` from 1 January after it. 72 blocks carry the two dated `phases`; the block repeats the phase in
+  force today. New vocabulary term `recommended-until` (→ `transitional`); the second phase has no term and
+  `basis: rule`. Result on 2027-01-02: 23 blocks with 2025 or 2026 read `not recommended` (the year stays in
+  `useUpTo`), 49 blocks with 2029, 2031 or 2035 read `transitional`. "2032+" is open-ended and stays `recommended`
+  (15 blocks). The three blocks citing TR-02102-3 and TR-02102-4 that already read `transitional` (2030) are
+  unchanged.
+- **TCG.** The 19 blocks and the source register cite TCG Algorithm Registry Version 2.0 (2025-07-28).
+- **IANA.** The 104 blocks with the term `D` cite RFC 9847.
+
+**2027-01-02, BSI blocks on key lengths and curves (applied).** 68 new BSI blocks on parameter values of
+`RSAES-OAEP`, `RSAES-PKCS1`, `RSASSA-PSS`, `RSASSA-PKCS1`, `DSA`, `DLIES`, `ECDH`, `ECDSA` and `ECIES`, plus one on
+the curve entry `secp256k1`:
+
+| Values | Status | Basis |
+|:---|:---|:---|
+| RSA and DSA 1024 and 2048, DLIES 2048 | `not recommended` | rule: n or p of at least 3000 bits (§2.3.2, §2.3.3, §5.3.1, §5.3.2) |
+| Curves below 250 bits (P-192, P-224, K-233, B-233, Brainpool 160, 192, 224) | `not recommended` | rule: q of at least 250 bits (§2.3.4, §2.3.6, §5.3.3) |
+| `brainpoolP320r1` | `recommended` | Table B.3 |
+| K and B curves from 283 bits, Brainpool twisted curves from 256 bits, `secp256k1` | `ambiguous` | Table B.3 lists four Brainpool curves only |
+
+**2027-01-02, section 4.2 remainder and section 4.8 (applied).** The note-only blocks whose subject the text names:
+
+| Entry | Status | Source |
+|:---|:---|:---|
+| `KAS2` | `recommended`, bilateral confirmation | Table A.2 |
+| `MLS` | `recommended`, three cipher suites | Appendix C.2 Table C.1 |
+| `SRTP`, `f8` | `recommended` with conditions | Appendix C.1 |
+| `CatKDF` | `recommended`, with KMAC or HKDF | §2.2 Table 2.1 |
+| `dev-random` | `recommended` for seed generation | §8.5.1 Table 8.1 |
+| `dev-urandom` | `not recommended` (rule) | §8.5.1 Remark 8.2 |
+| `BCryptGenRandom` | `conditional`: combined with another entropy source | §8.5.2, Remark 8.3 |
+| `SPHINCS+` | `ambiguous` | Remark 5.11 |
+| `ChaCha20` | `not recommended` (rule) | §3.2 |
+| `McEliece`, `SHAKE256`, `CBC-MAC`, `Camellia` | `not addressed`; the note says where the name occurs | |
+
+The former notes are kept under `previous`. Document statements corrected: Camellia, ChaCha20-Poly1305 and Poly1305
+rows no longer claim a recommendation by TR-02102-2, the catalogue source cells of `camellia` and
+`chacha20-poly1305` no longer cite TR-02102-1, and the HQC row no longer cites SP 800-227.
+
+**Open.** `TLS12-PRF`, `TLS13-HKDF`, `IKEv2-PRF` and `SSH-KDF` still carry a BSI note without status ("Addressed via
+TR-02102-2", "-3", "-4"). The blocks on ChaCha20-Poly1305 for IPsec (`approved`, TR-02102-3 §3.3.1) and SSH
+(`recommended`, TR-02102-4 §5.1) contradict §3.2 of Part 1 unless Parts 3 and 4 name the cipher; both parts are
+not available locally.
+
 **Improvement candidates.** The statuses without a verdict are listed per authority in
 `cryptographic-authority-inconsistencies.md`, section "Improvement Candidates per Authority" (generated).
 
