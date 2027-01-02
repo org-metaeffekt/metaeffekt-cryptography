@@ -23,7 +23,7 @@
 
 ## 1. SSH (BSI TR-02102-4 v2026-01)
 
-Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 (2026-01-27). SSH-2 is the only acceptable version; SSH-1 is 🚫 Disallowed.
+Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 (2026-01-27), §3.2: SSH-2 is recommended; SSH-1 is ⊖ Not recommended. The BSI column follows Tables 2 to 5 of that guideline; identifiers the tables do not list follow TR-02102-1 or read ◌ Ambiguous / — Not addressed.
 
 ### 1.1 Key Exchange
 
@@ -34,20 +34,20 @@ Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 
 <!-- AUTOGEN:BEGIN ssh-kex -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `curve25519-sha256` | ✓ SHOULD (RFC 9142 §3.1.1) | non-approved | ✅ Recommended | constant-time scalar multiplication; ECDH/Curve25519 + SHA-256 |
-| `curve25519-sha256@libssh.org` | (OpenSSH alias predating RFC 8731) | non-approved | ✅ Recommended | alias for curve25519-sha256 |
-| `ecdh-sha2-nistp256` | ✓ SHOULD (RFC 9142 §3.1.3) | ❌ Deprecated | ✓ Approved |  |
-| `ecdh-sha2-nistp384` | ✓ SHOULD (RFC 9142 §3.1.3) | ✓ Approved | ✓ Approved |  |
-| `ecdh-sha2-nistp521` | ✓ SHOULD (RFC 9142 §3.1.3) | ✓ Approved | ✓ Approved |  |
-| `diffie-hellman-group14-sha256` | ✅ MUST (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional (use up to 2030) | 2048-bit MODP; 112-bit security |
-| `diffie-hellman-group15-sha512` | ◯ MAY (RFC 9142 §3.2.2) | ✓ Approved | — | 3072-bit MODP; not in BSI table |
-| `diffie-hellman-group16-sha512` | ✓ SHOULD (RFC 9142 §3.2.2) | ✓ Approved | ✓ Approved | 4096-bit MODP |
-| `diffie-hellman-group17-sha512` | ◯ MAY (RFC 9142 §3.2.2) | ✓ Approved | — | 6144-bit MODP; not in BSI table |
-| `diffie-hellman-group18-sha512` | ◯ MAY (RFC 9142 §3.2.2) | ✓ Approved | ✓ Approved | 8192-bit MODP |
-| `diffie-hellman-group-exchange-sha256` | ◯ MAY (RFC 9142 §3.2.1) | ✓ Approved | — | client-chosen group (RFC 4419) |
-| `diffie-hellman-group14-sha1` | ◯ MAY (RFC 9142 §3.4) | 🚫 Disallowed | 🚫 Disallowed | RFC 9142 §3.4 retains MAY despite SHA-1 — NIST/BSI disallow |
-| `diffie-hellman-group1-sha1` | ❌ SHOULD NOT (RFC 9142 §3.4) | 🚫 Disallowed | 🚫 Disallowed | 1024-bit MODP + SHA-1 |
-| `diffie-hellman-group-exchange-sha1` | ❌ SHOULD NOT (RFC 9142 §3.2.1) | 🚫 Disallowed | 🚫 Disallowed | SHA-1 |
+| `curve25519-sha256` | ✓ SHOULD (RFC 9142 §3.1.1) | non-approved | ◌ Ambiguous | constant-time scalar multiplication; ECDH/Curve25519 + SHA-256 |
+| `curve25519-sha256@libssh.org` | (OpenSSH alias predating RFC 8731) | non-approved | ◌ Ambiguous | alias for curve25519-sha256 |
+| `ecdh-sha2-nistp256` | ✓ SHOULD (RFC 9142 §3.1.3) | ❌ Deprecated | 🔜 Transitional |  |
+| `ecdh-sha2-nistp384` | ✓ SHOULD (RFC 9142 §3.1.3) | ✓ Approved | 🔜 Transitional |  |
+| `ecdh-sha2-nistp521` | ✓ SHOULD (RFC 9142 §3.1.3) | ✓ Approved | 🔜 Transitional |  |
+| `diffie-hellman-group14-sha256` | ✅ MUST (RFC 9142 §3.2.2) | ✓ Approved | ⊖ Not recommended | 2048-bit MODP; 112-bit security |
+| `diffie-hellman-group15-sha512` | ◯ MAY (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional | 3072-bit MODP |
+| `diffie-hellman-group16-sha512` | ✓ SHOULD (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional | 4096-bit MODP |
+| `diffie-hellman-group17-sha512` | ◯ MAY (RFC 9142 §3.2.2) | ✓ Approved | ◌ Ambiguous | 6144-bit MODP; not in BSI table |
+| `diffie-hellman-group18-sha512` | ◯ MAY (RFC 9142 §3.2.2) | ✓ Approved | ◌ Ambiguous | 8192-bit MODP |
+| `diffie-hellman-group-exchange-sha256` | ◯ MAY (RFC 9142 §3.2.1) | ✓ Approved | 🔜 Transitional | client-chosen group (RFC 4419) |
+| `diffie-hellman-group14-sha1` | ◯ MAY (RFC 9142 §3.4) | 🚫 Disallowed | ⊖ Not recommended | RFC 9142 §3.4 retains MAY despite SHA-1 — NIST/BSI disallow |
+| `diffie-hellman-group1-sha1` | ❌ SHOULD NOT (RFC 9142 §3.4) | 🚫 Disallowed | ⊖ Not recommended | 1024-bit MODP + SHA-1 |
+| `diffie-hellman-group-exchange-sha1` | ❌ SHOULD NOT (RFC 9142 §3.2.1) | 🚫 Disallowed | ⊖ Not recommended | SHA-1 |
 <!-- AUTOGEN:END ssh-kex -->
 
 ### 1.2 Host Authentication
@@ -59,15 +59,19 @@ Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 
 <!-- AUTOGEN:BEGIN ssh-host-auth -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `ssh-ed25519` | ✓ SHOULD (RFC 8709 §3) | ❌ Deprecated | ✅ Recommended | constant-time signing; EdDSA over Curve25519 |
-| `ssh-ed448` | ✓ SHOULD (RFC 8709 §3) | ✓ Approved | — | EdDSA over Curve448; not listed in BSI table |
-| `ecdsa-sha2-nistp256` | ✅ MUST (RFC 5656 §10.1) | ❌ Deprecated | ✓ Approved |  |
-| `ecdsa-sha2-nistp384` | ✅ MUST (RFC 5656 §10.1) | ✓ Approved | ✓ Approved |  |
-| `ecdsa-sha2-nistp521` | ✅ MUST (RFC 5656 §10.1) | ✓ Approved | ✓ Approved |  |
-| `rsa-sha2-256` | ✓ SHOULD (RFC 8332 §3) | ✓ Approved | ✓ Approved | RSA ≥ 3072 bits recommended; ≥ 2048 transitional through 2030 |
-| `rsa-sha2-512` | ◯ MAY (RFC 8332 §3) | ✓ Approved | ✓ Approved | RSA ≥ 3072 bits recommended |
-| `ssh-rsa` | ❌ Deprecated (RFC 8332 §5.2) | 🚫 Disallowed | 🚫 Disallowed | RSA with SHA-1; OpenSSH disabled by default since 8.8 |
-| `ssh-dss` | ✅ MUST (RFC 4253 §6.6) | 🚫 Disallowed | 🚫 Disallowed | DSA-1024 with SHA-1 |
+| `ssh-ed25519` | ✓ SHOULD (RFC 8709 §3) | ❌ Deprecated | ◌ Ambiguous | constant-time signing; EdDSA over Curve25519 |
+| `ssh-ed448` | ✓ SHOULD (RFC 8709 §3) | ✓ Approved | ◌ Ambiguous | EdDSA over Curve448; not listed in BSI table |
+| `ecdsa-sha2-nistp256` | ✅ MUST (RFC 5656 §10.1) | ❌ Deprecated | ✅ Recommended (use up to 2032+) |  |
+| `ecdsa-sha2-nistp384` | ✅ MUST (RFC 5656 §10.1) | ✓ Approved | ✅ Recommended (use up to 2032+) |  |
+| `ecdsa-sha2-nistp521` | ✅ MUST (RFC 5656 §10.1) | ✓ Approved | ✅ Recommended (use up to 2032+) |  |
+| `x509v3-ecdsa-sha2-nistp256` | (RFC 6187) | ❌ Deprecated | ✅ Recommended (use up to 2032+) | X.509 v3 certificate with an ECDSA key (RFC 6187) |
+| `x509v3-ecdsa-sha2-nistp384` | (RFC 6187) | ✓ Approved | ✅ Recommended (use up to 2032+) | X.509 v3 certificate with an ECDSA key (RFC 6187) |
+| `x509v3-ecdsa-sha2-nistp521` | (RFC 6187) | ✓ Approved | ✅ Recommended (use up to 2032+) | X.509 v3 certificate with an ECDSA key (RFC 6187) |
+| `rsa-sha2-256` | ✓ SHOULD (RFC 8332 §3) | ✓ Approved | ⊖ Not recommended | RSA ≥ 3072 bits recommended; ≥ 2048 transitional through 2030 |
+| `rsa-sha2-512` | ◯ MAY (RFC 8332 §3) | ✓ Approved | ⊖ Not recommended | RSA ≥ 3072 bits recommended |
+| `ssh-rsa` | ❌ Deprecated (RFC 8332 §5.2) | 🚫 Disallowed | ⊖ Not recommended | RSA with SHA-1; OpenSSH disabled by default since 8.8 |
+| `ssh-dss` | ✅ MUST (RFC 4253 §6.6) | 🚫 Disallowed | ⊖ Not recommended | DSA-1024 with SHA-1 |
+| `pgp-sign-dss` | ◯ MAY (RFC 4253 §6.6) | 🚫 Disallowed | 🔜 Transitional | OpenPGP certificate with a DSS key (RFC 4253 §6.6: OPTIONAL); the identifier fixes neither the key length nor the hash function |
 <!-- AUTOGEN:END ssh-host-auth -->
 
 ### 1.3 Symmetric Encryption
@@ -79,17 +83,17 @@ Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 
 <!-- AUTOGEN:BEGIN ssh-symmetric-encryption -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `chacha20-poly1305@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | non-approved | ✅ Recommended | AEAD; preferred over CBC+MAC and CTR+MAC; OpenSSH-specific (no IETF SSH RFC counterpart) |
-| `aes256-gcm@openssh.com` | ◌ Ambiguous (RFC 5647) | ✓ Approved | ✅ Recommended | AEAD; preferred over CBC+MAC and CTR+MAC |
-| `aes128-gcm@openssh.com` | ◌ Ambiguous (RFC 5647) | ✓ Approved | ✅ Recommended | AEAD; preferred over CBC+MAC and CTR+MAC |
-| `aes256-ctr` | ✓ SHOULD (RFC 4344 §4) | ✓ Approved | ⚠ Conditional — requires encrypt-then-MAC (HMAC-ETM) | no AEAD |
-| `aes192-ctr` | ✓ SHOULD (RFC 4344 §4) | ✓ Approved | ⚠ Conditional — requires encrypt-then-MAC (HMAC-ETM) | no AEAD |
-| `aes128-ctr` | ✓ SHOULD (RFC 4344 §4) | ✓ Approved | ⚠ Conditional — requires encrypt-then-MAC (HMAC-ETM) | no AEAD |
-| `aes256-cbc` | ◯ MAY (RFC 4253) | ✓ Approved | ❌ Deprecated | CBC padding-oracle risk; prefer AES-GCM (AEAD) or AES-CTR + HMAC-ETM |
-| `3des-cbc` | ✅ MUST (RFC 4253 §6.3) | 🚫 Disallowed | 🚫 Disallowed | 64-bit block; birthday-bound vulnerable above 32 GB; disallowed for encryption since 2024 (SP 800-131A Rev 2) |
-| `arcfour` | 🚫 MUST NOT (RFC 8758) | 🚫 Disallowed | 🚫 Disallowed | RC4; cryptographically broken; explicitly removed by RFC 8758 |
-| `arcfour128` | 🚫 MUST NOT (RFC 8758) | 🚫 Disallowed | 🚫 Disallowed | RC4; cryptographically broken; explicitly removed by RFC 8758 |
-| `arcfour256` | 🚫 MUST NOT (RFC 8758) | 🚫 Disallowed | 🚫 Disallowed | RC4; cryptographically broken; explicitly removed by RFC 8758 |
+| `chacha20-poly1305@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | non-approved | ⊖ Not recommended | AEAD; preferred over CBC+MAC and CTR+MAC; OpenSSH-specific (no IETF SSH RFC counterpart) |
+| `aes256-gcm@openssh.com` | ◌ Ambiguous (RFC 5647) | ✓ Approved | ◌ Ambiguous | AEAD; preferred over CBC+MAC and CTR+MAC |
+| `aes128-gcm@openssh.com` | ◌ Ambiguous (RFC 5647) | ✓ Approved | ◌ Ambiguous | AEAD; preferred over CBC+MAC and CTR+MAC |
+| `aes256-ctr` | ✓ SHOULD (RFC 4344 §4) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD |
+| `aes192-ctr` | ✓ SHOULD (RFC 4344 §4) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD |
+| `aes128-ctr` | ✓ SHOULD (RFC 4344 §4) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD |
+| `aes256-cbc` | ◯ MAY (RFC 4253) | ✓ Approved | ◌ Ambiguous | CBC padding-oracle risk; prefer AES-GCM (AEAD) or AES-CTR + HMAC-ETM |
+| `3des-cbc` | ✅ MUST (RFC 4253 §6.3) | 🚫 Disallowed | — Not addressed | 64-bit block; birthday-bound vulnerable above 32 GB; disallowed for encryption since 2024 (SP 800-131A Rev 2) |
+| `arcfour` | 🚫 MUST NOT (RFC 8758) | 🚫 Disallowed | ⊖ Not recommended | RC4; cryptographically broken; explicitly removed by RFC 8758 |
+| `arcfour128` | 🚫 MUST NOT (RFC 8758) | 🚫 Disallowed | ⊖ Not recommended | RC4; cryptographically broken; explicitly removed by RFC 8758 |
+| `arcfour256` | 🚫 MUST NOT (RFC 8758) | 🚫 Disallowed | ⊖ Not recommended | RC4; cryptographically broken; explicitly removed by RFC 8758 |
 <!-- AUTOGEN:END ssh-symmetric-encryption -->
 
 ### 1.4 MAC (for CTR-mode ciphers; not needed with AEAD)
@@ -101,22 +105,22 @@ Recommendations for SSH protocol usage. Source: BSI TR-02102-4, Version 2026-01 
 <!-- AUTOGEN:BEGIN ssh-mac -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `hmac-sha2-256-etm@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | ✓ Approved | ✅ Recommended | encrypt-then-MAC; preferred construction; OpenSSH-specific (no IETF SSH RFC counterpart) |
-| `hmac-sha2-512-etm@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | ✓ Approved | ✅ Recommended | encrypt-then-MAC; preferred construction; OpenSSH-specific (no IETF SSH RFC counterpart) |
-| `umac-128-etm@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | non-approved | ✓ Approved | UMAC-128 (RFC 4418); OpenSSH-specific |
-| `hmac-sha2-256` | ✓ SHOULD (RFC 6668) | ✓ Approved | ⚠ Conditional — requires CTR-mode cipher | MAC-then-Encrypt construction |
-| `hmac-sha2-512` | ◯ MAY (RFC 6668 §2) | ✓ Approved | ⚠ Conditional — requires CTR-mode cipher | MAC-then-Encrypt construction |
-| `hmac-sha1` | ✅ MUST (RFC 4253 §6.4) | ❌ Deprecated | 🚫 Disallowed | SHA-1; was REQUIRED in RFC 4253 |
-| `hmac-sha1-96` | ✓ SHOULD (RFC 4253 §6.4) | ❌ Deprecated | 🚫 Disallowed | SHA-1; truncated to 96 bits |
-| `hmac-md5` | ◯ MAY (RFC 4253) | 💥 Broken | 🚫 Disallowed | MD5; collision-vulnerable |
-| `hmac-md5-96` | ◯ MAY (RFC 4253) | 💥 Broken | 🚫 Disallowed | MD5; truncated to 96 bits |
+| `hmac-sha2-256-etm@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | ✓ Approved | ◌ Ambiguous | encrypt-then-MAC; preferred construction; OpenSSH-specific (no IETF SSH RFC counterpart) |
+| `hmac-sha2-512-etm@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | ✓ Approved | ◌ Ambiguous | encrypt-then-MAC; preferred construction; OpenSSH-specific (no IETF SSH RFC counterpart) |
+| `umac-128-etm@openssh.com` | (OpenSSH extension — not in any IETF SSH RFC) | non-approved | — Not addressed | UMAC-128 (RFC 4418); OpenSSH-specific |
+| `hmac-sha2-256` | ✓ SHOULD (RFC 6668) | ✓ Approved | ✅ Recommended (use up to 2032+) | MAC-then-Encrypt construction |
+| `hmac-sha2-512` | ◯ MAY (RFC 6668 §2) | ✓ Approved | ✅ Recommended (use up to 2032+) | MAC-then-Encrypt construction |
+| `hmac-sha1` | ✅ MUST (RFC 4253 §6.4) | ❌ Deprecated | ⊖ Not recommended | SHA-1; was REQUIRED in RFC 4253 |
+| `hmac-sha1-96` | ✓ SHOULD (RFC 4253 §6.4) | ❌ Deprecated | ⊖ Not recommended | SHA-1; truncated to 96 bits |
+| `hmac-md5` | ◯ MAY (RFC 4253) | 💥 Broken | ◌ Ambiguous | MD5; collision-vulnerable |
+| `hmac-md5-96` | ◯ MAY (RFC 4253) | 💥 Broken | ◌ Ambiguous | MD5; truncated to 96 bits |
 <!-- AUTOGEN:END ssh-mac -->
 
 ---
 
 ## 2. IPsec / IKEv2 (BSI TR-02102-3 v2026-01)
 
-Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2026-01-27). IKEv1 is 🚫 Disallowed; IKEv2 (RFC 7296) only.
+Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2026-01-27). The guideline makes no statement on IKEv1 and recommends IKEv2 (RFC 7296) for new developments. The BSI column follows Tables 3 to 10 of that guideline; identifiers the tables do not list follow TR-02102-1 or read ◌ Ambiguous / — Not addressed.
 
 ### 2.1 IKEv2 Key Exchange (Diffie-Hellman groups)
 
@@ -127,24 +131,27 @@ Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2
 <!-- AUTOGEN:BEGIN ipsec-dh-groups -->
 | Group | Description | IETF | NIST | BSI |
 |:---|:---|:---|:---|:---|
-| `ipsec-dh:group14` | 2048-bit MODP; 112-bit security | ✅ MUST (RFC 8247 §2.4) | ✓ Approved | 🔜 Transitional (use up to 2030) |
-| `ipsec-dh:group15` | 3072-bit MODP; 128-bit security | — | ✓ Approved | ✓ Approved |
-| `ipsec-dh:group16` | 4096-bit MODP | — | ✓ Approved | ✓ Approved |
-| `ipsec-dh:group17` | 6144-bit MODP | — | ✓ Approved | ✓ Approved |
-| `ipsec-dh:group18` | 8192-bit MODP | — | ✓ Approved | ✓ Approved |
-| `ipsec-dh:group19` | P-256 (secp256r1); 128-bit security | ✓ SHOULD (RFC 8247 §2.4) | ❌ Deprecated | ✓ Approved |
-| `ipsec-dh:group20` | P-384 (secp384r1); 192-bit security | — | ✓ Approved | ✓ Approved |
-| `ipsec-dh:group21` | P-521 (secp521r1); 256-bit security | — | ✓ Approved | ✓ Approved |
-| `ipsec-dh:group31` | Curve25519; 128-bit security | (RFC 8031) | non-approved | ✅ Recommended |
-| `ipsec-dh:group32` | Curve448; 224-bit security | (RFC 8031) | non-approved | ✅ Recommended |
-| `ipsec-dh:group25` | P-192 ECP; below 128-bit security | — | 🚫 Disallowed | ❌ Deprecated |
-| `ipsec-dh:group26` | P-224 ECP; 112-bit security | — | ❌ Deprecated | 🔜 Transitional (use up to 2030) |
-| `ipsec-dh:group5` | 1536-bit MODP; below 112-bit security | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | 🚫 Disallowed |
-| `ipsec-dh:group2` | 1024-bit MODP; 80-bit security | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | 🚫 Disallowed |
-| `ipsec-dh:group1` | 768-bit MODP; below 80-bit security | 🚫 MUST NOT (RFC 8247 §2.4) | 🚫 Disallowed | 🚫 Disallowed |
-| `ipsec-dh:group22` | 1024-bit MODP with subgroup; suspect parameters | 🚫 MUST NOT (RFC 8247 §2.4) | 🚫 Disallowed | 🚫 Disallowed |
-| `ipsec-dh:group23` | 2048-bit MODP with 224-bit subgroup; suspect parameters | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | 🚫 Disallowed |
-| `ipsec-dh:group24` | 2048-bit MODP with 256-bit subgroup; suspect parameters | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | 🚫 Disallowed |
+| `ipsec-dh:group14` | 2048-bit MODP; 112-bit security | ✅ MUST (RFC 8247 §2.4) | ✓ Approved | ⊖ Not recommended |
+| `ipsec-dh:group15` | 3072-bit MODP; 128-bit security | — | ✓ Approved | 🔜 Transitional |
+| `ipsec-dh:group16` | 4096-bit MODP | — | ✓ Approved | 🔜 Transitional |
+| `ipsec-dh:group17` | 6144-bit MODP | — | ✓ Approved | ◌ Ambiguous |
+| `ipsec-dh:group18` | 8192-bit MODP | — | ✓ Approved | ◌ Ambiguous |
+| `ipsec-dh:group19` | P-256 (secp256r1); 128-bit security | ✓ SHOULD (RFC 8247 §2.4) | ❌ Deprecated | 🔜 Transitional |
+| `ipsec-dh:group20` | P-384 (secp384r1); 192-bit security | — | ✓ Approved | 🔜 Transitional |
+| `ipsec-dh:group21` | P-521 (secp521r1); 256-bit security | — | ✓ Approved | 🔜 Transitional |
+| `ipsec-dh:group28` | brainpoolP256r1; 128-bit security | (RFC 6954) | ⚠ Conditional | 🔜 Transitional |
+| `ipsec-dh:group29` | brainpoolP384r1; 192-bit security | (RFC 6954) | ⚠ Conditional | 🔜 Transitional |
+| `ipsec-dh:group30` | brainpoolP512r1; 256-bit security | (RFC 6954) | ⚠ Conditional | 🔜 Transitional |
+| `ipsec-dh:group31` | Curve25519; 128-bit security | (RFC 8031) | non-approved | ◌ Ambiguous |
+| `ipsec-dh:group32` | Curve448; 224-bit security | (RFC 8031) | non-approved | ◌ Ambiguous |
+| `ipsec-dh:group25` | P-192 ECP; below 128-bit security | — | 🚫 Disallowed | ⊖ Not recommended |
+| `ipsec-dh:group26` | P-224 ECP; 112-bit security | — | ❌ Deprecated | ⊖ Not recommended |
+| `ipsec-dh:group5` | 1536-bit MODP; below 112-bit security | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | ⊖ Not recommended |
+| `ipsec-dh:group2` | 1024-bit MODP; 80-bit security | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | ⊖ Not recommended |
+| `ipsec-dh:group1` | 768-bit MODP; below 80-bit security | 🚫 MUST NOT (RFC 8247 §2.4) | 🚫 Disallowed | ⊖ Not recommended |
+| `ipsec-dh:group22` | 1024-bit MODP with subgroup; suspect parameters | 🚫 MUST NOT (RFC 8247 §2.4) | 🚫 Disallowed | ⊖ Not recommended |
+| `ipsec-dh:group23` | 2048-bit MODP with 224-bit subgroup; suspect parameters | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | ⊖ Not recommended |
+| `ipsec-dh:group24` | 2048-bit MODP with 256-bit subgroup; suspect parameters | ❌ SHOULD NOT (RFC 8247 §2.4) | 🚫 Disallowed | ⊖ Not recommended |
 <!-- AUTOGEN:END ipsec-dh-groups -->
 
 ### 2.2 IKEv2 Encryption (ESP and IKE SA)
@@ -156,17 +163,18 @@ Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2
 <!-- AUTOGEN:BEGIN ipsec-esp-encryption -->
 | Transform | IETF (ESP / IKEv2) | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `ipsec-esp:aes-128-gcm` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1) | ✓ Approved | ✅ Recommended | AEAD; RFC 4106 (ESP), RFC 5282 (IKE) |
-| `ipsec-esp:aes-256-gcm` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1) | ✓ Approved | ✅ Recommended | AEAD; RFC 4106 (ESP), RFC 5282 (IKE) |
-| `ipsec-esp:aes-128-ccm` | ESP: ✓ SHOULD (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1; SHOULD only for IoT) | ✓ Approved | ✓ Approved | AEAD; RFC 4309 |
-| `ipsec-esp:chacha20-poly1305` | ESP: ✓ SHOULD (RFC 8221 §5; RFC 7634)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1) | non-approved | ✓ Approved | AEAD; RFC 7634 |
-| `ipsec-esp:aes-128-cbc` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✅ MUST (RFC 8247 §2.1) | ✓ Approved | ⚠ Conditional — requires separate integrity transform (HMAC-SHA-2 or AES-XCBC-MAC) | no AEAD; RFC 4106 (ESP) and RFC 5282 (IKE) define AEAD alternatives |
-| `ipsec-esp:aes-256-cbc` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✅ MUST (RFC 8247 §2.1) | ✓ Approved | ⚠ Conditional — requires separate integrity transform (HMAC-SHA-2 or AES-XCBC-MAC) | no AEAD; RFC 4106 (ESP) and RFC 5282 (IKE) define AEAD alternatives |
-| `ipsec-esp:3des-cbc` | ESP: ❌ SHOULD NOT (RFC 8221 §5)<br>IKEv2: ◯ MAY (RFC 8247 §2.1) | 🚫 Disallowed | 🚫 Disallowed | 64-bit block; birthday-bound vulnerable above 32 GB |
-| `ipsec-esp:aes-128-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
-| `ipsec-esp:aes-192-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
-| `ipsec-esp:aes-256-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ⚠ Conditional — requires separate integrity transform | no AEAD |
-| `ipsec-esp:des-cbc` | 🚫 MUST NOT (RFC 8221 §5) | 💥 Broken | 🚫 Disallowed | 56-bit key; brute-forceable |
+| `ipsec-esp:aes-128-gcm` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1) | ✓ Approved | ✅ Recommended (use up to 2032+) | AEAD; RFC 4106 (ESP), RFC 5282 (IKE) |
+| `ipsec-esp:aes-256-gcm` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1) | ✓ Approved | ✅ Recommended (use up to 2032+) | AEAD; RFC 4106 (ESP), RFC 5282 (IKE) |
+| `ipsec-esp:aes-128-ccm` | ESP: ✓ SHOULD (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1; SHOULD only for IoT) | ✓ Approved | ✅ Recommended (use up to 2032+) | AEAD; RFC 4309 |
+| `ipsec-esp:aes-256-ccm` | ESP: ✓ SHOULD (RFC 8221 §5)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1; SHOULD only for IoT) | ✓ Approved | ✅ Recommended (use up to 2032+) | AEAD; RFC 4309 |
+| `ipsec-esp:chacha20-poly1305` | ESP: ✓ SHOULD (RFC 8221 §5; RFC 7634)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.1) | non-approved | ⊖ Not recommended | AEAD; RFC 7634 |
+| `ipsec-esp:aes-128-cbc` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✅ MUST (RFC 8247 §2.1) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD; RFC 4106 (ESP) and RFC 5282 (IKE) define AEAD alternatives |
+| `ipsec-esp:aes-256-cbc` | ESP: ✅ MUST (RFC 8221 §5)<br>IKEv2: ✅ MUST (RFC 8247 §2.1) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD; RFC 4106 (ESP) and RFC 5282 (IKE) define AEAD alternatives |
+| `ipsec-esp:3des-cbc` | ESP: ❌ SHOULD NOT (RFC 8221 §5)<br>IKEv2: ◯ MAY (RFC 8247 §2.1) | 🚫 Disallowed | — Not addressed | 64-bit block; birthday-bound vulnerable above 32 GB |
+| `ipsec-esp:aes-128-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD |
+| `ipsec-esp:aes-192-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ◌ Ambiguous | no AEAD |
+| `ipsec-esp:aes-256-ctr` | ◯ MAY (RFC 8221 §8) | ✓ Approved | ✅ Recommended (use up to 2032+) | no AEAD |
+| `ipsec-esp:des-cbc` | 🚫 MUST NOT (RFC 8221 §5) | 💥 Broken | — Not addressed | 56-bit key; brute-forceable |
 <!-- AUTOGEN:END ipsec-esp-encryption -->
 
 ### 2.3 IKEv2 Integrity / PRF
@@ -178,13 +186,13 @@ Recommendations for IPsec with IKEv2. Source: BSI TR-02102-3, Version 2026-01 (2
 <!-- AUTOGEN:BEGIN ipsec-integrity -->
 | Algorithm | IETF | NIST | BSI | Notes |
 |:---|:---|:---|:---|:---|
-| `ipsec-auth:hmac-sha2-256-128` | ESP: ✅ MUST (RFC 8221 §6; RFC 4868)<br>IKEv2: ✅ MUST (RFC 8247 §2.3; PRF_HMAC_SHA2_256 is also MUST as IKEv2 PRF (§2.2)) | ✓ Approved | ✅ Recommended | truncated to 128 bits per RFC 4868 |
-| `ipsec-auth:hmac-sha2-384-192` | (RFC 4868) | ✓ Approved | ✅ Recommended | truncated to 192 bits per RFC 4868 |
-| `ipsec-auth:hmac-sha2-512-256` | ESP: ✓ SHOULD (RFC 8221 §6; RFC 4868)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.3; SHOULD+ as IKEv2 PRF (§2.2)) | ✓ Approved | ✅ Recommended | truncated to 256 bits per RFC 4868 |
-| `ipsec-auth:aes-xcbc-96` | ✓ SHOULD (RFC 8221 §6; RFC 3566) | ⚠ Conditional | ✓ Approved | RFC 3566; SHOULD for IoT, MAY for general VPN; 96-bit truncation |
-| `ipsec-auth:hmac-sha1-96` | ⚠ MUST- (RFC 8221 §6) | ❌ Deprecated | 🚫 Disallowed | downgraded from MUST to MUST-; SHA-1 collision-vulnerable |
-| `ipsec-auth:aes-cmac-96` | (RFC 4494) | ✓ Approved | ✓ Approved | RFC 4494; not addressed in RFC 8221 / RFC 8247 |
-| `ipsec-auth:hmac-md5-96` | 🚫 MUST NOT (RFC 8221 §6) | 💥 Broken | 🚫 Disallowed | MD5 collision attacks; truncated to 96 bits |
+| `ipsec-auth:hmac-sha2-256-128` | ESP: ✅ MUST (RFC 8221 §6; RFC 4868)<br>IKEv2: ✅ MUST (RFC 8247 §2.3; PRF_HMAC_SHA2_256 is also MUST as IKEv2 PRF (§2.2)) | ✓ Approved | ✅ Recommended (use up to 2032+) | truncated to 128 bits per RFC 4868 |
+| `ipsec-auth:hmac-sha2-384-192` | (RFC 4868) | ✓ Approved | ✅ Recommended (use up to 2032+) | truncated to 192 bits per RFC 4868 |
+| `ipsec-auth:hmac-sha2-512-256` | ESP: ✓ SHOULD (RFC 8221 §6; RFC 4868)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.3; SHOULD+ as IKEv2 PRF (§2.2)) | ✓ Approved | ✅ Recommended (use up to 2032+) | truncated to 256 bits per RFC 4868 |
+| `ipsec-auth:aes-xcbc-96` | ✓ SHOULD (RFC 8221 §6; RFC 3566) | ⚠ Conditional | ✅ Recommended (use up to 2032+) | RFC 3566; SHOULD for IoT, MAY for general VPN; 96-bit truncation |
+| `ipsec-auth:hmac-sha1-96` | ⚠ MUST- (RFC 8221 §6) | ❌ Deprecated | ⊖ Not recommended | downgraded from MUST to MUST-; SHA-1 collision-vulnerable |
+| `ipsec-auth:aes-cmac-96` | (RFC 4494) | ✓ Approved | ✅ Recommended (use up to 2032+) | RFC 4494; not addressed in RFC 8221 / RFC 8247 |
+| `ipsec-auth:hmac-md5-96` | 🚫 MUST NOT (RFC 8221 §6) | 💥 Broken | ◌ Ambiguous | MD5 collision attacks; truncated to 96 bits |
 <!-- AUTOGEN:END ipsec-integrity -->
 
 ---

@@ -298,10 +298,34 @@ The former notes are kept under `previous`. Document statements corrected: Camel
 rows no longer claim a recommendation by TR-02102-2, the catalogue source cells of `camellia` and
 `chacha20-poly1305` no longer cite TR-02102-1, and the HQC row no longer cites SP 800-227.
 
-**Open.** `TLS12-PRF`, `TLS13-HKDF`, `IKEv2-PRF` and `SSH-KDF` still carry a BSI note without status ("Addressed via
-TR-02102-2", "-3", "-4"). The blocks on ChaCha20-Poly1305 for IPsec (`approved`, TR-02102-3 §3.3.1) and SSH
-(`recommended`, TR-02102-4 §5.1) contradict §3.2 of Part 1 unless Parts 3 and 4 name the cipher; both parts are
-not available locally.
+**2027-01-02, TR-02102-3 and TR-02102-4 available (applied).** Neither part names ChaCha20.
+`ipsec-esp:chacha20-poly1305` and `chacha20-poly1305@openssh.com` read `not recommended` (rule, TR-02102-1 §3.2).
+`IKEv2-PRF` is `recommended` (TR-02102-3 §3.2.2 Table 4, 2032+); `TLS12-PRF`, `TLS13-HKDF` and `SSH-KDF` are
+`recommended` with basis `derived`.
+
+**2027-01-02, the other blocks citing TR-02102-3 and TR-02102-4 (applied).** 73 BSI blocks in `cr-ipsec.yaml`
+and `cr-ssh.yaml` had been written without the text: sections that do not exist (TR-02102-4 §4.1, §5.1, §6.1;
+TR-02102-3 §3.4 is the SA lifetime), statuses BSI does not state (`approved`, `conditional`, `deprecated`,
+`disallowed`) and recommendations the tables do not contain. All were rewritten from TR-02102-3 Tables 3 to 10 and
+TR-02102-4 Tables 2 to 5; the former blocks are kept under `previous`.
+
+| Group | Status |
+|:---|:---|
+| IKE groups 15, 16, 19, 20, 21, 28, 29, 30; SSH `ecdh-sha2-nistp*`, `diffie-hellman-group15-sha512`, `-group16-sha512`, `-group-exchange-sha256` | `transitional` until 2031 |
+| `pgp-sign-dss` | `transitional` until 2029 |
+| ESP AES-GCM, AES-CCM, AES-128/256-CBC and -CTR; HMAC-SHA-2, AES-XCBC-96, AES-CMAC-96; SSH `aes*-ctr`, `hmac-sha2-256/512`, `ecdsa-sha2-nistp*`, `x509v3-ecdsa-sha2-nistp*` | `recommended`, 2032+ |
+| IKE groups 1, 2, 5, 14, 22 to 26; SSH `diffie-hellman-group14-sha256`, the SHA-1 key exchanges, `ssh-rsa`, `ssh-dss`, `hmac-sha1*`, `arcfour*` | `not recommended` by a rule of TR-02102-1 |
+| `rsa-sha2-256`, `rsa-sha2-512` | `not recommended` (TR-02102-1 §1.5) |
+| IKE groups 17, 18, 31, 32; `ipsec-esp:aes-192-ctr`; SSH `curve25519-sha256*`, `diffie-hellman-group17-sha512`, `-group18-sha512`, `ssh-ed25519`, `ssh-ed448`, `aes*-gcm@openssh.com`, `hmac-sha2-*-etm@openssh.com`, `aes256-cbc`; HMAC-MD5 | `ambiguous` |
+| 3DES, DES, `umac-128-etm@openssh.com` | `not addressed` |
+
+Eight entries were added for identifiers the tables list: `ipsec-dh:group28`, `group29`, `group30`,
+`ipsec-esp:aes-256-ccm`, `pgp-sign-dss` and `x509v3-ecdsa-sha2-nistp256`, `-nistp384`, `-nistp521`. Their NIST
+blocks are derived from the components. The IKE encryption and integrity transforms (Tables 3 and 5) have no
+entries of their own: the `ipsec-esp:` and `ipsec-auth:` entries cover both planes and cite both tables.
+
+**Open.** The IKEv2 authentication methods of TR-02102-3 Table 7 (ECDSA, RSASSA-PSS, ECGDSA) have no entry type
+in `cr-ipsec.yaml`. The TLS blocks citing TR-02102-2 were checked in section 4 only for the locators named there.
 
 **Improvement candidates.** The statuses without a verdict are listed per authority in
 `cryptographic-authority-inconsistencies.md`, section "Improvement Candidates per Authority" (generated).

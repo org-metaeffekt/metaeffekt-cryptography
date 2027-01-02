@@ -403,8 +403,8 @@ SP 800-56A Rev.3 (April 2018) organises key establishment schemes by the number 
 | `HKDF-[SHA-256\|SHA-384\|SHA-512]` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table B.1) | RFC 5869; SP 800-56C Rev 2; SP 800-135; BSI TR-02102-1 | Standard two-step KDF (Extract + Expand); use in TLS 1.3, HPKE, OPAQUE |
 | `SP800-108-[HMAC-SHA256\|HMAC-SHA384\|HMAC-SHA512\|AES-CMAC]` | 128–256 bit | ✓ Approved | ◌ Ambiguous (TR-02102-1 v2026-01 Table B.1) | SP 800-108r1 | Counter, feedback, and double-pipeline modes; approved for FIPS 140-3 |
 | `SP800-56C-*` | 128–256 bit | ✓ Approved | ✅ Recommended (TR-02102-1 Table B.1) | SP 800-56C Rev 2 | One-step and two-step KDFs for key-establishment protocols |
-| `TLS13-PRF-[SHA-256\|SHA-384]` | 128–192 bit | ✅ Recommended | — Addressed via TR-02102-2 | RFC 8446; SP 800-135 | TLS 1.3 HKDF-based PRF |
-| `TLS12-PRF-SHA-256` | 128 bit | ✓ Approved | — Addressed via TR-02102-2 | SP 800-135; RFC 5246 | TLS 1.2 only; SHA-256 minimum; acceptable in maintained TLS 1.2 deployments |
+| `TLS13-PRF-[SHA-256\|SHA-384]` | 128–192 bit | ✅ Recommended | ✅ Recommended (derived from the cipher suites of TR-02102-2 v2026-01) | RFC 8446; SP 800-135 | TLS 1.3 HKDF-based PRF |
+| `TLS12-PRF-SHA-256` | 128 bit | ✓ Approved | ✅ Recommended (derived from the cipher suites of TR-02102-2 v2026-01) | SP 800-135; RFC 5246 | TLS 1.2 only; SHA-256 minimum; acceptable in maintained TLS 1.2 deployments |
 | `ANSI-KDF-[X9.42\|X9.63]-[SHA-256\|SHA-384\|SHA-512]` | 128–256 bit | ✓ Approved | — Not addressed in TR-02102-1 | SP 800-56A; SP 800-135 | Used in ECIES and CMS key agreement |
 | `TLS10-PRF-*` | <112 bit | 🚫 Disallowed | ⊖ Not recommended (TR-02102-2 v2026-01 §3.2) | SP 800-131A Rev 2; RFC 8996 | TLS 1.0/1.1 PRF (MD5+SHA-1); disallowed |
 | `SSL30-PRF-*` | — | 🚫 Disallowed | — | RFC 7568 | SSLv3 disallowed entirely |

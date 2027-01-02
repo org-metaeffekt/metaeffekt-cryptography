@@ -309,11 +309,11 @@ category since PSK authentication is their distinguishing characteristic.
 | TLS | supportedGroup | 22 |
 | TLS | signatureScheme | 22 |
 | SSH | sshKex | 14 |
-| SSH | sshHostAuth | 9 |
+| SSH | sshHostAuth | 13 |
 | SSH | sshCipher | 11 |
 | SSH | sshMac | 9 |
-| IPsec | ipsecDhGroup | 18 |
-| IPsec | espTransform | 11 |
+| IPsec | ipsecDhGroup | 21 |
+| IPsec | espTransform | 12 |
 | IPsec | ipsecIntegrity | 7 |
 | X.509 | compositeSignature | 13 |
 | DNSSEC | dnssecAlgorithm | 11 |
@@ -328,7 +328,7 @@ category since PSK authentication is their distinguishing characteristic.
 | SPDM | spdmKeySchedule | 1 |
 | SPDM | spdmPqcAsym | 15 |
 | SPDM | spdmKem | 3 |
-| **Total** | | **370** |
+| **Total** | | **378** |
 <!-- AUTOGEN:END composite-summary -->
 
 ## 9. SSH Algorithms
@@ -364,10 +364,14 @@ category since PSK authentication is their distinguishing characteristic.
 | ecdsa-sha2-nistp256 | `ECDSA-P-256-SHA-256` |
 | ecdsa-sha2-nistp384 | `ECDSA-P-384-SHA-384` |
 | ecdsa-sha2-nistp521 | `ECDSA-P-521-SHA-512` |
+| x509v3-ecdsa-sha2-nistp256 | `ECDSA-P-256-SHA-256` |
+| x509v3-ecdsa-sha2-nistp384 | `ECDSA-P-384-SHA-384` |
+| x509v3-ecdsa-sha2-nistp521 | `ECDSA-P-521-SHA-512` |
 | rsa-sha2-256 | `RSASSA-PSS-SHA-256` |
 | rsa-sha2-512 | `RSASSA-PSS-SHA-512` |
 | ssh-rsa | `RSASSA-PKCS1-v1_5-SHA-1` |
 | ssh-dss | `DSA-SHA-1` |
+| pgp-sign-dss | `DSA` |
 <!-- AUTOGEN:END ssh-decomposition-host-auth -->
 
 ### SSH Ciphers (sshCipher)
@@ -419,6 +423,9 @@ category since PSK authentication is their distinguishing characteristic.
 | ipsec-dh:group19 | `ECDH-P-256` |
 | ipsec-dh:group20 | `ECDH-P-384` |
 | ipsec-dh:group21 | `ECDH-P-521` |
+| ipsec-dh:group28 | `ECDH-brainpoolP256r1` |
+| ipsec-dh:group29 | `ECDH-brainpoolP384r1` |
+| ipsec-dh:group30 | `ECDH-brainpoolP512r1` |
 | ipsec-dh:group31 | `ECDH-Curve25519` |
 | ipsec-dh:group32 | `ECDH-Curve448` |
 | ipsec-dh:group25 | `ECDH-P-192` |
@@ -439,6 +446,7 @@ category since PSK authentication is their distinguishing characteristic.
 | ipsec-esp:aes-128-gcm | `AES-128-GCM` |
 | ipsec-esp:aes-256-gcm | `AES-256-GCM` |
 | ipsec-esp:aes-128-ccm | `AES-128-CCM` |
+| ipsec-esp:aes-256-ccm | `AES-256-CCM` |
 | ipsec-esp:chacha20-poly1305 | `ChaCha20-Poly1305` |
 | ipsec-esp:aes-128-cbc | `AES-128-CBC` |
 | ipsec-esp:aes-256-cbc | `AES-256-CBC` |

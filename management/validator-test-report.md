@@ -63,8 +63,8 @@ Algorithm files:
 | `cr-spdx.yaml` | 38 | 8 | 30 | 0 |
 | **Total** | **580** | **187** | **325** | **68** |
 
-Composite files (370 entries, fixed composite identifiers without a `parameters` field): `cr-tls.yaml` 197,
-`cr-spdm.yaml` 49, `cr-ssh.yaml` 43, `cr-ipsec.yaml` 36, `cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13.
+Composite files (378 entries, fixed composite identifiers without a `parameters` field): `cr-tls.yaml` 197,
+`cr-spdm.yaml` 49, `cr-ssh.yaml` 47, `cr-ipsec.yaml` 40, `cr-dnssec.yaml` 18, `cr-kerberos.yaml` 14, `cr-x509.yaml` 13.
 
 ### Entry Validation Modes
 
