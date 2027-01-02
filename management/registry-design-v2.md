@@ -125,7 +125,7 @@ curve, combination facts on the algorithm's parameter.
 | `approved` | Acceptable for use |
 | `conditional` | Allowed under the stated `condition` (2026-10-04: SP 800-186 Appendix H / IG C.A curves) |
 | `transitional` | Acceptable until `until` |
-| `not recommended` | IANA: not endorsed, not forbidden |
+| `not recommended` | BSI: not recommended (warning). IANA `N`: not evaluated, no verdict (`verdict: none` on the term, 2027-01-02) |
 | `non-approved` | CMVP: not on an approved or allowed list; outside approved services only (added 2026-10-04) |
 | `pending` | No verdict: the authority intends to include the object (added 2027-01-02) |
 | `ambiguous` | No verdict: the mechanism is treated and the list should state this variant, but does not (added 2027-01-02) |

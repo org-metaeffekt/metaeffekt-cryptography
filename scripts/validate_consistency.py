@@ -1897,7 +1897,7 @@ PROCESSING_KEYS = {"term", "status", "until", "phases", "note", "conditions", "c
 IMPLEMENTATION_KEYS = {"term", "status", "note", "processing"}
 # `term` is the authority's own word; the normalized `status` is derived from it through the authority
 # register (authorities.yaml): `status` for applying new protection, `processingStatus` for processing.
-TERM_KEYS = {"term", "label", "definition", "kindOf", "note", "status", "processingStatus", "citations"}
+TERM_KEYS = {"term", "label", "definition", "kindOf", "note", "status", "processingStatus", "citations", "verdict"}
 CONDITION_TYPES = {"usage-limit", "conformance", "recommendation", "legacy-provenance", "note"}
 CITATION_KEYS = {"source", "section", "table", "page", "anchor", "quote"}
 RANGE_KEYS = {"gte", "gt", "lte", "lt"}
@@ -2216,6 +2216,9 @@ def load_authorities(registry_dir: Path, source_ids: set) -> tuple[dict, list[st
                 # a term without `status` is a classification without a posture (TCG: Assigned)
                 if key in entry and entry.get(key) not in VALID_STATUSES:
                     problems.append(f"{term_where}: `{key}` must be a registry status, found '{entry.get(key)}'")
+            # `verdict: none`: the term states no verdict although it maps to a status (IANA: Recommended N)
+            if "verdict" in entry and entry["verdict"] != "none":
+                problems.append(f"{term_where}: `verdict` must be 'none' or absent, found '{entry['verdict']}'")
             problems += _check_citations(term_where, entry, source_ids)
             vocabulary[entry["term"]] = entry
         for entry in vocabulary.values():
