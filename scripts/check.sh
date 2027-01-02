@@ -14,6 +14,10 @@
 # Fast checks (always run):
 #   2. scripts/validate_consistency.py        — cross-file consistency checks
 #   3. generate_status_tables_from_yaml.py     — autogen-freshness (--check)
+#   4. scripts/check_locators.py               — cited sections and tables exist in the
+#                                                source texts (.scratch/source-texts/, built with
+#                                                check_locators.py --extract / --fetch-rfcs;
+#                                                skipped when that folder is missing)
 #
 # The consistency validator fails when the surefire reports are older than the
 # validator sources or the registry: run with --tests after changing YAML or Java.
@@ -35,7 +39,7 @@ for arg in "$@"; do
   case "$arg" in
     --tests|--all) RUN_TESTS=1 ;;
     -h|--help)
-      sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *)
       echo "Unknown argument: $arg (use --tests, --all, or --help)" >&2
@@ -83,6 +87,9 @@ run_step "Consistency validator" \
 
 run_step "Autogen tables up to date" \
   "$PYTHON" scripts/generate_status_tables_from_yaml.py --check
+
+run_step "Cited locators exist in the source texts" \
+  "$PYTHON" scripts/check_locators.py
 
 if [ "$FAILED" -eq 0 ]; then
   echo "ALL CHECKS PASSED"

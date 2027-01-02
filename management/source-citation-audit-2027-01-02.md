@@ -349,6 +349,27 @@ suites, 9 groups, 7 signature schemes) carry a BSI block; every entry of `cr-tls
 | `x25519`, `x448`, `ffdhe6144`, `ffdhe8192`, `X25519MLKEM768`, `MLKEM512`, `MLKEM768`, `MLKEM1024` | 8 | `ambiguous` | Tables 6 and 10 |
 | `ed25519`, `ed448`, `mldsa44`, `mldsa65`, `mldsa87` | 5 | `ambiguous` | Tables 11 and 12 |
 
+**2027-01-02, locator check (applied).** `scripts/check_locators.py` looks up every section, table, appendix and
+remark cited in a registry `source:` in the text of the cited document and is part of `scripts/check.sh`. The texts
+live in `.scratch/source-texts/` (`--extract` for the documents in `.downloads/`, `--fetch-rfcs` for the cited
+RFCs). State: 118 distinct locators in 37 texts, none missing, no cited source without a text. Blocks under
+`previous` are not checked; the check found the invented sections of TR-02102-4 there. Not covered: locators in
+the Markdown documents, and whether a section says what the block claims.
+
+**2027-01-02, IETF blocks for IPsec and the new entries (applied).** RFC 8221 and RFC 8247 were read. The 34
+IETF blocks of `cr-ipsec.yaml` that carried a term agree with the tables of RFC 8221 §5, §6 and RFC 8247 §2.1,
+§2.3, §2.4. Changes:
+
+- Both RFCs state that a registered algorithm they do not mention MAY be implemented (RFC 8221 §1.2, RFC 8247
+  §1.3). The DH groups 15 to 18, 20, 21, 25, 26 and 28 to 32, `hmac-sha2-384-192`, `aes-cmac-96` and, for IKEv2,
+  the AES-CTR transforms carry `may` with that source (21 blocks).
+- `ipsec-esp:aes-128-ccm`: SHOULD holds for `ENCR_AES_CCM_8` with 128-bit keys for IoT (condition added).
+  `ipsec-esp:aes-256-ccm`: `ambiguous` for ESP (level of 256-bit keys not stated), `may` for IKEv2 (§2.1).
+- IKEv2 blocks added where RFC 8247 lists the transform: `des-cbc` MUST NOT, `hmac-sha1-96` MUST-,
+  `aes-xcbc-96` SHOULD (IoT), `hmac-md5-96` MUST NOT.
+- SSH: `pgp-sign-dss` is OPTIONAL in RFC 4253 §6.6 (confirmed). `x509v3-ecdsa-sha2-*` are `ambiguous` (RFC 6187
+  states no requirement level). The five OpenSSH-only identifiers are `not addressed`.
+
 **Open.** Statements of TR-02102-2 without a registry object: the TLS
 versions (Table 2), the PSK modes `psk_ke` and `psk_dhe_ke` (Table 9), 0-RTT data, `truncated_hmac`, the
 Heartbeat, Encrypt-then-MAC and Extended Master Secret extensions, and the TLS 1.2 signature and hash

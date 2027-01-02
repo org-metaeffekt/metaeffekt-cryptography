@@ -107,15 +107,15 @@ The figures below are generated from the two status documents by
 `scripts/validate_consistency.py`).
 
 <!-- AUTOGEN:BEGIN authority-divergence-summary -->
-Total comparable rows across both files: **215**
+Total comparable rows across both files: **219**
 
 | Category | Count | Share |
 |:---|---:|---:|
-| All authorities agree | 28 | 13 % |
-| Diverging guidance | 187 | 87 % |
-| ↳ MAJOR (tier diff ≥ 3) | 54 | 25 % |
-| ↳ MEDIUM (tier diff = 2) | 31 | 14 % |
-| ↳ minor (tier diff = 1) | 102 | 47 % |
+| All authorities agree | 27 | 12 % |
+| Diverging guidance | 192 | 88 % |
+| ↳ MAJOR (tier diff ≥ 3) | 55 | 25 % |
+| ↳ MEDIUM (tier diff = 2) | 34 | 16 % |
+| ↳ minor (tier diff = 1) | 103 | 47 % |
 <!-- AUTOGEN:END authority-divergence-summary -->
 
 A large share of the MAJOR rows is **driven by CNSA 2.0's restrictive scope** (pattern A below) —
@@ -137,7 +137,7 @@ the source document explains the individual case.
 |:---|:---|:---:|:---|
 | **A: CNSA stricter than the other Authorities** | CNSA stricter | 19 | Use the CNSA suite for NSS; NIST/BSI for civilian systems |
 | **B: BSI stricter than the other Authorities** | BSI stricter | 10 | Follow BSI where TR-02102 compliance is required |
-| **C: IETF retains for Protocol Interoperability** | IETF more permissive | 13 | NIST/BSI override in regulated environments |
+| **C: IETF retains for Protocol Interoperability** | IETF more permissive | 14 | NIST/BSI override in regulated environments |
 | **D: BSI more permissive than the other Authorities** | BSI more permissive | 6 | Plan on the stricter posture; verify against the BSI text |
 | **E: NIST stricter than the other Authorities** | NIST stricter | 2 | Plan on the NIST schedule where FIPS validation or US federal use applies |
 | **Other MAJOR Divergences** | mixed | 4 | Review case by case |
@@ -222,6 +222,7 @@ retaining algorithms that NIST and BSI disallow:
 | Protocol status §1.4 | `hmac-md5` | ◯ MAY (RFC 4253) | 💥 Broken | — |
 | Protocol status §1.4 | `hmac-md5-96` | ◯ MAY (RFC 4253) | 💥 Broken | — |
 | Protocol status §2.1 | `ipsec-dh:group19` | ✓ SHOULD (RFC 8247 §2.4) | ❌ Deprecated | 🔜 Transitional |
+| Protocol status §2.1 | `ipsec-dh:group25` | ◯ MAY (RFC 8247 §1.3) | 🚫 Disallowed | ⊖ Not recommended |
 | Protocol status §7 | Key exchange (PKINIT) | ✓ SHOULD (RFC 4556 §3.2.3.2) | 🚫 Disallowed | ⊖ Not recommended |
 | Protocol status §8.1 | `dnssec:ED25519` | Use: signing ✓ SHOULD, validation ✓ SHOULD<br>Implement: signing ✓ SHOULD, validation ✓ SHOULD (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ❌ Deprecated | — |
 <!-- AUTOGEN:END authority-divergence-major-c -->
@@ -325,12 +326,15 @@ be flagged in security reviews.
 | Protocol status §1.1 | `diffie-hellman-group16-sha512` | ✓ SHOULD (RFC 9142 §3.2.2) | ✓ Approved | 🔜 Transitional | — |
 | Protocol status §1.1 | `diffie-hellman-group-exchange-sha256` | ◯ MAY (RFC 9142 §3.2.1) | ✓ Approved | 🔜 Transitional | — |
 | Protocol status §1.4 | `hmac-sha2-512` | ◯ MAY (RFC 6668 §2) | ✓ Approved | ✅ Recommended (use up to 2032+) | — |
-| Protocol status §2.1 | `ipsec-dh:group15` | — | ✓ Approved | 🔜 Transitional | — |
-| Protocol status §2.1 | `ipsec-dh:group16` | — | ✓ Approved | 🔜 Transitional | — |
-| Protocol status §2.1 | `ipsec-dh:group20` | — | ✓ Approved | 🔜 Transitional | — |
-| Protocol status §2.1 | `ipsec-dh:group21` | — | ✓ Approved | 🔜 Transitional | — |
-| Protocol status §2.3 | `ipsec-auth:aes-xcbc-96` | ✓ SHOULD (RFC 8221 §6; RFC 3566) | ⚠ Conditional | ✅ Recommended (use up to 2032+) | — |
-| Protocol status §2.3 | `ipsec-auth:hmac-sha1-96` | ⚠ MUST- (RFC 8221 §6) | ❌ Deprecated | ⊖ Not recommended | — |
+| Protocol status §2.1 | `ipsec-dh:group15` | ◯ MAY (RFC 8247 §1.3) | ✓ Approved | 🔜 Transitional | — |
+| Protocol status §2.1 | `ipsec-dh:group16` | ◯ MAY (RFC 8247 §1.3) | ✓ Approved | 🔜 Transitional | — |
+| Protocol status §2.1 | `ipsec-dh:group20` | ◯ MAY (RFC 8247 §1.3) | ✓ Approved | 🔜 Transitional | — |
+| Protocol status §2.1 | `ipsec-dh:group21` | ◯ MAY (RFC 8247 §1.3) | ✓ Approved | 🔜 Transitional | — |
+| Protocol status §2.1 | `ipsec-dh:group26` | ◯ MAY (RFC 8247 §1.3) | ❌ Deprecated | ⊖ Not recommended | — |
+| Protocol status §2.3 | `ipsec-auth:hmac-sha2-384-192` | ESP: ◯ MAY (RFC 8221 §1.2; RFC 4868)<br>IKEv2: ◯ MAY (RFC 8247 §1.3) | ✓ Approved | ✅ Recommended (use up to 2032+) | — |
+| Protocol status §2.3 | `ipsec-auth:aes-xcbc-96` | ESP: ✓ SHOULD (RFC 8221 §6; RFC 3566)<br>IKEv2: ✓ SHOULD (RFC 8247 §2.3) | ⚠ Conditional | ✅ Recommended (use up to 2032+) | — |
+| Protocol status §2.3 | `ipsec-auth:hmac-sha1-96` | ESP: ⚠ MUST- (RFC 8221 §6)<br>IKEv2: ⚠ MUST- (RFC 8247 §2.3) | ❌ Deprecated | ⊖ Not recommended | — |
+| Protocol status §2.3 | `ipsec-auth:aes-cmac-96` | ESP: ◯ MAY (RFC 8221 §1.2; RFC 4494)<br>IKEv2: ◯ MAY (RFC 8247 §1.3) | ✓ Approved | ✅ Recommended (use up to 2032+) | — |
 | Protocol status §5.1 | RSA-2048 | — | ✓ Approved | 🔜 Transitional | ✓ Permitted |
 | Protocol status §7 | Key exchange (PKINIT) | ◯ MAY (RFC 4556) | ✓ Approved | ✅ Recommended | — |
 | Protocol status §8.1 | `dnssec:ECDSAP384SHA384` | Use: signing ◯ MAY, validation ✓ SHOULD<br>Implement: signing ◯ MAY, validation ✓ SHOULD (IANA DNS Security Algorithm Numbers (2026-12-03); RFC 9904) | ✓ Approved | ✅ Recommended | — |
@@ -350,14 +354,14 @@ practical impact on security posture. Rows by direction:
 <!-- AUTOGEN:BEGIN authority-divergence-minor -->
 | More permissive | Stricter by one Tier | Rows |
 |:---|:---|---:|
-| BSI | NIST | 25 |
+| BSI | NIST | 22 |
 | BSI | CNSA + NIST | 18 |
 | BSI + CNSA | NIST | 14 |
 | BSI + IETF | NIST | 13 |
 | BSI | IETF + NIST | 12 |
+| NIST | IETF | 9 |
 | CNSA | NIST | 6 |
-| NIST | IETF | 5 |
-| NIST | BSI | 3 |
+| IETF + NIST | BSI | 3 |
 | BSI + NIST | CABF | 2 |
 | NIST | CNSA | 2 |
 | IETF | NIST | 1 |
@@ -404,13 +408,13 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 <!-- AUTOGEN:BEGIN authority-improvement-summary -->
 | Class | What the Authority should do | BSI | CNSA | IETF | NIST |
 |:---|:---|---:|---:|---:|---:|
-| Ambiguous | State a position on a variant of a mechanism it already covers | 96 | 0 | 9 | 0 |
+| Ambiguous | State a position on a variant of a mechanism it already covers | 96 | 0 | 13 | 0 |
 | Pending | Complete the announced inclusion | 3 | 0 | 0 | 0 |
-| Silent, another authority objects | Say explicitly that the object is legacy or not to be used | 51 | 18 | 2 | 0 |
-| Silent, another authority accepts | Evaluate the object | 42 | 34 | 9 | 0 |
+| Silent, another authority objects | Say explicitly that the object is legacy or not to be used | 51 | 18 | 1 | 0 |
+| Silent, another authority accepts | Evaluate the object | 42 | 34 | 2 | 0 |
 | Derived | Address the protocol itself (the registry had to infer the status) | 11 | 0 | 0 | 0 |
 | Period of use ended | Update or withdraw the entry | 23 | 0 | 0 | 0 |
-| Silent, no other verdict | Nothing urgent; coverage gap only | 149 | 23 | 4 | 12 |
+| Silent, no other verdict | Nothing urgent; coverage gap only | 149 | 23 | 2 | 12 |
 <!-- AUTOGEN:END authority-improvement-summary -->
 
 ### BSI
@@ -448,12 +452,12 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Ambiguous | ``secp256k1`` | ambiguous | NIST conditional | `TR-02102-1 v2026-01 Table B.3` |
 | Ambiguous | ``SHA 224`` | ambiguous | CNSA disallowed; NIST deprecated | `TR-02102-1 v2026-01 Table 4.1` |
 | Ambiguous | ``SHA 512-224`` | ambiguous | CNSA disallowed; NIST deprecated | `TR-02102-1 v2026-01 Table 4.1` |
-| Ambiguous | ``ipsec-dh:group17`` | ambiguous | NIST approved | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
-| Ambiguous | ``ipsec-dh:group18`` | ambiguous | NIST approved | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
-| Ambiguous | ``ipsec-dh:group31`` | ambiguous | — | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
-| Ambiguous | ``ipsec-dh:group32`` | ambiguous | — | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
-| Ambiguous | ``ipsec-esp:aes-192-ctr`` | ambiguous | IETF conditional; NIST approved | `TR-02102-3 v2026-01 §3.3.1 Table 8, §3.2.1 Table 3` |
-| Ambiguous | ``ipsec-auth:hmac-md5-96`` | ambiguous | IETF disallowed; NIST broken | `TR-02102-1 v2026-01 §5.2, Table 4.1` |
+| Ambiguous | ``ipsec-dh:group17`` | ambiguous | IETF conditional; NIST approved | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
+| Ambiguous | ``ipsec-dh:group18`` | ambiguous | IETF conditional; NIST approved | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
+| Ambiguous | ``ipsec-dh:group31`` | ambiguous | IETF conditional | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
+| Ambiguous | ``ipsec-dh:group32`` | ambiguous | IETF conditional | `TR-02102-3 v2026-01 §3.2.4 Table 6` |
+| Ambiguous | ``ipsec-esp:aes-192-ctr`` | ambiguous | IETF conditional; IETF (IKEv2) conditional; NIST approved | `TR-02102-3 v2026-01 §3.3.1 Table 8, §3.2.1 Table 3` |
+| Ambiguous | ``ipsec-auth:hmac-md5-96`` | ambiguous | IETF disallowed; IETF (IKEv2) disallowed; NIST broken | `TR-02102-1 v2026-01 §5.2, Table 4.1` |
 | Ambiguous | ``SP800-108`` | ambiguous | NIST approved; TCG approved | `TR-02102-1 v2026-01 Table B.1` |
 | Ambiguous | ``ML-KEM 512`` | ambiguous | CNSA disallowed; NIST approved | `TR-02102-1 v2026-01 Table 2.7` |
 | Ambiguous | ``FrodoKEM 640`` | ambiguous | — | `TR-02102-1 v2026-01 Table 2.5` |
@@ -524,7 +528,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Silent, another authority objects | ``MD2`` | not addressed | NIST broken | `Not addressed in TR-02102-1` |
 | Silent, another authority objects | ``MD6`` | not addressed | NIST deprecated | `Not addressed in TR-02102-1` |
 | Silent, another authority objects | ``ipsec-esp:3des-cbc`` | not addressed | IETF deprecated; NIST disallowed | `Triple DES is named in neither TR-02102-1 nor TR-02102-3; Tables 3 and 8 list AES only.` |
-| Silent, another authority objects | ``ipsec-esp:des-cbc`` | not addressed | IETF disallowed; NIST broken | `DES is named in neither TR-02102-1 nor TR-02102-3; Tables 3 and 8 list AES only.` |
+| Silent, another authority objects | ``ipsec-esp:des-cbc`` | not addressed | IETF disallowed; IETF (IKEv2) disallowed; NIST broken | `DES is named in neither TR-02102-1 nor TR-02102-3; Tables 3 and 8 list AES only.` |
 | Silent, another authority objects | ``PBKDF1`` | not addressed | NIST disallowed | `Not addressed in TR-02102-1` |
 | Silent, another authority objects | ``krb:des-cbc-md5`` | not addressed | IETF deprecated; NIST broken | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority objects | ``CBC-MAC`` | not addressed | NIST deprecated | `Named in TR-02102-1 only as the component of CCM; not treated as a message authentication code of its own.` |
@@ -710,6 +714,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 <!-- AUTOGEN:BEGIN authority-improvement-ietf -->
 | Class | Object | Recorded | Other Authorities | Source or Note |
 |:---|:---|:---|:---|:---|
+| Ambiguous | ``ipsec-esp:aes-256-ccm`` | ambiguous | BSI recommended; IETF (IKEv2) conditional; NIST approved | `RFC 8221 §5` |
 | Ambiguous | ``krb:aes128-cts-hmac-sha1-96`` | ambiguous | BSI not recommended; NIST deprecated | `RFC 3962` |
 | Ambiguous | ``krb:aes256-cts-hmac-sha1-96`` | ambiguous | BSI not recommended; NIST deprecated | `RFC 3962` |
 | Ambiguous | ``krb:aes128-cts-hmac-sha256-128`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
@@ -717,19 +722,14 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Ambiguous | ``krb:hmac-sha1`` | ambiguous | BSI not recommended; NIST deprecated | `RFC 3962` |
 | Ambiguous | ``krb:hmac-sha256-128`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
 | Ambiguous | ``krb:hmac-sha384-192`` | ambiguous | BSI recommended; NIST approved | `RFC 8009` |
+| Ambiguous | ``x509v3-ecdsa-sha2-nistp256`` | ambiguous | BSI recommended; NIST deprecated | `RFC 6187` |
+| Ambiguous | ``x509v3-ecdsa-sha2-nistp384`` | ambiguous | BSI recommended; NIST approved | `RFC 6187` |
+| Ambiguous | ``x509v3-ecdsa-sha2-nistp521`` | ambiguous | BSI recommended; NIST approved | `RFC 6187` |
 | Ambiguous | ``aes256-gcm@openssh.com`` | ambiguous | NIST approved | `RFC 5647` |
 | Ambiguous | ``aes128-gcm@openssh.com`` | ambiguous | NIST approved | `RFC 5647` |
-| Silent, another authority objects | ``x509v3-ecdsa-sha2-nistp256`` | no status | NIST deprecated | `RFC 6187` |
-| Silent, another authority objects | ``chacha20-poly1305@openssh.com`` | no status | BSI not recommended | `OpenSSH extension — not in any IETF SSH RFC` |
-| Silent, another authority accepts | ``ipsec-dh:group28`` | no status | BSI transitional; NIST conditional | `RFC 6954` |
-| Silent, another authority accepts | ``ipsec-dh:group29`` | no status | BSI transitional; NIST conditional | `RFC 6954` |
-| Silent, another authority accepts | ``ipsec-dh:group30`` | no status | BSI transitional; NIST conditional | `RFC 6954` |
-| Silent, another authority accepts | ``ipsec-auth:hmac-sha2-384-192`` | no status | BSI recommended; NIST approved | `RFC 4868` |
-| Silent, another authority accepts | ``ipsec-auth:aes-cmac-96`` | no status | BSI recommended; NIST approved | `RFC 4494` |
-| Silent, another authority accepts | ``x509v3-ecdsa-sha2-nistp384`` | no status | BSI recommended; NIST approved | `RFC 6187` |
-| Silent, another authority accepts | ``x509v3-ecdsa-sha2-nistp521`` | no status | BSI recommended; NIST approved | `RFC 6187` |
-| Silent, another authority accepts | ``hmac-sha2-256-etm@openssh.com`` | no status | NIST approved | `OpenSSH extension — not in any IETF SSH RFC` |
-| Silent, another authority accepts | ``hmac-sha2-512-etm@openssh.com`` | no status | NIST approved | `OpenSSH extension — not in any IETF SSH RFC` |
+| Silent, another authority objects | ``chacha20-poly1305@openssh.com`` | not addressed | BSI not recommended | `RFC 4253; RFC 9142` |
+| Silent, another authority accepts | ``hmac-sha2-256-etm@openssh.com`` | not addressed | NIST approved | `RFC 4253; RFC 9142` |
+| Silent, another authority accepts | ``hmac-sha2-512-etm@openssh.com`` | not addressed | NIST approved | `RFC 4253; RFC 9142` |
 <!-- AUTOGEN:END authority-improvement-ietf -->
 
 ### NIST
