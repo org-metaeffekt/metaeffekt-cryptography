@@ -324,8 +324,23 @@ Eight entries were added for identifiers the tables list: `ipsec-dh:group28`, `g
 blocks are derived from the components. The IKE encryption and integrity transforms (Tables 3 and 5) have no
 entries of their own: the `ipsec-esp:` and `ipsec-auth:` entries cover both planes and cite both tables.
 
-**Open.** The IKEv2 authentication methods of TR-02102-3 Table 7 (ECDSA, RSASSA-PSS, ECGDSA) have no entry type
-in `cr-ipsec.yaml`. The TLS blocks citing TR-02102-2 were checked in section 4 only for the locators named there.
+**2027-01-02, TLS pass against TR-02102-2 (applied).** All 80 BSI blocks of `cr-tls.yaml` were compared with
+Tables 3 to 5, 6, 10 to 13 by script (`tls_verify.py` in the scratch tools): identifiers, end years and statuses
+agree, no identifier of the tables lacks an entry. Changes:
+
+- The six blocks citing Tables 6 and 10 outside `cr-tls.yaml` (`ECDH` values P-256, P-384, P-521 and
+  `spdm:secp256r1`, `secp384r1`, `secp521r1`) read `recommended` without the end year of both tables; they are
+  `transitional` until 2031 now.
+- §3.3.1.3 states that cipher suites of the type `TLS_PSK_*` are not recommended: the 15 entries carry
+  `not recommended` with the term `not-recommended`.
+- §3.4.2 announces `SecP256r1MLKEM768` and `SecP384r1MLKEM1024`: both groups are `pending`.
+
+**Open.** 100 TLS identifiers without a BSI block remain (84 cipher suites, 9 groups, 7 signature schemes); the
+tables cover their class and do not list them. Statements of TR-02102-2 without a registry object: the TLS
+versions (Table 2), the PSK modes `psk_ke` and `psk_dhe_ke` (Table 9), 0-RTT data, `truncated_hmac`, the
+Heartbeat, Encrypt-then-MAC and Extended Master Secret extensions, and the TLS 1.2 signature and hash
+identifiers of Tables 7 and 8. The IKEv2 authentication methods of TR-02102-3 Table 7 (ECDSA, RSASSA-PSS,
+ECGDSA) have no entry type in `cr-ipsec.yaml`.
 
 **Improvement candidates.** The statuses without a verdict are listed per authority in
 `cryptographic-authority-inconsistencies.md`, section "Improvement Candidates per Authority" (generated).

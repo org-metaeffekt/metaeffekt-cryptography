@@ -405,7 +405,7 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Class | What the Authority should do | BSI | CNSA | IETF | NIST |
 |:---|:---|---:|---:|---:|---:|
 | Ambiguous | State a position on a variant of a mechanism it already covers | 67 | 0 | 9 | 0 |
-| Pending | Complete the announced inclusion | 1 | 0 | 0 | 0 |
+| Pending | Complete the announced inclusion | 3 | 0 | 0 | 0 |
 | Silent, another authority objects | Say explicitly that the object is legacy or not to be used | 51 | 18 | 2 | 0 |
 | Silent, another authority accepts | Evaluate the object | 42 | 34 | 9 | 0 |
 | Derived | Address the protocol itself (the registry had to infer the status) | 11 | 0 | 0 | 0 |
@@ -486,6 +486,8 @@ oversight. The class "silent, no other verdict" is therefore counted and not lis
 | Ambiguous | ``AES OFB`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 3.2` |
 | Ambiguous | ``AES CFB128`` | ambiguous | NIST approved | `TR-02102-1 v2026-01 Table 3.2` |
 | Pending | ``HQC`` | pending | — | `TR-02102-1 v2026-01 §2.4.4` |
+| Pending | ``tls-group:SecP256r1MLKEM768`` | pending | IANA not recommended | `TR-02102-2 v2026-01 §3.4.2` |
+| Pending | ``tls-group:SecP384r1MLKEM1024`` | pending | IANA not recommended | `TR-02102-2 v2026-01 §3.4.2` |
 | Silent, another authority objects | ``Ed25519`` | not addressed | NIST deprecated | `Not in TR-02102-1` |
 | Silent, another authority objects | ``dnssec:ED25519`` | not addressed | NIST deprecated | `TR-02102-1 and TR-02102-2 v2026-01` |
 | Silent, another authority objects | ``MD5`` | not addressed | NIST broken | `Not addressed in TR-02102-1` |
